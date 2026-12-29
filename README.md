@@ -131,6 +131,28 @@ suanli-gongshe/
 | * | `/api/auth/*` | Better Auth（GitHub OAuth 登录 / 回调 / get-session / sign-out） |
 | GET | `/api/dev/login?login=linyan` | 本地开发模拟登录（非生产 + `DEV_LOGIN=1`） |
 
+## 线上部署（Vercel + Supabase 云 + mutualgrid.online）
+
+- **生产站点**：<https://mutualgrid.online>（`www.mutualgrid.online` 同）
+- **Vercel**：项目 `kindred-works/suanli-gongshe`，已连接 GitHub 仓库 `kindredzhang/suanli-gongshe` → push 到 `main` 自动部署（也可手动 `vercel deploy --prod`）
+- **Supabase**：云项目 `kindred-lab`（ref `slnzfctpqknzzuemujla`，Northeast Asia Tokyo），迁移 `0001_init.sql` 已应用
+- **DNS**（Spaceship）：`A @ → 216.198.79.1`、`A @ → 64.29.17.1`、`CNAME www → c2a9a9a56b1da874.vercel-dns-017.com`
+- **GitHub OAuth App**：`算力公社 MutualGrid`，callback 同时登记了 `https://mutualgrid.online/api/auth/callback/github` 与 `http://127.0.0.1:3100/api/auth/callback/github`
+
+Vercel 上的 9 个环境变量（production）：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、`SUPABASE_SERVICE_ROLE_KEY`、`DATABASE_URL`、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL=https://mutualgrid.online`、`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`、`DEV_LOGIN=0`。
+
+### 踩过的坑（别再踩）
+
+1. **`DATABASE_URL` 必须用 Supabase 的 Transaction pooler（端口 6543）**，不能用 Session pooler（5432）。
+   session pooler 每台机 pool_size 只有 15；Vercel 的 lambda 会被冻结、连接不释放 → `EMAXCONNSESSION max clients reached in session mode`，所有 `/api/auth/*` 500。
+   `src/lib/db.ts` 在 serverless（`VERCEL` 环境变量）下用 `max: 1` + `allowExitOnIdle: true`；本地仍 `max: 5`。
+2. **`user.githubLogin` 的 Better Auth 字段必须 `input: true`**：`parseAdditionalUserInputFromProviderProfile` 会跳过 `input: false` 的字段，
+   `mapProfileToUser` 返回的 `githubLogin` 会写不进去（实测 null，显示名退化成 `kindred` 而不是 `kindredzhang`）。
+   另加 `overrideUserInfoOnSignIn: true`，老用户重新登录会同步最新 profile。
+3. **`vercel env add` / `vercel ls` 在本机要带代理**：`HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890 NO_PROXY=localhost,127.0.0.1`，否则 `api.vercel.com` 超时。
+4. **不要 `form.submit()` 提交 GitHub OAuth 授权表单**：会丢掉 submit 按钮的 `authorize=1` 字段 → 被当成「拒绝授权」（`access_denied`）。要么真实点击，要么加 hidden `authorize=1`。
+5. **`npx tsc --noEmit` 只是类型检查**；改了 `src/lib/db.ts` / `auth.ts` 后必须重新 `vercel deploy --prod` 才会生效。
+
 ## 「从 GitHub 直接获取链接」（预留能力）
 
 登记表单里有两个下拉：
