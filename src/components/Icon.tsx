@@ -26,6 +26,14 @@ const PATHS: Record<string, ReactNode> = {
     </>
   ),
   arrow: <path d="M4 12h16m-7-7 7 7-7 7" />,
+  // GitHub Star（实心五角星）：首页「求 Star」入口用
+  star: (
+    <path
+      d="m12 2.8 2.82 5.72 6.31.92-4.57 4.45 1.08 6.29L12 17.2l-5.64 2.98 1.08-6.29L2.87 9.44l6.31-.92L12 2.8Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
 };
 
 export function Icon({ name, size = 18 }: { name: keyof typeof PATHS | string; size?: number }) {

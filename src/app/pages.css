@@ -6,6 +6,7 @@
 #register{--od-gap:var(--xl)}.od-field{--od-gap:var(--xs);grid-template-columns:minmax(0,1fr)}
 .label-row,.form-end,.send{display:flex;align-items:center;justify-content:space-between;gap:var(--xs);flex-wrap:wrap}
 label{font-weight:650}label b,.error,#errors,.withdraw{color:var(--error)}.error,#errors{font-size:var(--s-sm)}
+.optional{margin-left:var(--xs);font-size:var(--s-xs);font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
 #errors{background:var(--error-bg);padding:var(--sm);border-radius:var(--control)}#errors button{padding:var(--u) var(--xs);text-decoration:underline}
 .pick{display:block;max-width:100%;color:var(--deep);background:transparent;font-size:var(--s-sm);font-weight:550;border:none;min-height:36px;text-align:right;width:auto;field-sizing:content}
 input,textarea{display:block;width:100%;min-width:0;padding:var(--sm) var(--med);font-size:var(--s-body);line-height:1.55;background:white;border:1px solid #cdd9d3;border-radius:var(--control);color:var(--ink)}textarea{resize:vertical;min-height:100px}
@@ -15,6 +16,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);o
 .empty{padding:40px;text-align:center;color:var(--muted)}.empty .text-link{margin-top:var(--med)}
 #detail-title,.reply p,.description{overflow-wrap:anywhere;white-space:pre-wrap}.posted{margin-top:var(--sm);font-size:var(--s-sm)}.posted time,.reply time{font-size:var(--s-xs)}
 .description{font-size:var(--s-lg);margin:var(--xl) 0;line-height:1.75}.issue-strip{border-radius:var(--control);padding:var(--sm) var(--med);font:500 var(--s-sm)/1.6 var(--latin);background:var(--page);border:1px solid var(--line-soft);overflow-wrap:anywhere}
+/* 没附 issue 的登记：卡片脚部放一个淡色占位，保持与有 issue 的卡片同一排版 */
+.issue-none{margin-left:auto;font:500 var(--s-sm)/1.5 var(--latin);color:var(--muted);white-space:nowrap}
 .status-actions{margin-top:var(--xl);padding-top:var(--lg);border-top:1px solid var(--line-soft)}.status-actions strong{margin-right:auto;font-size:var(--s-sm)}.withdraw{font-size:var(--s-sm);padding-inline:var(--sm)}
 #discussion{scroll-margin-top:var(--xl);font-size:var(--s-xl)}#discussion span{font-size:var(--s-body);margin-left:var(--u);color:var(--muted);font-weight:500}
 .replies{padding:0;list-style:none}.reply{--od-gap:var(--sm);padding:var(--lg) 0;border-bottom:1px solid var(--line-soft)}
@@ -30,3 +33,26 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);o
 @media(max-width:767px){.subpage{padding-top:var(--sm)}.sheet,#modal{padding:var(--lg)}.label-row{gap:var(--u)}.label-row .pick{min-height:44px;font-size:var(--s-xs)}
 #register{--od-gap:var(--med)}.status-actions strong{flex-basis:100%}.issue-strip{padding:var(--u) var(--xs)}.sheet .page-heading{font-size:var(--s-xl)}.reply{--od-gap:var(--xs)}.description{font-size:var(--s-body)}.form-end .btn{padding-inline:var(--sm)}.send .btn{padding-inline:var(--sm)}}
 @media(max-width:375px){.sheet,#modal{padding:var(--med)}.sheet .card-top{flex-wrap:wrap}.send .text-link{font-size:var(--s-xs)}.issue-strip>.od-icon{display:none}}
+
+/* ── 首页「求 Star」入口（开源本项目卡片）────────────────────────────── */
+.source{padding:0 0 64px}
+.source-card{display:flex;align-items:center;gap:var(--med);padding:var(--lg) var(--xl)}
+.source-mark{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:var(--control);background:var(--light-green);color:var(--green)}
+.source-copy{flex:1;min-width:0}
+.source-copy h2{font-size:var(--s-lg);font-weight:700;line-height:1.5;color:var(--headline)}
+.source-copy h2 span{margin-left:var(--xs);font-size:var(--s-sm);font-weight:500;color:var(--muted)}
+.source-copy p{margin-top:var(--u);font-size:var(--s-sm);line-height:1.7;color:var(--text)}
+.source-repo{display:inline-flex;align-items:center;gap:4px;margin-right:var(--xs);font:600 var(--s-sm)/1.6 var(--latin);color:var(--green);overflow-wrap:anywhere}
+.source-desc{color:var(--muted)}
+.btn.star{flex:none;background:#19221f;color:white;gap:6px;min-height:44px;padding-inline:var(--lg);font:600 var(--s-med)/1.5 var(--latin)}
+.btn.star img{filter:brightness(0) invert(1)}
+.btn.star .od-icon{color:#ffd166}
+@media(hover:hover){.btn.star:hover{background:#0b1210}.source-repo:hover{color:var(--deep)}}
+@media(max-width:767px){
+  .source{padding:0 0 48px}
+  .source-card{flex-wrap:wrap;padding:var(--lg);gap:var(--sm)}
+  .source-copy{flex-basis:calc(100% - 52px - var(--sm))}
+  .source-copy h2{font-size:var(--s-body)}
+  .source-copy h2 span{display:block;margin-left:0}
+  .btn.star{width:100%;justify-content:center}
+}

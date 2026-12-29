@@ -1,7 +1,7 @@
 /**
- * 校验规则与设计稿 assets/app.js 保持一致：
+ * 校验规则：
  * - repo 接受 owner/repo、仓库 URL、个人主页 URL（GitHub）
- * - issue 必须是 github.com/<owner>/<repo>/issues/<number>，且归属与 repo 一致
+ * - issue 选填；填了就必须是 github.com/<owner>/<repo>/issues/<number>，且归属与 repo 一致
  * - summary 1~120 字
  */
 
@@ -34,7 +34,8 @@ export function parseIssueUrl(raw: string): ParsedIssue | null {
 
 export interface NewRequestInput {
   repo: string;
-  issue: string;
+  /** 选填：空字符串 / undefined / null 都表示不附 issue */
+  issue?: string | null;
   summary: string;
 }
 
@@ -43,16 +44,23 @@ export type FieldErrors = Partial<Record<keyof NewRequestInput, string>>;
 export function validateNewRequest(input: NewRequestInput): {
   ok: boolean;
   errors: FieldErrors;
-  normalized?: { repo: string; issueUrl: string; issueNumber: string; summary: string };
+  normalized?: {
+    repo: string;
+    issueUrl: string | null;
+    issueNumber: string | null;
+    summary: string;
+  };
 } {
   const errors: FieldErrors = {};
   const repo = parseProject(input.repo);
   if (!repo) errors.repo = "请输入 GitHub 仓库名或地址。";
 
-  const issue = parseIssueUrl(input.issue);
-  if (!input.issue.trim()) errors.issue = "请填写必填的 GitHub Issue 链接。";
-  else if (!issue) errors.issue = "请粘贴以 /issues/编号 结尾的 GitHub 链接。";
-  else if (repo) {
+  // issue 选填：留空直接通过；填了才校验格式与归属
+  const rawIssue = String(input.issue ?? "").trim();
+  const issue = rawIssue ? parseIssueUrl(rawIssue) : null;
+  if (rawIssue && !issue) {
+    errors.issue = "请粘贴以 /issues/编号 结尾的 GitHub 链接。";
+  } else if (issue && repo) {
     const expected = repo.includes("/") ? issue.repo : issue.repo.split("/")[0];
     if (repo.toLowerCase() !== expected.toLowerCase()) {
       errors.issue = "请选择或粘贴该项目的 Issue 链接。";
@@ -62,11 +70,17 @@ export function validateNewRequest(input: NewRequestInput): {
   const summary = input.summary.trim();
   if (!summary || [...summary].length > 120) errors.summary = "请用 1 至 120 个字说明诉求。";
 
-  if (Object.keys(errors).length === 0 && issue) {
+  if (Object.keys(errors).length === 0) {
     return {
       ok: true,
       errors,
-      normalized: { repo: issue.repo, issueUrl: issue.url, issueNumber: issue.number, summary },
+      normalized: {
+        // 没附 issue 时 repo 用用户填的（可能只是 owner）；附了 issue 用 issue 里的 owner/repo 归一化
+        repo: issue ? issue.repo : repo,
+        issueUrl: issue ? issue.url : null,
+        issueNumber: issue ? issue.number : null,
+        summary,
+      },
     };
   }
   return { ok: false, errors };

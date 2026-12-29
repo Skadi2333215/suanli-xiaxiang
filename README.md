@@ -1,15 +1,35 @@
-# 算力公社 · suanli-gongshe
+<p align="center">
+  <img src="public/images/gpu.png" alt="算力公社 · 带着爱心来串门的像素显卡" width="240">
+</p>
 
-> 显卡不摸鱼，算力来串门。
+<h1 align="center">算力公社 · suanli-gongshe</h1>
 
-公益算力互助社区。有富余算力的人，来帮一把暂时算力紧缺的开源项目。
+<p align="center"><strong>显卡不摸鱼，算力来串门。</strong></p>
 
-- 求助者在**求助墙**登记自己的 GitHub 仓库 + 一个**必填的 GitHub Issue 链接** + 一句话诉求
+<p align="center">公益算力互助社区 · <a href="https://mutualgrid.online">mutualgrid.online</a> · <a href="https://github.com/kindredzhang/suanli-gongshe">GitHub</a></p>
+
+算力公社是一个**公益算力互助社区**：有富余算力的人（有一张闲着的显卡、一台空着的机器），来帮一把暂时算力紧缺的开源项目。
+
+- 求助者在**求助墙**登记自己的 GitHub 仓库 + 一句话诉求；有对应的 GitHub Issue 就贴上链接（**选填**），没有也可以直接登记
 - 愿意帮忙的人在卡片**评论区**留言、对接
 - 需求细节（环境、日志、验收）写在 GitHub Issue 里，平台只在项目层留痕、不复制 issue 内容
 - 状态流转：`求援中 → 已对接 → 已解决`，另有 `已撤回`；只有作者能改
+- 登录、仓库列表、Issue 下拉全部走 GitHub（Better Auth + GitHub OAuth），不用单独注册账号
 
-技术栈：**Next.js 16 (App Router, React 19) · Supabase (Postgres) · Better Auth (GitHub OAuth)**
+技术栈：**Next.js 16 (App Router, React 19) · Supabase (Postgres) · Better Auth (GitHub OAuth) · Vercel**
+
+## 功能特性
+
+| 功能 | 说明 |
+| --- | --- |
+| 求助墙 | 全部登记按时间倒序平铺；可按 `全部 / 求援中 / 已对接 / 已解决` 筛选 |
+| 登记求助 | 填 GitHub 仓库 + 一句话诉求（1–120 字）；GitHub Issue 链接**选填**，填了会校验格式与仓库归属 |
+| GitHub 直连 | 登录后「从我的仓库选择」拉你的仓库；选了仓库后「选择该仓库的 Issue」拉它的 open issues，一键带出链接 |
+| 评论区 | 每张卡一条平铺评论流，作者带「作者」标记；Ctrl/⌘+Enter 快捷发表 |
+| 状态流转 | 作者可在详情页把求助标记为「已对接」「已解决」或「撤回求助」，非法流转被服务端拒绝 |
+| 我的登记 | 只看自己登记过的求助 |
+| 求 Star 入口 | 首页底部有一张「算力公社也是开源项目」卡片，展示本项目仓库与一句话简介，点「求 Star」新窗口打开 GitHub 仓库 |
+| 登录 | GitHub OAuth（Better Auth）；本地无 OAuth 凭据时可用 `DEV_LOGIN` 模拟账号 `linyan` 走通全流程 |
 
 ## 快速开始
 
@@ -67,14 +87,14 @@ suanli-gongshe/
 │   │   └── api/
 │   │       ├── auth/[...all]/route.ts     Better Auth handler（toNextJsHandler）
 │   │       ├── config/route.ts            /api/config（GitHub OAuth 是否配置、devLogin 是否开启）
-│   │       ├── requests/route.ts          GET 列表 / POST 登记（登录才可，issue 必填校验）
+│   │       ├── requests/route.ts          GET 列表 / POST 登记（登录才可；repo+summary 必填，issue 选填）
 │   │       ├── requests/[id]/route.ts     GET 详情 / PATCH 改状态（仅作者，白名单流转）
 │   │       ├── requests/[id]/comments/route.ts  POST 评论（登录才可）
 │   │       ├── github/repos/route.ts      GitHub：我的仓库列表
 │   │       ├── github/issues/route.ts     GitHub：仓库 open issues / 我的 open issues
 │   │       └── dev/login/route.ts         本地开发模拟登录（生产关闭）
 │   ├── components/
-│   │   ├── AppClient.tsx          客户端主组件：hash 路由 + 求助墙 + 登记表单 + 详情/评论
+│   │   ├── AppClient.tsx          客户端主组件：hash 路由 + 求助墙 + 登记表单 + 详情/评论 + 首页求 Star 卡片
 │   │   ├── Icon.tsx               11 个线性图标 + 9 个像素头像
 │   │   ├── ui.tsx                 UiProvider：toast + <dialog> 确认/登录弹层
 │   │   └── time.ts                「刚刚 / N 分钟前 / N 小时前」
@@ -89,14 +109,16 @@ suanli-gongshe/
 │       └── types.ts               状态、标签、流转表
 ├── supabase/
 │   ├── config.jsonc               supabase init 生成（本地栈配置）
-│   └── migrations/0001_init.sql   Better Auth 4 表 + requests + comments
+│   └── migrations/
+│       ├── 0001_init.sql          Better Auth 4 表 + requests + comments
+│       └── 0002_issue_optional.sql  issue_url / issue_number 改可空（issue 选填）
 ├── scripts/migrate.mjs            应用 migrations/*.sql（_migrations 表记录，幂等）
 ├── public/images/                 logo.svg github.svg gpu.png meadow.png（设计稿素材）
 ├── .env.example
 └── README.md
 ```
 
-## 数据模型（`supabase/migrations/0001_init.sql`）
+## 数据模型（`supabase/migrations/`）
 
 **Better Auth**（列名/类型对齐 better-auth 1.7.32 `getAuthTables()`）：
 
@@ -111,7 +133,7 @@ suanli-gongshe/
 
 | 表 | 字段 |
 | --- | --- |
-| `requests` | id bigserial, repo, issue_url(unique), issue_number, summary(1..120), status in (open/paired/solved/closed), author_id → user.id, author_login, author_image, created_at, updated_at |
+| `requests` | id bigserial, repo, **issue_url(unique, 可空)**, **issue_number(可空)**, summary(1..120), status in (open/paired/solved/closed), author_id → user.id, author_login, author_image, created_at, updated_at |
 | `comments` | id bigserial, request_id → requests.id, author_id → user.id, author_login, author_image, text, created_at |
 
 状态流转（`src/lib/types.ts`）：`open → [paired, closed]`，`paired → [solved, closed]`，`solved → []`，`closed → []`。
@@ -121,7 +143,7 @@ suanli-gongshe/
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/requests` | 全部求助（带评论），新的在前 |
-| POST | `/api/requests` | 登记。需登录；body `{repo, issue, summary}`；校验失败 400 `{errors}`；同一 issue 重复 409 |
+| POST | `/api/requests` | 登记。需登录；body `{repo, issue?, summary}`（**issue 可省略 / 空串 / null**）；校验失败 400 `{errors}`；同一 issue 重复 409（空 issue 不算重复，可多条） |
 | GET | `/api/requests/:id` | 一条求助 |
 | PATCH | `/api/requests/:id` | 改状态。需登录且为作者；非作者 403；非法流转 409 |
 | POST | `/api/requests/:id/comments` | 发评论。需登录；空内容 400 |
@@ -135,7 +157,7 @@ suanli-gongshe/
 
 - **生产站点**：<https://mutualgrid.online>（`www.mutualgrid.online` 同）
 - **Vercel**：项目 `kindred-works/suanli-gongshe`，已连接 GitHub 仓库 `kindredzhang/suanli-gongshe` → push 到 `main` 自动部署（也可手动 `vercel deploy --prod`）
-- **Supabase**：云项目 `kindred-lab`（ref `slnzfctpqknzzuemujla`，Northeast Asia Tokyo），迁移 `0001_init.sql` 已应用
+- **Supabase**：云项目 `kindred-lab`（ref `slnzfctpqknzzuemujla`，Northeast Asia Tokyo），迁移 `0001_init.sql` + `0002_issue_optional.sql` 已应用
 - **DNS**（Spaceship）：`A @ → 216.198.79.1`、`A @ → 64.29.17.1`、`CNAME www → c2a9a9a56b1da874.vercel-dns-017.com`
 - **GitHub OAuth App**：`算力公社 MutualGrid`，callback 同时登记了 `https://mutualgrid.online/api/auth/callback/github` 与 `http://127.0.0.1:3100/api/auth/callback/github`
 
@@ -167,13 +189,49 @@ Vercel 上的 9 个环境变量（production）：`NEXT_PUBLIC_SUPABASE_URL`、`
 > - 「该仓库的 Issue」对公开仓库可用
 > - 「我的仓库」里的**私有仓库**、以及需要 `repo` scope 的接口会拿不到 —— 要完整支持需在 `src/lib/auth.ts` 的 github provider 里加 `scope: ["repo"]`（会让 GitHub 授权页多要一个 repo 权限）。
 
-## 视觉
+## 设计与视觉
 
-完全沿用 OpenDesign 产出的设计稿 v1：
+完全沿用 OpenDesign 产出的设计稿 v1，实现时把设计稿的三段 CSS 原样搬进 `src/app/{od-layout,design,pages}.css`（没有换 Tailwind，保证视觉 1:1）：
 
-- 薄荷绿主色 `#098653` / `#effbf5` 底色体系，像素风显卡插画（`public/images/gpu.png`、`meadow.png`）+ 像素头像
-- 桌面 3 列 → 平板 2 列 → 手机 1 列（`design.css` 的媒体查询原样保留）
-- slogan：**显卡不摸鱼，算力来串门。**
-- splash 路由：`#home` `#new` `#a/<id>` `#mine`（与设计稿一致）
+- **主色**：薄荷绿 `#098653`（主按钮）/ `#effbf5`（首屏底色）/ `#e0f7eb`（浅绿高亮），深墨绿文字 `#122420`，白卡片 + 细边框 `#dfe6e3`
+- **像素风**：首屏右侧的像素显卡插画 `public/images/gpu.png`（带着爱心来串门）、草地远景 `meadow.png`、像素头像（`Icon.tsx` 里 9 个 16×16 调色板头像，按用户 login 稳定取一个）
+- **首屏**：slogan「**显卡不摸鱼，算力来串门。**」+ 一句话定位 + 主按钮「登记求助」/ 次按钮「看看谁在求助 ↓」，背景是点阵 + 草地
+- **版式**：`wrap` 容器 `min(1200px, 100% - edge*2)`；求助墙卡片桌面 3 列 → 平板 2 列 → 手机 1 列；手机端（≤767px）header 变两行、hero 居中、按钮撑满
+- **字体**：中文走 `PingFang SC / Microsoft YaHei / Noto Sans CJK`，拉丁字母走系统 UI 字体
+- **动效**：统一 `--time: 180ms ease-out`；卡片 hover 轻抬；`prefers-reduced-motion` 下全部关掉
+- **路由**：hash 路由 `#home` `#new` `#a/<id>` `#mine`（与设计稿一致，无刷新切页）
+- **求 Star 卡片**：求助墙下方一张「算力公社也是开源项目」卡片（`#source`），左边星标 icon、中间仓库名 + 一句话简介、右边黑色「求 Star」按钮（GitHub 图标 + 黄星），外链新窗口打开 `https://github.com/kindredzhang/suanli-gongshe`；手机端按钮撑满一行
+
+首页首屏长这样（显卡 logo 就是上面那张 `public/images/gpu.png`）：
+
+| 桌面 | 手机 |
+| --- | --- |
+| ![首页桌面版](docs/screenshot-home-desktop.png) | ![首页手机版](docs/screenshot-home-mobile.png) |
+
+> 截图放在 `docs/`：`screenshot-home-desktop.png`（1440 宽）、`screenshot-home-mobile.png`（390 宽）、`screenshot-form.png`（登记表单）。
 
 设计稿来源：`../outputs/suanli-gongshe/`（OpenDesign + Pi + GPT-6.3 Astra high 产出）
+
+## 共同开发 / 参与贡献
+
+欢迎一起把算力公社做得更好用。参与方式：
+
+1. **用起来**：去 <https://mutualgrid.online> 登记你的求助，或者帮别人一把；觉得有用就顺手点个 Star。
+2. **提 Issue**：bug、想法、体验问题都可以开 GitHub Issue（[新建 Issue](https://github.com/kindredzhang/suanli-gongshe/issues/new)），最好说清复现步骤或使用场景。
+3. **提 PR**：
+   - Fork 本仓库 → 从 `main` 切一个分支（如 `feat/xxx`、`fix/xxx`）
+   - 本地按「快速开始」跑起来（`npm install` → `npm run db:migrate` → `npm run dev`）
+   - 改动尽量小而聚焦，一个 PR 只做一件事；提交前跑 `npx tsc --noEmit`（有 lint 脚本的话也跑一下）
+   - PR 描述里写清楚：改了什么、为什么、怎么验证的；有界面改动的附一张截图
+4. **开发约定**：
+   - 样式沿用 `design.css` / `pages.css` 里的 CSS 变量与类名，不引入 UI 框架
+   - 服务端校验（`src/lib/validation.ts`）与前端表单校验保持同一套规则
+   - 数据库改动用新的迁移文件 `supabase/migrations/000N_xxx.sql`，不要改已应用的旧文件（`node scripts/migrate.mjs` 会按文件名记录到 `_migrations`，幂等）
+   - 不提交 `.env.local`、`.vercel/` 等本地文件（已在 `.gitignore`）
+5. **交流**：可以直接在 GitHub Issue / PR 里讨论；遇到问题也可以在站内求助墙上开一条登记。
+
+## 致谢
+
+- 设计稿：OpenDesign + Pi + GPT-6.3 Astra（high）产出
+- 像素显卡 / 草地 / 头像：设计稿自带素材
+- 技术栈：[Next.js](https://nextjs.org) · [Supabase](https://supabase.com) · [Better Auth](https://www.better-auth.com) · [Vercel](https://vercel.com)

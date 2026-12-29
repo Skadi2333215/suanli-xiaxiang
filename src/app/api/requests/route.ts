@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   }
   const result = validateNewRequest({
     repo: body.repo ?? "",
-    issue: body.issue ?? "",
+    issue: body.issue ?? "", // 选填：空字符串 / undefined 都行
     summary: body.summary ?? "",
   });
   if (!result.ok || !result.normalized) {

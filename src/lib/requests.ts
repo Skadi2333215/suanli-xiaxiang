@@ -4,8 +4,8 @@ import { STATUS_TRANSITIONS, type HelpRequest, type RequestComment, type Request
 interface RequestRow {
   id: string;
   repo: string;
-  issue_url: string;
-  issue_number: string;
+  issue_url: string | null;
+  issue_number: string | null;
   summary: string;
   status: RequestStatus;
   author_id: string;
@@ -78,8 +78,8 @@ export async function getRequest(id: number): Promise<HelpRequest | null> {
 
 export interface CreateRequestInput {
   repo: string;
-  issueUrl: string;
-  issueNumber: string;
+  issueUrl: string | null;
+  issueNumber: string | null;
   summary: string;
   authorId: string;
   authorLogin: string;

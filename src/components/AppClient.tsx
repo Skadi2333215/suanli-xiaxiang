@@ -28,6 +28,9 @@ interface Config {
   devLogin: boolean;
 }
 
+/** 首页「求 Star」入口指向的本项目 GitHub 仓库 */
+const SOURCE_REPO = "https://github.com/kindredzhang/suanli-gongshe";
+
 export function AppClient() {
   return (
     <UiProvider>
@@ -313,16 +316,20 @@ function App() {
                           <Avatar login={item.author} image={item.authorImage} />
                           <span className="od-truncate">{item.author}</span>
                         </span>
-                        <a
-                          className="issue-link"
-                          href={item.issueUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`在 GitHub 打开 ${item.repo} 的 Issue`}
-                        >
-                          看 issue
-                          <Icon name="external" size={16} />
-                        </a>
+                        {item.issueUrl ? (
+                          <a
+                            className="issue-link"
+                            href={item.issueUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`在 GitHub 打开 ${item.repo} 的 Issue`}
+                          >
+                            看 issue
+                            <Icon name="external" size={16} />
+                          </a>
+                        ) : (
+                          <span className="issue-none">无 issue</span>
+                        )}
                         <span className="divider" aria-hidden="true" />
                         <a
                           className="comments-link"
@@ -348,6 +355,47 @@ function App() {
                 </div>
               )}
             </section>
+
+            {route.page === "home" ? (
+              <section className="wrap source" id="source" aria-labelledby="source-title">
+                <div className="panel source-card">
+                  <div className="source-mark" aria-hidden="true">
+                    <Icon name="star" size={26} />
+                  </div>
+                  <div className="source-copy">
+                    <h2 id="source-title">
+                      算力公社也是开源项目
+                      <span>GPU 不摸鱼，代码也不摸鱼。</span>
+                    </h2>
+                    <p>
+                      <a
+                        className="source-repo"
+                        href={SOURCE_REPO}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        kindredzhang/suanli-gongshe
+                        <Icon name="external" size={15} />
+                      </a>
+                      <span className="source-desc">
+                        公益算力互助社区：登记求助、评论对接、状态流转，Next.js + Supabase + Better Auth。
+                      </span>
+                    </p>
+                  </div>
+                  <a
+                    className="btn star"
+                    href={SOURCE_REPO}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="去 GitHub 给 kindredzhang/suanli-gongshe 点个 Star"
+                  >
+                    <img src="/images/github.svg" alt="" width="18" height="18" />
+                    <Icon name="star" size={16} />
+                    求 Star
+                  </a>
+                </div>
+              </section>
+            ) : null}
           </div>
         ) : null}
 
@@ -453,12 +501,15 @@ function NewForm({
     const errs: typeof errors = {};
     const p = parseProject(repo);
     if (!p) errs.repo = "请输入 GitHub 仓库名或地址。";
-    const iu = parseIssueUrl(issue);
-    if (!issue.trim()) errs.issue = "请填写必填的 GitHub Issue 链接。";
-    else if (!iu) errs.issue = "请粘贴以 /issues/编号 结尾的 GitHub 链接。";
-    else if (p) {
-      const expected = p.includes("/") ? iu.repo : iu.repo.split("/")[0];
-      if (p.toLowerCase() !== expected.toLowerCase()) errs.issue = "请选择或粘贴该项目的 Issue 链接。";
+    // issue 选填：留空直接通过；填了才校验格式与归属
+    const rawIssue = issue.trim();
+    if (rawIssue) {
+      const iu = parseIssueUrl(rawIssue);
+      if (!iu) errs.issue = "请粘贴以 /issues/编号 结尾的 GitHub 链接。";
+      else if (p) {
+        const expected = p.includes("/") ? iu.repo : iu.repo.split("/")[0];
+        if (p.toLowerCase() !== expected.toLowerCase()) errs.issue = "请选择或粘贴该项目的 Issue 链接。";
+      }
     }
     if (!summary.trim() || [...summary].length > 120) errs.summary = "请用 1 至 120 个字说明诉求。";
     setErrors(errs);
@@ -507,7 +558,7 @@ function NewForm({
         <h1 className="page-heading" id="new-heading" tabIndex={-1}>
           登记求助
         </h1>
-        <p className="hint intro">在这里留下一句话，环境、日志和验收细节请写在 GitHub Issue 里。</p>
+        <p className="hint intro">用一句话说清想请人帮什么忙。有 GitHub Issue 就贴上链接（环境、日志、验收细节写在那边）；没有也可以直接登记。</p>
         <form
           id="register"
           className="od-stack"
@@ -578,7 +629,7 @@ function NewForm({
           <div className="od-field">
             <div className="label-row">
               <label htmlFor="issue">
-                Issue 链接 <b>*</b>
+                GitHub Issue 链接 <span className="optional">选填</span>
               </label>
               {issues.length > 0 ? (
                 <select
@@ -602,19 +653,15 @@ function NewForm({
               id="issue"
               type="url"
               inputMode="url"
-              required
               autoComplete="off"
               spellCheck={false}
-              placeholder="https://github.com/owner/repo/issues/123"
+              placeholder="https://github.com/owner/repo/issues/123（选填）"
               aria-invalid={errors.issue ? true : undefined}
               aria-describedby="issue-error issue-help"
               value={issue}
               onChange={(e) => {
                 setIssue(e.target.value);
                 if (errors.issue) setErrors((x) => ({ ...x, issue: undefined }));
-              }}
-              onBlur={() => {
-                if (!issue.trim()) setErrors((x) => ({ ...x, issue: "请填写必填的 GitHub Issue 链接。" }));
               }}
             />
             {errors.issue ? (
@@ -623,7 +670,7 @@ function NewForm({
               </p>
             ) : null}
             <p className="hint" id="issue-help">
-              登记必须附上一个 GitHub Issue 链接，具体需求写在那里。
+              有对应的 GitHub Issue 就贴上链接（细节写在那边）；只是泛泛的求助、代码审视或需求讨论，可以留空。
             </p>
             {ghHint ? <p className="hint">{ghHint}</p> : null}
           </div>
@@ -642,7 +689,7 @@ function NewForm({
               rows={3}
               maxLength={120}
               required
-              placeholder="例如，需要 24GB 显存跑一次 7B 模型微调，大约 6 小时。"
+              placeholder="例如：这个模块的登录回调偶尔 500，想请人帮忙看看；或者想请人帮忙做一次代码审视。"
               aria-invalid={errors.summary ? true : undefined}
               aria-describedby="summary-error count"
               value={summary}
@@ -792,20 +839,22 @@ function Detail({
           </time>
         </div>
         <p className="description">{item.summary}</p>
-        <div className="issue-strip od-row">
-          <Icon name="issue" />
-          <span>GitHub Issue #{item.issueNumber}</span>
-          <a
-            className="issue-link"
-            href={item.issueUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`在 GitHub 打开 ${item.repo} 的 Issue`}
-          >
-            看 issue
-            <Icon name="external" size={16} />
-          </a>
-        </div>
+        {item.issueUrl ? (
+          <div className="issue-strip od-row">
+            <Icon name="issue" />
+            <span>GitHub Issue #{item.issueNumber}</span>
+            <a
+              className="issue-link"
+              href={item.issueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`在 GitHub 打开 ${item.repo} 的 Issue`}
+            >
+              看 issue
+              <Icon name="external" size={16} />
+            </a>
+          </div>
+        ) : null}
         {isAuthor && STATUS_TRANSITIONS[item.status].length > 0 ? (
           <div className="status-actions od-cluster">
             <strong>更新状态</strong>

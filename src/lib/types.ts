@@ -26,8 +26,9 @@ export interface RequestComment {
 export interface HelpRequest {
   id: number;
   repo: string;
-  issueUrl: string;
-  issueNumber: string;
+  /** 选填：没附 issue 时为 null */
+  issueUrl: string | null;
+  issueNumber: string | null;
   summary: string;
   status: RequestStatus;
   /** Better Auth 的 user.id（判断「是不是作者」） */
