@@ -1,0 +1,32 @@
+name: "提交项目问题"
+description: "有具体卡点，希望有人一起排查或补测试、文档。"
+title: "[求助] "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: "项目或原 Issue 链接"
+      description: "公开链接即可；没有链接可留空。"
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: "你卡在哪里？"
+      description: "一句话说清楚原本想做什么、现在发生了什么。"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "复现步骤、环境和已尝试的方法"
+      description: "可以放最少步骤、系统和版本，或脱敏后的报错。"
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: "希望得到什么帮助？"
+      description: "例如定位原因、补测试、改文档或验证构建。"
+    validations:
+      required: true

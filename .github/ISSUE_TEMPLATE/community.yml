@@ -1,0 +1,18 @@
+name: "交流与协作"
+description: "分享经验、推荐项目、报名帮忙，或提活动建议。"
+title: "[交流] "
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: "想聊什么？"
+      description: "可以说你的建议、经验、能帮什么，或想推荐什么项目。"
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: "相关公开链接"
+      description: "可选。可以贴 GitHub 仓库、PR、Issue 或其他公开资料。"
+    validations:
+      required: false
