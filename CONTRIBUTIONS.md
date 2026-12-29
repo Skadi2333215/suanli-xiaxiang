@@ -46,3 +46,7 @@
 - [davidkonrad/Crudder #36](https://github.com/davidkonrad/Crudder/pull/36)
 
 如果你在这次活动中提交了修复，欢迎在[交流与协作](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=community.yml)留言，带上原 Issue 和 PR 链接，方便核对。
+
+## 后续贡献
+
+- [OmniForge #12](https://github.com/asny374/OmniForge/pull/12) · **已提交，待审核**。修正底栏将排队任务显示为「执行中」的问题，并优先展示正在执行的任务。三个模拟用例通过，未做 Windows 真机验证。
