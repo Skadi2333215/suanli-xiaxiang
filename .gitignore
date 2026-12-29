@@ -34,3 +34,6 @@ supabase/.branches/
 
 # local data / misc
 /cache
+
+.vercel
+.env*

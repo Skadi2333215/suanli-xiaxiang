@@ -15,6 +15,8 @@ export const auth = betterAuth({
       clientId: process.env.GITHUB_CLIENT_ID as string,
       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
       // 默认 scope 是 read:user + user:email，足够读公开仓库/issue（见 lib/github.ts）
+      // 每次 GitHub 登录都用最新 profile 更新 user（name/image/githubLogin）
+      overrideUserInfoOnSignIn: true,
       mapProfileToUser: (profile) => ({
         githubLogin: (profile as { login?: string }).login ?? null,
       }),
@@ -22,8 +24,10 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      // GitHub 用户名（小写登录名），用于展示与仓库归属判断；登录时自动写入
-      githubLogin: { type: "string", required: false, input: false },
+      // GitHub 用户名（登录名），用于展示与仓库归属判断。
+      // 注意：input 不能是 false。Better Auth 的 parseAdditionalUserInputFromProviderProfile
+      // 会跳过 input:false 的字段 → mapProfileToUser 返回的 githubLogin 会写不进来（实测 null）。
+      githubLogin: { type: "string", required: false, input: true },
     },
   },
   plugins: [nextCookies()],
