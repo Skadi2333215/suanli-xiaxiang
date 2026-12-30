@@ -44,6 +44,7 @@ class Volunteer:
     claims: set = field(default_factory=set)
     coauthored: set = field(default_factory=set)
     hidden: bool = False
+    recorded: set = field(default_factory=set)
 
 
 class Registry:
@@ -51,12 +52,21 @@ class Registry:
         self.people = {}
         self.manual = set()
         self.review = set()
+        self.archives = {}
 
     def profile(self, path):
         user = path.stem.lower()
-        if not re.fullmatch(LOGIN, user):
+        if not re.fullmatch(LOGIN, user) or path.is_symlink():
             raise ValueError(f"Unexpected profile filename: {path.name}")
-        lines = path.read_text(encoding="utf-8").splitlines()
+        if user in self.archives and self.archives[user][0] != path.name:
+            raise ValueError(f"Duplicate profile for {user}")
+        original = path.read_text(encoding="utf-8")
+        self.archives[user] = (path.name, original)
+        # Generated links must not become independent sources after a correction.
+        manual = without_registration(original)
+        if not manual.strip():
+            return
+        lines = manual.splitlines()
         person = Volunteer(nickname(lines[0].lstrip("# "), user), path.name)
         self.people[user] = person
         # Only the first cell of a PR table identifies a contribution.
@@ -72,6 +82,7 @@ class Registry:
                 continue
             for key in links(cell):
                 person.claims.add(key)
+                person.recorded.add(key)
                 if "<!-- coauthor -->" in line:
                     person.coauthored.add(key)
                 if "<!-- manual-adoption -->" in line:
@@ -188,6 +199,53 @@ def section(text, name, replacement=None):
     return before + begin + "\n" + replacement + "\n" + end + after
 
 
+REG_START = "<!-- registration:start -->"
+REG_END = "<!-- registration:end -->"
+
+
+def without_registration(text):
+    if REG_START not in text and REG_END not in text:
+        return text
+    section(text, "registration")  # Validate both markers before editing.
+    before, _, rest = text.partition(REG_START)
+    after = rest.partition(REG_END)[2]
+    if not after.strip():
+        return before.removesuffix("\n")
+    return before + after
+
+
+def sync_archives(registry, by_user, upstream):
+    """Write only verified issue registrations not already covered by a curated row."""
+    changes = {}
+    for user in sorted(set(registry.archives) | set(by_user)):
+        filename, original = registry.archives.get(user, (user + ".md", ""))
+        person = registry.people.get(user)
+        manual = without_registration(original)
+        updated = manual
+        if person and not person.hidden and person.issues:
+            recorded = {upstream[k].key if k in upstream else k for k in person.recorded}
+            extra = [pr for key, pr in sorted(by_user.get(user, {}).items()) if key not in recorded]
+            if extra:
+                rows = [REG_START]
+                if not manual.strip():
+                    rows += [f"# {person.name}", "", f"[GitHub · {user}](https://github.com/{user}) · "
+                             f"[查看贡献汇总](../{REPORT}#prs-{user})", ""]
+                sources = " · ".join(f"[登记帖 #{n}]({HOME}/issues/{n})" for n in person.issues)
+                rows += ["## 自动收录的登记", "", sources, "", "| 上游 PR | 进度 |", "| --- | --- |"]
+                rows.extend(f"| {pr.link()} | {STATES[pr.state]} |" for pr in extra)
+                rows.append(REG_END)
+                block = "\n".join(rows) + "\n"
+                if REG_START in original:
+                    updated = section(original, "registration", "\n".join(rows[1:-1]))
+                else:
+                    updated = (manual + "\n" if manual else "") + block
+                person.profile = filename
+        if updated != original:
+            # Only a file consisting entirely of generated text can disappear.
+            changes[f"{PROFILES}/{filename}"] = updated or None
+    return changes
+
+
 def last_known(report):
     """Read only the previously generated progress lists, never stories in the report."""
     known = {}
@@ -254,6 +312,7 @@ def progress(user, person, records):
 
 def render(registry, upstream, report, readme):
     by_user, total = verify(registry, upstream, last_known(report))
+    archives = sync_archives(registry, by_user, upstream)
     other = list(other_contributions(report))
     users = set(by_user) | {user for user, _ in other}
     projects = {repo for repo, _ in total}
@@ -302,7 +361,7 @@ def render(registry, upstream, report, readme):
         return row[1] + " " + STATES[total[key].state] + " |"
 
     readme = re.sub(r"^(\| [^|\n]+ \| [^|\n]+ \|) [^|\n]* \|$", update_example, readme, flags=re.M)
-    return {REPORT: report, "README.md": readme}, headline
+    return {REPORT: report, "README.md": readme, **archives}, headline
 
 
 def main():
@@ -314,7 +373,7 @@ def main():
     registry.collect(ROOT)
     upstream = lookup(registry.keys())
     output, headline = render(registry, upstream, current[REPORT], current["README.md"])
-    changed = [name for name in output if output[name] != current[name]]
+    changed = [name for name in output if name not in current or output[name] != current[name]]
     result = "、".join(changed) if changed else "汇总已是最新，无需提交"
     summary = [headline, result, *sorted(registry.review)]
     print("\n".join(summary))
@@ -324,7 +383,13 @@ def main():
     if args.check:
         return int(bool(changed))
     for name in changed:
-        (ROOT / name).write_text(output[name], encoding="utf-8")
+        path = ROOT / name
+        if path.is_symlink() or path.parent.is_symlink():
+            raise ValueError(f"Unexpected symlink: {name}")
+        if output[name] is None:
+            path.unlink()
+        else:
+            path.write_text(output[name], encoding="utf-8")
     return 0
 
 

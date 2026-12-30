@@ -143,6 +143,66 @@ class RegistryTests(unittest.TestCase):
         self.r.issue(issue("https://github.com/Org/Project/issues/1"), [])
         self.assertTrue(self.r.review)
 
+    def test_verified_registration_creates_a_profile_only_once(self):
+        self.r.issue(issue(URL + "\n### 希望怎样署名？\n\nAnn Lee"), [])
+        out, _ = sync.render(self.r, live(), REPORT, HOME)
+        name = "志愿者档案/ann.md"
+        self.assertIn("# Ann Lee", out[name])
+        self.assertIn("[档案](" + name + ")", out[sync.REPORT])
+        self.assertEqual(out[name].count(URL), 1)
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "ann.md"
+            p.write_text(out[name], encoding="utf-8")
+            r = sync.Registry()
+            r.profile(p)
+            self.assertEqual(r.keys(), [])
+            r.issue(issue(URL + "\n### 希望怎样署名？\n\nAnn Lee"), [])
+            again, _ = sync.render(r, live(), out[sync.REPORT], out["README.md"])
+            self.assertNotIn(name, again)
+            self.assertEqual(again[sync.REPORT], out[sync.REPORT])
+            merged, _ = sync.render(r, live("MERGED"), out[sync.REPORT], HOME)
+            self.assertIn("已合并", merged[name])
+
+    def test_addition_and_withdrawal_preserve_curated_rows(self):
+        self.profile(f"| {URL} | testing notes |")
+        self.r.issue(issue(URL + "\n" + URL + "3"), [])
+        extra = sync.Pull("Org/Project", 123, "ann", "OPEN")
+        out, _ = sync.render(self.r, {**live(), extra.key: extra}, REPORT, HOME)
+        name = "志愿者档案/ann.md"
+        self.assertIn("testing notes", out[name])
+        self.assertIn(extra.link(), out[name])
+        self.assertNotIn(live()[KEY].link(), out[name])
+        original = self.r.archives["ann"][1]
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "ann.md"
+            p.write_text(out[name], encoding="utf-8")
+            r = sync.Registry()
+            r.profile(p)
+            self.assertEqual(r.keys(), [KEY])
+            after, _ = sync.render(r, live(), out[sync.REPORT], HOME)
+            self.assertEqual(after[name], original)
+
+    def test_no_public_profile_for_hidden_or_unmatched_registration(self):
+        for body, author in [(URL, "bob"), (URL + "\n### 希望怎样署名？\n不展示", "ann")]:
+            r = sync.Registry()
+            r.issue(issue(body), [])
+            out, _ = sync.render(r, live(author=author), REPORT, HOME)
+            self.assertNotIn("志愿者档案/ann.md", out)
+
+    def test_corrected_registration_cannot_retain_generated_evidence(self):
+        self.r.issue(issue(), [])
+        out, _ = sync.render(self.r, live(), REPORT, HOME)
+        name = "志愿者档案/ann.md"
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "ann.md"
+            p.write_text(out[name], encoding="utf-8")
+            r = sync.Registry()
+            r.profile(p)
+            r.issue(issue(URL + "\n### 希望怎样署名？\n不展示"), [])
+            private, _ = sync.render(r, live(), out[sync.REPORT], HOME)
+            self.assertIsNone(private[name])
+            self.assertNotIn(URL, private[sync.REPORT])
+
     def test_malformed_markers_fail_closed(self):
         for text in ["", REPORT * 2, REPORT.replace("stats:start", "missing")]:
             with self.assertRaises(ValueError):
