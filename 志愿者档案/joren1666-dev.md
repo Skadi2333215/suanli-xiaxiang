@@ -2,17 +2,17 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日（北京时间），向 **51 个上游项目提交 73 份 PR**，其中 [12 份已合并](#已合并)、[57 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
+截至 2026 年 12 月 30 日 11:55（北京时间），向 **52 个上游项目提交 77 份 PR**，其中 [12 份已合并](#已合并)、[61 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
 
-[登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 的 72 份 PR 已包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6) 和[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 中的上游记录。另有 1 份来自[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。两份档案更新本身不计入上游 PR。
+[登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6)、[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 和[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。按上游仓库和 PR 编号去重，档案更新本身不计入上游 PR。
 
-本地验证结果由志愿者提供，使用 Windows 环境，代码与测试有 OpenAI Codex 和 Antigravity 协助。维护者核对了公开链接、作者和上游状态，另行复核的范围见 ao5 记录。
+本地验证结果由志愿者提供，使用 Windows 环境，代码与测试有 OpenAI Codex 和 Antigravity 协助。前批记录由维护者核对公开链接、作者和上游状态，另行复核的范围见 ao5 记录。
 
 ## 已合并
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
-| [li20240713/EQReply #5](https://github.com/li20240713/EQReply/pull/5) | 跟进[长期记忆求助](https://github.com/wanhenger/suanli-xiaxiang/issues/8)。在 V1.4.4 上优先保留未完成的约定，摘要放不下时保留旧进度，允许重试。 | Windows、Python 3.12 下整组 87 项测试通过，其中摘要测试 12 项。只用临时存档与模拟响应，未使用真实聊天或在线模型。 | 已合并 |
+| [li20240713/EQReply #5](https://github.com/li20240713/EQReply/pull/5) | 跟进[摘要与约定保留问题](https://github.com/li20240713/EQReply/issues/1)和[长期记忆求助](https://github.com/wanhenger/suanli-xiaxiang/issues/8)。在 V1.4.4 上优先保留未完成的约定，摘要放不下时保留旧进度，允许重试。 | Windows、Python 3.12 下整组 87 项测试通过，其中摘要测试 12 项。只用临时存档与模拟响应，未使用真实聊天或在线模型。 | 已合并 |
 | [aprameyak/llm-load-balancer #52](https://github.com/aprameyak/llm-load-balancer/pull/52) | [异常限额导致无法选出服务](https://github.com/aprameyak/llm-load-balancer/issues/50)。校验计数和剩余额度，防止坏数据影响正常服务，保留未设置限额的行为。 | 构建通过，116 项测试通过。Windows 上原有 lint 通配符失效，显式检查 9 个源文件通过。未调用真实模型。 | 已合并 |
 | [adeutscher/RedShirt.Example.JobWorker #149](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/149) | [简化 ActiveMQ 订阅停止机制（#109）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/109)。以 `AddOnStopCallback` 替代常驻后台等待任务。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
 | [adeutscher/RedShirt.Example.JobWorker #150](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/150) | [简化 RabbitMQ 订阅停止机制（#110）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/110)。在停止回调中通过后台任务执行器安全取消异步消费者。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
@@ -29,10 +29,13 @@
 
 其中 MSBuild.Version.Target #42 已获批准，仍待上游合并，计入开放。
 
-### 功能与兼容性 · 14 份
+### 功能与兼容性 · 17 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [li20240713/EQReply #6](https://github.com/li20240713/EQReply/pull/6) | [长期记忆分层与来源核对](https://github.com/li20240713/EQReply/issues/2)。按会话区分事实、事件和近期话题，过滤失效记录，限制起草时的记忆预算。 | 117 项测试通过，另用 100 轮模拟更新验证约定保留与取消，未测试真实模型。 | 开放 |
+| [li20240713/EQReply #7](https://github.com/li20240713/EQReply/pull/7) | [联系人独立关系画像](https://github.com/li20240713/EQReply/issues/3)。手动编辑、独立删除，仅由用户明确选用，按应用、会话和群成员核对身份。 | 111 项测试通过，与分层记忆合并测试 126 项通过。离屏验证窗口和同名联系人，未连接真实微信。 | 开放 |
+| [li20240713/EQReply #8](https://github.com/li20240713/EQReply/pull/8) | [只从确认采用的回复学习偏好](https://github.com/li20240713/EQReply/issues/4)。默认暂停，区分复制、填入和最终确认，按对象和场景统计，可暂停或重置。 | 114 项测试通过，与分层记忆和联系人画像合测 138 项通过。检查过落盘内容，无需真实聊天或在线模型。 | 开放 |
 | [NexusTools/node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [Express 找不到模板引擎](https://github.com/NexusTools/node-nhp/issues/3)。补上包级 `__express` 入口，成功或出错都释放文件监听器。 | 29 项测试通过，另用 Express 5 验证自动发现、并发渲染和报错后重试。 | 开放 |
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
@@ -48,10 +51,11 @@
 | [signature-opensource/CK-MQTT #39](https://github.com/signature-opensource/CK-MQTT/pull/39) | [构建器返回类型无法直接订阅 `OnMessage`（#38）](https://github.com/signature-opensource/CK-MQTT/issues/38)。将 `MQTTClientBuilder.Build()` 返回类型调整为 `MQTTClientAgent`。 | 编译与新增工厂类型契约单元测试通过。 | 开放 |
 | [Tuasco/router-quack #67](https://github.com/Tuasco/router-quack/pull/67) | [支持为路由器配置自定义 `hostname`（#3）](https://github.com/Tuasco/router-quack/issues/3)。在 YAML 与核心模型中新增可选 `Hostname`，输出配置时优先采用并保留原名做拓扑关联。 | 157 项 TUnit 单元测试全部通过。 | 开放 |
 
-### 缺陷修复与性能 · 17 份
+### 缺陷修复与性能 · 18 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [codemonkey-uk/local_time #28](https://github.com/codemonkey-uk/local_time/pull/28) | [选区失效时的时间提示框异常](https://github.com/codemonkey-uk/local_time/issues/26)。选区不存在时隐藏提示框，避免读取空对象的 isCollapsed。仅关联原问题，未请求自动关闭。 | 9 项测试通过。在 Chrome 移除 iframe 后手动调用原回调可复现异常，修复后正常隐藏。未复现 CSS 警告或扩展停用。 | 开放 |
 | [democritus-project/d8s-json #50](https://github.com/democritus-project/d8s-json/pull/50) | [键名含冒号时，搜索结果会截断或误匹配](https://github.com/democritus-project/d8s-json/issues/5)。改为遍历对象和数组，保留完整路径。 | 3 项新增测试先复现问题，修复后全部 16 项测试通过。 | 开放 |
 | [jonastirona/ao5 #11](https://github.com/jonastirona/ao5/pull/11) | [为计时格式补测试](https://github.com/jonastirona/ao5/issues/3)，修复分析页四舍五入后出现 `1:60.00` 的问题，正确显示为 `2:00.00`。 | 18 项测试通过，未构建完整工作区。[Vercel 预览部署需项目方授权](https://github.com/jonastirona/ao5/pull/11#issuecomment-8205517754)。 | 开放 |
 | [neogentrics/AutoDownloader #54](https://github.com/neogentrics/AutoDownloader/pull/54) | [限制持续增长的日志队列](https://github.com/neogentrics/AutoDownloader/issues/45)。内存只保留最近 2,048 条，订阅和文件导出仍保留完整记录。 | Release 构建和 448 项测试通过，另验证并发写入和清空队列。 | 开放 |
