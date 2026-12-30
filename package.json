@@ -2,7 +2,7 @@
   "name": "suanli-gongshe",
   "version": "0.1.0",
   "private": true,
-  "description": "算力公社 — 公益算力互助社区。登记 GitHub 仓库 + Issue，求助墙与评论区。",
+  "description": "算力下乡 · 赛博扶贫 — 线上求助墙。把闲着的算力、时间和经验，用在真实的开发问题上。",
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "next build",

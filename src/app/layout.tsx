@@ -5,8 +5,9 @@ import "./design.css";
 import "./pages.css";
 
 export const metadata: Metadata = {
-  title: "算力公社",
-  description: "算力公社是一个公益算力互助社区。登记开源项目的算力需求，或用闲置算力帮个忙。",
+  title: "算力下乡 · 赛博扶贫",
+  description:
+    "算力下乡 —— 把闲着的算力、时间和经验，用在真实的开发问题上。这里是「算力下乡」的线上求助墙。",
   icons: { icon: "/images/logo.svg" },
 };
 

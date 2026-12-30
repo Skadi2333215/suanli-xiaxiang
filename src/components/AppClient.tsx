@@ -28,7 +28,9 @@ interface Config {
   devLogin: boolean;
 }
 
-/** 首页「求 Star」入口指向的本项目 GitHub 仓库 */
+/** 算力下乡原项目（小白龙 Mars 发起）。「算力下乡」这个名字、规则和求助帖都以它为主。 */
+const UPSTREAM_REPO = "https://github.com/wanhenger/suanli-xiaxiang";
+/** 本站（线上求助墙）的源码仓库，服务上面的原项目。 */
 const SOURCE_REPO = "https://github.com/kindredzhang/suanli-gongshe";
 
 export function AppClient() {
@@ -113,7 +115,7 @@ function App() {
       }
       if (config.devLogin) {
         void confirm({
-          title: "登录算力公社",
+          title: "登录算力下乡",
           message: `${reason}<br>本地开发模式：使用模拟账号 <strong>linyan</strong> 登录（未配置 GitHub OAuth）。`,
           label: "用 GitHub 登录",
           github: true,
@@ -158,7 +160,7 @@ function App() {
           <a className="brand" href="#home" onClick={(e) => { e.preventDefault(); go("home"); }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo.svg" width="36" height="36" alt="" />
-            算力公社
+            算力下乡
           </a>
           <nav className="nav" aria-label="主导航">
             <a href="#home" aria-current={activeNav === "home" ? "page" : undefined} onClick={(e) => { e.preventDefault(); go("home"); }}>
@@ -247,7 +249,9 @@ function App() {
                     <h1 id="slogan" tabIndex={-1}>
                       显卡不摸鱼，<span>算力来串门。</span>
                     </h1>
-                    <p>公益算力互助社区，让闲置的算力帮上需要它的开源项目。</p>
+                    <p>
+                      算力下乡 · 赛博扶贫 —— 把闲着的算力、时间和经验，用在真实的开发问题上。
+                    </p>
                     <div className="hero-actions">
                       <a className="btn primary" href="#new" onClick={(e) => { e.preventDefault(); go("new"); }}>
                         <Icon name="plus" size={18} />
@@ -364,10 +368,24 @@ function App() {
                   </div>
                   <div className="source-copy">
                     <h2 id="source-title">
-                      算力公社也是开源项目
-                      <span>GPU 不摸鱼，代码也不摸鱼。</span>
+                      算力下乡 · 赛博扶贫
+                      <span>把闲着的算力、时间和经验，用在真实的开发问题上。</span>
                     </h2>
-                    <p>
+                    <p className="source-line">
+                      <span className="source-tag">原项目</span>
+                      <a
+                        className="source-repo"
+                        href={UPSTREAM_REPO}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        wanhenger/suanli-xiaxiang
+                        <Icon name="external" size={15} />
+                      </a>
+                      <span className="source-desc">小白龙 Mars 发起 · 求助 / 贡献都在这里</span>
+                    </p>
+                    <p className="source-line">
+                      <span className="source-tag secondary">本站</span>
                       <a
                         className="source-repo"
                         href={SOURCE_REPO}
@@ -377,21 +395,19 @@ function App() {
                         kindredzhang/suanli-gongshe
                         <Icon name="external" size={15} />
                       </a>
-                      <span className="source-desc">
-                        公益算力互助社区：登记求助、评论对接、状态流转，Next.js + Supabase + Better Auth。
-                      </span>
+                      <span className="source-desc">算力下乡的线上求助墙 · 开源</span>
                     </p>
                   </div>
                   <a
                     className="btn star"
-                    href={SOURCE_REPO}
+                    href={UPSTREAM_REPO}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="去 GitHub 给 kindredzhang/suanli-gongshe 点个 Star"
+                    aria-label="去 GitHub 给算力下乡原项目 wanhenger/suanli-xiaxiang 点个 Star"
                   >
                     <img src="/images/github.svg" alt="" width="18" height="18" />
                     <Icon name="star" size={16} />
-                    求 Star
+                    给原项目求 Star
                   </a>
                 </div>
               </section>

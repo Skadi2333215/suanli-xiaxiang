@@ -1,4 +1,4 @@
--- 算力公社 初始 schema
+-- 算力下乡 · 赛博扶贫（线上求助墙）初始 schema
 -- 1) Better Auth 的 4 张表（user / session / account / verification）+ githubLogin 扩展字段
 -- 2) 业务表：requests（求助登记）/ comments（评论）
 -- 列名与类型对齐 better-auth 1.7.32 的 getAuthTables()：id 为 text，date 为 timestamptz，boolean 为 boolean
@@ -54,7 +54,7 @@ create table if not exists "verification" (
   "updatedAt"  timestamptz not null default now()
 );
 
--- ── 算力公社 业务表 ───────────────────────────────────────────────────────
+-- ── 算力下乡 · 赛博扶贫 业务表 ───────────────────────────────────────────────────────
 
 create table if not exists requests (
   id            bigserial   primary key,

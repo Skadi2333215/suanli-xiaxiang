@@ -1,20 +1,31 @@
 <p align="center">
-  <img src="public/images/gpu.png" alt="算力公社 · 带着爱心来串门的像素显卡" width="240">
+  <img src="public/images/gpu.png" alt="算力下乡 · 带着爱心来串门的像素显卡" width="240">
 </p>
 
-<h1 align="center">算力公社 · suanli-gongshe</h1>
+<h1 align="center">算力下乡 · 赛博扶贫（线上求助墙）</h1>
 
 <p align="center"><strong>显卡不摸鱼，算力来串门。</strong></p>
 
-<p align="center">公益算力互助社区 · <a href="https://mutualgrid.online">mutualgrid.online</a> · <a href="https://github.com/kindredzhang/suanli-gongshe">GitHub</a></p>
+<p align="center"><a href="https://mutualgrid.online">mutualgrid.online</a> · <a href="https://github.com/kindredzhang/suanli-gongshe">本站源码</a> · <a href="https://github.com/wanhenger/suanli-xiaxiang">算力下乡原项目</a></p>
 
-算力公社是一个**公益算力互助社区**：有富余算力的人（有一张闲着的显卡、一台空着的机器），来帮一把暂时算力紧缺的开源项目。
+> **算力下乡** 是 [小白龙 Mars](https://github.com/wanhenger) 在抖音发起的一场志愿互助：把闲着的算力、时间和经验，用在真实的开发问题上。
+> 原项目在 **[wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang)** —— 求助、贡献登记、志愿者荣誉墙、规则都以那边为准。
+> **本站（`kindredzhang/suanli-gongshe`）是「算力下乡」的线上求助墙**：把大家的求助摆到一个能按状态筛选、能评论对接的页面上，帮原项目分担「谁在求助、谁在帮」这件事，不另起炉灶。
 
 - 求助者在**求助墙**登记自己的 GitHub 仓库 + 一句话诉求；有对应的 GitHub Issue 就贴上链接（**选填**），没有也可以直接登记
 - 愿意帮忙的人在卡片**评论区**留言、对接
 - 需求细节（环境、日志、验收）写在 GitHub Issue 里，平台只在项目层留痕、不复制 issue 内容
 - 状态流转：`求援中 → 已对接 → 已解决`，另有 `已撤回`；只有作者能改
 - 登录、仓库列表、Issue 下拉全部走 GitHub（Better Auth + GitHub OAuth），不用单独注册账号
+
+### 跟原项目的关系（主从关系）
+
+| | 是什么 | 去哪儿 |
+| --- | --- | --- |
+| **主** | 算力下乡原项目（[wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang)） | 求助帖模板、贡献登记、荣誉墙、发起人小白龙 Mars 的规则 |
+| **从** | 本站 `kindredzhang/suanli-gongshe`（[mutualgrid.online](https://mutualgrid.online)） | 线上求助墙；首页的「求 Star」和「原项目」链接都指向上面那个仓库 |
+
+原项目的求助流程（在 GitHub 开 issue、按模板填、等志愿者来认领）不变；本站只是把求助信息汇总展示，方便更直观地看到「谁在求助」。
 
 技术栈：**Next.js 16 (App Router, React 19) · Supabase (Postgres) · Better Auth (GitHub OAuth) · Vercel**
 
@@ -28,7 +39,7 @@
 | 评论区 | 每张卡一条平铺评论流，作者带「作者」标记；Ctrl/⌘+Enter 快捷发表 |
 | 状态流转 | 作者可在详情页把求助标记为「已对接」「已解决」或「撤回求助」，非法流转被服务端拒绝 |
 | 我的登记 | 只看自己登记过的求助 |
-| 求 Star 入口 | 首页底部有一张「算力公社也是开源项目」卡片，展示本项目仓库与一句话简介，点「求 Star」新窗口打开 GitHub 仓库 |
+| 原项目入口 | 首页底部有一张「算力下乡 · 赛博扶贫」卡片：**原项目** [wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang) 排第一（「求 Star」按钮指向它），**本站** `kindredzhang/suanli-gongshe` 排第二，都在新窗口打开 |
 | 登录 | GitHub OAuth（Better Auth）；本地无 OAuth 凭据时可用 `DEV_LOGIN` 模拟账号 `linyan` 走通全流程 |
 
 ## 快速开始
@@ -159,7 +170,7 @@ suanli-gongshe/
 - **Vercel**：项目 `kindred-works/suanli-gongshe`，已连接 GitHub 仓库 `kindredzhang/suanli-gongshe` → push 到 `main` 自动部署（也可手动 `vercel deploy --prod`）
 - **Supabase**：云项目 `kindred-lab`（ref `slnzfctpqknzzuemujla`，Northeast Asia Tokyo），迁移 `0001_init.sql` + `0002_issue_optional.sql` 已应用
 - **DNS**（Spaceship）：`A @ → 216.198.79.1`、`A @ → 64.29.17.1`、`CNAME www → c2a9a9a56b1da874.vercel-dns-017.com`
-- **GitHub OAuth App**：`算力公社 MutualGrid`，callback 同时登记了 `https://mutualgrid.online/api/auth/callback/github` 与 `http://127.0.0.1:3100/api/auth/callback/github`
+- **GitHub OAuth App**：`算力公社 MutualGrid`（GitHub 上的 app 名字，改不动就算了），callback 同时登记了 `https://mutualgrid.online/api/auth/callback/github` 与 `http://127.0.0.1:3100/api/auth/callback/github`
 
 Vercel 上的 9 个环境变量（production）：`NEXT_PUBLIC_SUPABASE_URL`、`NEXT_PUBLIC_SUPABASE_ANON_KEY`、`SUPABASE_SERVICE_ROLE_KEY`、`DATABASE_URL`、`BETTER_AUTH_SECRET`、`BETTER_AUTH_URL=https://mutualgrid.online`、`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`、`DEV_LOGIN=0`。
 
@@ -200,7 +211,7 @@ Vercel 上的 9 个环境变量（production）：`NEXT_PUBLIC_SUPABASE_URL`、`
 - **字体**：中文走 `PingFang SC / Microsoft YaHei / Noto Sans CJK`，拉丁字母走系统 UI 字体
 - **动效**：统一 `--time: 180ms ease-out`；卡片 hover 轻抬；`prefers-reduced-motion` 下全部关掉
 - **路由**：hash 路由 `#home` `#new` `#a/<id>` `#mine`（与设计稿一致，无刷新切页）
-- **求 Star 卡片**：求助墙下方一张「算力公社也是开源项目」卡片（`#source`），左边星标 icon、中间仓库名 + 一句话简介、右边黑色「求 Star」按钮（GitHub 图标 + 黄星），外链新窗口打开 `https://github.com/kindredzhang/suanli-gongshe`；手机端按钮撑满一行
+- **原项目卡片**：求助墙下方一张「算力下乡 · 赛博扶贫」卡片（`#source`），左边星标 icon、中间两行入口 —— **原项目** `wanhenger/suanli-xiaxiang`（排第一）+ **本站** `kindredzhang/suanli-gongshe`，右边黑色「给原项目求 Star」按钮（GitHub 图标 + 黄星）指向原仓库；外链新窗口打开，手机端按钮撑满一行
 
 首页首屏长这样（显卡 logo 就是上面那张 `public/images/gpu.png`）：
 
@@ -214,24 +225,29 @@ Vercel 上的 9 个环境变量（production）：`NEXT_PUBLIC_SUPABASE_URL`、`
 
 ## 共同开发 / 参与贡献
 
-欢迎一起把算力公社做得更好用。参与方式：
+> 先提醒一句：**「算力下乡」的主项目在 [wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang)**。
+> 想求助、想登记贡献、想上志愿者荣誉墙、想看规则 —— 都请去原项目。本站只做「线上求助墙」这一件事，别让志愿者的力量分散。
 
-1. **用起来**：去 <https://mutualgrid.online> 登记你的求助，或者帮别人一把；觉得有用就顺手点个 Star。
-2. **提 Issue**：bug、想法、体验问题都可以开 GitHub Issue（[新建 Issue](https://github.com/kindredzhang/suanli-gongshe/issues/new)），最好说清复现步骤或使用场景。
-3. **提 PR**：
+欢迎一起把这个求助墙做得更好用。参与方式：
+
+1. **用起来**：去 <https://mutualgrid.online> 登记你的求助，或者帮别人一把。
+2. **给原项目点 Star**：去 [wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang) 点个 Star，这是对发起人和志愿者最直接的支持。
+3. **提 Issue**：本站的 bug、想法、体验问题可以开 GitHub Issue（[新建 Issue](https://github.com/kindredzhang/suanli-gongshe/issues/new)），最好说清复现步骤或使用场景；**关于求助内容/贡献登记的，请去原项目开**。
+4. **提 PR**：
    - Fork 本仓库 → 从 `main` 切一个分支（如 `feat/xxx`、`fix/xxx`）
    - 本地按「快速开始」跑起来（`npm install` → `npm run db:migrate` → `npm run dev`）
    - 改动尽量小而聚焦，一个 PR 只做一件事；提交前跑 `npx tsc --noEmit`（有 lint 脚本的话也跑一下）
    - PR 描述里写清楚：改了什么、为什么、怎么验证的；有界面改动的附一张截图
-4. **开发约定**：
+5. **开发约定**：
    - 样式沿用 `design.css` / `pages.css` 里的 CSS 变量与类名，不引入 UI 框架
    - 服务端校验（`src/lib/validation.ts`）与前端表单校验保持同一套规则
    - 数据库改动用新的迁移文件 `supabase/migrations/000N_xxx.sql`，不要改已应用的旧文件（`node scripts/migrate.mjs` 会按文件名记录到 `_migrations`，幂等）
    - 不提交 `.env.local`、`.vercel/` 等本地文件（已在 `.gitignore`）
-5. **交流**：可以直接在 GitHub Issue / PR 里讨论；遇到问题也可以在站内求助墙上开一条登记。
+6. **交流**：可以直接在 GitHub Issue / PR 里讨论；遇到问题也可以在站内求助墙上开一条登记。
 
 ## 致谢
 
+- **算力下乡** 原项目：[wanhenger/suanli-xiaxiang](https://github.com/wanhenger/suanli-xiaxiang)，发起人小白龙 Mars
 - 设计稿：OpenDesign + Pi + GPT-6.3 Astra（high）产出
 - 像素显卡 / 草地 / 头像：设计稿自带素材
 - 技术栈：[Next.js](https://nextjs.org) · [Supabase](https://supabase.com) · [Better Auth](https://www.better-auth.com) · [Vercel](https://vercel.com)
