@@ -11,15 +11,18 @@ import {
   SITE_URL,
 } from "@/lib/repo";
 import { SOURCE_LABEL, STATUS_LABEL, type HelpRequest, type RequestStatus } from "@/lib/types";
+import { OFFICIAL_GROUPS } from "@/lib/groups";
 import { Avatar, Icon } from "./Icon";
+import { JoinGroups } from "./JoinGroups";
 import { timeAgo } from "./time";
 
-type Route = { page: "home" } | { page: "detail"; id: string };
+type Route = { page: "home" } | { page: "detail"; id: string } | { page: "join" };
 
 function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, "");
   const m = h.match(/^a\/(gh-\d+|site-\d+)$/);
   if (m) return { page: "detail", id: m[1] };
+  if (h === "join") return { page: "join" };
   return { page: "home" };
 }
 
@@ -321,6 +324,14 @@ export function AppClient() {
                     <span className="source-desc">你正在看的这个网站 · 代码在主仓库 web/ 目录</span>
                   </p>
                   <p className="source-line">
+                    <span className="source-tag secondary">群聊</span>
+                    <a className="source-repo" href="#join" onClick={(e) => { e.preventDefault(); go("join"); }}>
+                      加入算力下乡服务区
+                      <Icon name="arrow" size={15} />
+                    </a>
+                    <span className="source-desc">{"官方" + OFFICIAL_GROUPS.map((g) => g.platform + "群").join(" · ") + " · 扫码或搜群号"}</span>
+                  </p>
+                  <p className="source-line">
                     <span className="source-tag secondary">贡献</span>
                     <a className="source-repo" {...ext(CONTRIBUTION_FORM_URL)}>
                       登记贡献
@@ -345,6 +356,8 @@ export function AppClient() {
               </div>
             </section>
           </div>
+        ) : route.page === "join" ? (
+          <JoinGroups onBack={() => go("home")} />
         ) : (
           <Detail key={route.page === "detail" ? route.id : ""} id={route.page === "detail" ? route.id : ""} listItem={requests.find((r) => r.id === (route.page === "detail" ? route.id : "")) ?? null} onBack={() => go("home")} />
         )}
