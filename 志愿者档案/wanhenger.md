@@ -4,7 +4,7 @@
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
-截至 2026 年 12 月 30 日（北京时间），共参与 34 个上游仓库，提交 35 份 PR。其中 10 份已合并，1 份手动采纳，24 份开放。点击每一行的 PR 可以查看最新进展。
+截至 2026 年 12 月 30 日（北京时间），向 34 个上游仓库提交 35 份 PR。其中 10 份已合并，1 份手动采纳，24 份开放。另为 1 个项目交付成片评审。
 
 ## 已合并 · 10 份
 
@@ -55,6 +55,10 @@
 | [ykominami/mdextab #150](https://github.com/ykominami/mdextab/pull/150) | 修复紧凑表格单元格渲染并补充 RSpec 测试。 |
 | [mwennrich/echoserver #49](https://github.com/mwennrich/echoserver/pull/49) | 仅对流式响应执行刷新操作，并传递刷新错误。 |
 | [mniak/bench #60](https://github.com/mniak/bench/pull/60) | 支持为每个测试程序设置独立的超时时间。 |
+
+## 成片评审 · 1 份
+
+响应[《知知》第一集求助 #9](https://github.com/wanhenger/suanli-xiaxiang/issues/9)，对照[作者提供的成片](https://github.com/m668689/zhizhi/tree/12e70ea0ddcd5fc766b28cf87529bec471a881f4)核对画面、旁白和字幕，定位两处原文高亮错位或遮挡。[已交付带时间码的修改建议、120 秒 16 镜试剪方案和周更流程建议](https://github.com/wanhenger/suanli-xiaxiang/issues/9#issuecomment-8209099409)。未重剪或发布成片，不计入 PR 数。
 
 ---
 
