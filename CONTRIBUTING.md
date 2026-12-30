@@ -1,6 +1,6 @@
 # 参与算力下乡
 
-[登记一项或一批贡献](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [找一个求助](https://github.com/wanhenger/suanli-xiaxiang/issues?q=is%3Aissue%20is%3Aopen%20%22%5B%E6%B1%82%E5%8A%A9%5D%22%20in%3Atitle) · [志愿者荣誉墙](CONTRIBUTORS.md)
+[登记一项或一批贡献](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [找一个求助](https://github.com/wanhenger/suanli-xiaxiang/issues?q=is%3Aissue%20is%3Aopen%20%22%5B%E6%B1%82%E5%8A%A9%5D%22%20in%3Atitle) · [志愿者荣誉墙](志愿者荣誉墙.md)
 
 ## 已经帮过忙了
 
@@ -18,8 +18,8 @@
 
 ## 想自己维护个人页
 
-1. Fork 本仓库，从 `main` 新建分支。复制[个人页模板](contributions/_template.md)，文件名使用小写的 GitHub 用户名，例如 `contributions/wanhenger.md`。已有个人页就直接更新。
-2. 保留上游链接，写一句你解决了什么，再补上已知的验证结果或进度。批量登记可参考[这份个人页](contributions/wanhenger.md)。
+1. Fork 本仓库，从 `main` 新建分支。复制[个人页模板](志愿者档案/个人档案模板.md)，文件名使用小写的 GitHub 用户名，例如 `志愿者档案/wanhenger.md`。已有个人页就直接更新。
+2. 保留上游链接，写一句你解决了什么，再补上已知的验证结果或进度。批量登记可参考[这份个人页](志愿者档案/wanhenger.md)。
 3. 向本仓库的 `main` [提交一份 PR](https://github.com/wanhenger/suanli-xiaxiang/compare)。只改自己的明细即可，维护者核对后负责更新汇总和荣誉墙。已经填过表单的话，在 PR 中贴上登记帖即可。
 
 项目代码请提交给各自的上游仓库。这里集中记录贡献与反馈，不用再上传项目源码。
@@ -31,5 +31,5 @@
 ## 记录怎么更新
 
 - 维护者按公开链接核对贡献者、内容和状态。按上游仓库及 PR 编号去重。多人协作可以分别署名，同一份 PR 在全站只计一次。
-- 把已核实的记录加入个人页，按署名意愿更新[荣誉墙](CONTRIBUTORS.md)，再更新[全体汇总](CONTRIBUTIONS.md)和核对日期。待核实的记录留在登记帖，合并或手动采纳以[统计说明](CONTRIBUTIONS.md)为准。
+- 把已核实的记录加入个人页，按署名意愿更新[荣誉墙](志愿者荣誉墙.md)，再更新[全体汇总](贡献成果汇总.md)和核对日期。待核实的记录留在登记帖，合并或手动采纳以[统计说明](贡献成果汇总.md)为准。
 - 有新进展或需要更正署名，可以在原登记帖补充，或提交个人页更新。登记帖关闭只表示整理完成，上游进展单独记录。

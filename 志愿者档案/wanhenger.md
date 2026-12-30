@@ -1,6 +1,6 @@
 # 小白龙 Mars
 
-[GitHub · wanhenger](https://github.com/wanhenger) · [志愿者荣誉墙](../CONTRIBUTORS.md) · [全体贡献](../CONTRIBUTIONS.md)
+[GitHub · wanhenger](https://github.com/wanhenger) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [全体贡献](../贡献成果汇总.md)
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
@@ -52,4 +52,4 @@
 
 ---
 
-[登记你的贡献](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [复制个人页模板](_template.md) · [返回首页](../README.md)
+[登记你的贡献](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [复制个人页模板](个人档案模板.md) · [返回首页](../README.md)

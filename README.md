@@ -10,7 +10,7 @@
 
 [**我有项目问题**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=project-help.yml) · [**我想当志愿者**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=community.yml) · [**看看谁需要帮忙**](https://github.com/wanhenger/suanli-xiaxiang/issues?q=is%3Aissue%20is%3Aopen%20%22%5B%E6%B1%82%E5%8A%A9%5D%22%20in%3Atitle)
 
-[**登记我的贡献**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [**志愿者荣誉墙**](CONTRIBUTORS.md) · [**全体贡献汇总**](CONTRIBUTIONS.md)
+[**登记我的贡献**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [**志愿者荣誉墙**](志愿者荣誉墙.md) · [**全体贡献汇总**](贡献成果汇总.md)
 
 ## 我们现在做什么
 
@@ -22,11 +22,11 @@
 
 [打开贡献登记表](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml)，贴上公开链接就行。**一批贡献只开一条 Issue**，可以每行贴一个 PR，也可以粘贴整张表格。没有 PR 的复现、测试和审查同样欢迎。
 
-核对后，我们会按你的署名意愿更新[志愿者荣誉墙](CONTRIBUTORS.md)和个人页。也可以[自己提交个人页](CONTRIBUTING.md)，把最想分享的故事写下来。
+核对后，我们会按你的署名意愿更新[志愿者荣誉墙](志愿者荣誉墙.md)和个人页。也可以[自己提交个人页](CONTRIBUTING.md)，把最想分享的故事写下来。
 
 ## 大家一起做成了什么
 
-截至 2026 年 12 月 30 日，**28 个上游仓库，29 份 PR，11 份获采纳**。其中 10 份已合并，1 份由维护者手动采纳，另有 18 份开放。[查看明细和统计说明](CONTRIBUTIONS.md)
+截至 2026 年 12 月 30 日，**28 个上游仓库，29 份 PR，11 份获采纳**。其中 10 份已合并，1 份由维护者手动采纳，另有 18 份开放。[查看明细和统计说明](贡献成果汇总.md)
 
 | 项目 | 这次搭了什么手 | 进度 |
 | --- | --- | --- |
