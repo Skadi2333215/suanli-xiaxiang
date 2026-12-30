@@ -65,3 +65,13 @@
 ---
 
 [登记你的贡献](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [复制个人页模板](个人档案模板.md) · [返回首页](../README.md)
+
+<!-- registration:start -->
+## 自动收录的登记
+
+[登记帖 #27](https://github.com/wanhenger/suanli-xiaxiang/issues/27)
+
+| 上游 PR | 进度 |
+| --- | --- |
+| [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 开放 |
+<!-- registration:end -->
