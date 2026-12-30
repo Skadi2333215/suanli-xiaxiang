@@ -1,0 +1,38 @@
+name: "登记志愿贡献"
+description: "一次登记一项或一整批贡献。支持 PR 清单、复现、测试、文档和代码审查。"
+title: "[志愿贡献] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你把时间花在别人的项目上。**一批贡献只开一条 Issue**，已经有清单就直接贴，不用逐项重填。
+        还在等上游回复的 PR 也可以登记。没有 PR 的测试、复现和审查，附上公开记录即可。
+        这里的内容和提交账号会公开显示。请先删去密钥、私人数据和未公开的代码。
+  - type: textarea
+    id: records
+    attributes:
+      label: "贡献清单"
+      description: "每行一条上游 PR 链接即可。也可粘贴现成的 Markdown 表格，或给出可公开访问的清单链接。没有 PR 时，请附上游讨论或测试报告链接并简述你做的事。"
+      placeholder: |
+        https://github.com/owner/project/pull/123
+        https://github.com/owner/another/pull/45
+
+        如果已有记录，也可以按「项目｜做了什么｜公开链接｜验证结果或进度」粘贴。
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "希望怎样署名？"
+      description: "留空使用提交这条 Issue 的 GitHub 用户名。也可填公开昵称，或写「不展示」以跳过荣誉墙和个人页。"
+      placeholder: "公开昵称 / GitHub 用户名"
+  - type: textarea
+    id: story
+    attributes:
+      label: "最想分享的一件事"
+      description: "选填。可以讲讲帮谁解决了什么、怎样确认修好了，或还需要谁搭把手。手动采纳可附维护者回复或提交链接。"
+      placeholder: "比如，原来只在横版 PDF 上消失的水印，现在六种版式都能看见了。"
+  - type: markdown
+    attributes:
+      value: |
+        有新进展时，直接在这条 Issue 下面补充链接。核对后，维护者会更新[贡献汇总](https://github.com/wanhenger/suanli-xiaxiang/blob/main/CONTRIBUTIONS.md)和[志愿者荣誉墙](https://github.com/wanhenger/suanli-xiaxiang/blob/main/CONTRIBUTORS.md)。

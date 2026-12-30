@@ -8,7 +8,9 @@
 
 这是我在抖音发起的一场志愿互助。我是小白龙 Mars。最开始，这事儿其实很简单：GitHub 上有些项目十来年还是 0 Star，维护者却一直在更新。我们想找几个这样的项目，帮他们补一个测试、修一个老问题，或者把一段没人讲清楚的文档写顺。哪怕只修一处，只要对方用得上，就值得做。
 
-[**我有项目问题**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=project-help.yml) · [**我想当志愿者**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=community.yml) · [**看看现在有哪些问题**](https://github.com/wanhenger/suanli-xiaxiang/issues) · [**贡献清单**](CONTRIBUTIONS.md)
+[**我有项目问题**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=project-help.yml) · [**我想当志愿者**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=community.yml) · [**看看谁需要帮忙**](https://github.com/wanhenger/suanli-xiaxiang/issues?q=is%3Aissue%20is%3Aopen%20%22%5B%E6%B1%82%E5%8A%A9%5D%22%20in%3Atitle)
+
+[**登记我的贡献**](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml) · [**志愿者荣誉墙**](CONTRIBUTORS.md) · [**全体贡献汇总**](CONTRIBUTIONS.md)
 
 ## 我们现在做什么
 
@@ -16,16 +18,23 @@
 
 有空十分钟也能参与：复现一个报错、留一条具体的审查意见，都算帮忙。不用捐卡、不用交账号，也不需要承诺长期值班。
 
-## 12 月 29 日 · 开张进展
+## 已经帮过忙了？留下你的名字
 
-**首批 27 份 PR，涉及 26 个仓库。** 首批核对时，9 份已合并、1 份由维护者手动采纳、17 份开放。后续提交单独记在[贡献清单](CONTRIBUTIONS.md)，不把提交、测试通过和上游合并混为一谈。
+[打开贡献登记表](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml)，贴上公开链接就行。**一批贡献只开一条 Issue**，可以每行贴一个 PR，也可以粘贴整张表格。没有 PR 的复现、测试和审查同样欢迎。
+
+核对后，我们会按你的署名意愿更新[志愿者荣誉墙](CONTRIBUTORS.md)和个人页。也可以[自己提交个人页](CONTRIBUTING.md)，把最想分享的故事写下来。
+
+## 大家一起做成了什么
+
+截至 2026 年 12 月 30 日，**28 个上游仓库，29 份 PR，11 份获采纳**。其中 10 份已合并，1 份由维护者手动采纳，另有 18 份开放。[查看明细和统计说明](CONTRIBUTIONS.md)
 
 | 项目 | 这次搭了什么手 | 进度 |
 | --- | --- | --- |
 | [PathPilot #1](https://github.com/Dreamcraft-F/PathPilot/pull/1) | 后台清理时，不再误删刚收藏或重新访问的路径；真正失效的路径仍可清理。核心及补充测试 14 项通过、100 轮交错验证通过；未做 Windows 真机验证。 | 已合并 |
 | [agy-stickers #1](https://github.com/Vort3x-k/agy-stickers/pull/1) | 修好表情包重新打包时丢元数据的问题。维护者在 Windows 复核了构建一致性，5 项 CI 通过。 | 已合并 |
 | [玄签 #1](https://github.com/yuanshuzi/xuanqian/pull/1) | 修正「今晚九点」「下午两点」等中文时间解析，让 4 组双语示例得到一致结果。 | 已合并 |
-| [OmniForge #12](https://github.com/asny374/OmniForge/pull/12) | 底部任务栏不再把排队中的任务说成「执行中」，也会优先显示真正执行的任务。三个模拟场景验证通过。 | 已提交，待审核 |
+| [OmniForge #12](https://github.com/asny374/OmniForge/pull/12) | 修正底部任务栏状态，区分排队和执行，优先展示正在执行的任务。三个模拟场景验证通过，未做 Windows 真机验证。 | 已合并 |
+| [BackupX #238](https://github.com/Awuqing/BackupX/pull/238) | 响应[社区求助](https://github.com/wanhenger/suanli-xiaxiang/issues/1)，实测文件与 SQLite 恢复，修复目录排除规则。[查看实测结果](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206527692) | 已提交，待审核 |
 
 ## 怎么参加
 
