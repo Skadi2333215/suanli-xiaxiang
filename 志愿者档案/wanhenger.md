@@ -2,6 +2,8 @@
 
 [GitHub · wanhenger](https://github.com/wanhenger) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [全体贡献](../贡献成果汇总.md)
 
+> 这里保留登记时的进度和验证记录。[查看上游 PR 最新状态](../贡献成果汇总.md#prs-wanhenger)
+
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
 截至 2026 年 12 月 30 日（北京时间），向 34 个上游仓库提交 35 份 PR。其中 10 份已合并，1 份手动采纳，24 份开放。另为 1 个项目交付成片评审。
@@ -25,7 +27,7 @@
 
 | 上游 PR | 解决的问题与验证记录 |
 | --- | --- |
-| [hxfuxyy/iPadOS-nabu #14](https://github.com/hxfuxyy/iPadOS-nabu/pull/14) | 为 Ubuntu 镜像补上 Unicorn 需要的 pkg-config。维护者手动纳入 27.2，未确认完整容器构建。 [维护者确认](https://github.com/hxfuxyy/iPadOS-nabu/pull/14#issuecomment-8184776784) · [f208a91](https://github.com/hxfuxyy/iPadOS-nabu/commit/f208a916d3e0822686bbacaed0c77f5873825d6f) |
+| [hxfuxyy/iPadOS-nabu #14](https://github.com/hxfuxyy/iPadOS-nabu/pull/14) | 为 Ubuntu 镜像补上 Unicorn 需要的 pkg-config。维护者手动纳入 27.2，未确认完整容器构建。 [维护者确认](https://github.com/hxfuxyy/iPadOS-nabu/pull/14#issuecomment-8184776784) · [f208a91](https://github.com/hxfuxyy/iPadOS-nabu/commit/f208a916d3e0822686bbacaed0c77f5873825d6f) <!-- manual-adoption --> |
 
 ## 开放 · 24 份
 

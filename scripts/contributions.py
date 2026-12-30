@@ -1,0 +1,332 @@
+"""Sync public upstream PRs from reviewed profiles and contribution issues."""
+
+import argparse
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import quote
+
+REPO = "wanhenger/suanli-xiaxiang"
+HOME = f"https://github.com/{REPO}"
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = "贡献成果汇总.md"
+PROFILES = "志愿者档案"
+LABEL = "志愿贡献"
+STATES = {"MERGED": "已合并", "MANUAL": "手动采纳", "OPEN": "开放", "CLOSED": "关闭未采纳"}
+LOGIN = r"[A-Za-z0-9][A-Za-z0-9-]{0,38}"
+PROJECT = rf"https://github\.com/({LOGIN}/[A-Za-z0-9_.-]{{1,100}})"
+PR = re.compile(PROJECT + r"/pull/([1-9][0-9]{0,9})(?![a-zA-Z0-9_-])", re.I)
+CREDIT = re.compile(r"^### 希望怎样署名[？?][ \t]*\n\s*([^#\n]+)", re.M)
+
+
+def links(text):
+    for project, number in PR.findall(text):
+        if project.lower() != REPO and int(number) <= 2147483647:
+            yield (project.lower(), int(number))
+
+
+def nickname(text, login):
+    name = text.strip()
+    if name != "_No response_" and re.fullmatch(r"[\w .·-]{1,40}", name):
+        return name
+    return login
+
+
+@dataclass
+class Volunteer:
+    name: str
+    profile: str = ""
+    issues: list = field(default_factory=list)
+    claims: set = field(default_factory=set)
+    coauthored: set = field(default_factory=set)
+    hidden: bool = False
+
+
+class Registry:
+    def __init__(self):
+        self.people = {}
+        self.manual = set()
+        self.review = set()
+
+    def profile(self, path):
+        user = path.stem.lower()
+        if not re.fullmatch(LOGIN, user):
+            raise ValueError(f"Unexpected profile filename: {path.name}")
+        lines = path.read_text(encoding="utf-8").splitlines()
+        person = Volunteer(nickname(lines[0].lstrip("# "), user), path.name)
+        self.people[user] = person
+        # Only the first cell of a PR table identifies a contribution.
+        in_table = False
+        for line in lines:
+            if not line.startswith("|"):
+                in_table = False
+                continue
+            cell = line.split("|")[1].strip()
+            if cell == "上游 PR":
+                in_table = True
+            if not in_table:
+                continue
+            for key in links(cell):
+                person.claims.add(key)
+                if "<!-- coauthor -->" in line:
+                    person.coauthored.add(key)
+                if "<!-- manual-adoption -->" in line:
+                    if not re.search(r"/commit/[0-9a-f]{7,40}|#issuecomment-\d+", line):
+                        raise ValueError(f"Missing adoption evidence: {key}")
+                    self.manual.add(key)
+
+    def issue(self, issue, comments):
+        login = (issue.get("user") or {}).get("login", "")
+        if not re.fullmatch(LOGIN, login) or issue["user"].get("type") == "Bot":
+            return
+        user = login.lower()
+        body = (issue.get("body") or "").replace("\r", "")
+        credit = CREDIT.search(body)
+        name = credit.group(1).strip() if credit else ""
+        person = self.people.setdefault(user, Volunteer(nickname(name, login)))
+        person.hidden |= "不展示" in name
+        number = int(issue["number"])
+        person.issues.append(number)
+        # Exclude the optional story field, which can refer to other people's work.
+        claims = set(links(body.split("\n### 最想分享的一件事")[0]))
+        for comment in comments:
+            if (comment.get("user") or {}).get("login", "").lower() == user:
+                claims.update(links(comment.get("body") or ""))
+        if not claims and not person.hidden:
+            self.review.add(f"[登记 #{number}]({HOME}/issues/{number}) 需要人工核对清单或非 PR 贡献。")
+        person.claims.update(claims)
+
+    def collect(self, root):
+        for path in sorted((root / PROFILES).glob("*.md")):
+            if path.name != "个人档案模板.md":
+                self.profile(path)
+        for issue in pages(f"issues?state=all&labels={quote(LABEL)}&sort=created&direction=asc"):
+            if "pull_request" not in issue:
+                comments = pages(f"issues/{int(issue['number'])}/comments") if issue["comments"] else []
+                self.issue(issue, comments)
+
+    def keys(self):
+        return sorted({key for person in self.people.values() for key in person.claims})
+
+
+def api(endpoint, *args, data=None):
+    # No shell. Neither registration text nor tokens are passed as arguments.
+    cmd = [os.environ.get("GH_BIN", "gh"), "api", "--hostname", "github.com", endpoint, *args]
+    result = subprocess.run(cmd, input=data, text=True, capture_output=True, timeout=120)
+    try:
+        payload = json.loads(result.stdout)
+    except ValueError:
+        raise RuntimeError(f"GitHub API request failed: {endpoint} ({result.returncode})") from None
+    if result.returncode and not (endpoint == "graphql" and payload.get("errors")):
+        raise RuntimeError(f"GitHub API request failed: {endpoint} ({result.returncode})")
+    return payload
+
+
+def pages(endpoint):
+    separator = "&" if "?" in endpoint else "?"
+    data = api(f"repos/{REPO}/{endpoint}{separator}per_page=100", "--paginate", "--slurp")
+    for page in data:
+        yield from page
+
+
+@dataclass(frozen=True)
+class Pull:
+    project: str
+    number: int
+    author: str
+    state: str
+
+    @property
+    def key(self):
+        return self.project.lower(), self.number
+
+    def link(self):
+        return f"[{self.project} #{self.number}](https://github.com/{self.project}/pull/{self.number})"
+
+
+def lookup(keys):
+    """Batch public metadata requests. Never translate an API failure to CLOSED."""
+    found = {}
+    for start in range(0, len(keys), 25):
+        batch = keys[start:start + 25]
+        queries = []
+        for i, (repo, number) in enumerate(batch):
+            owner, name = repo.split("/")
+            queries.append(
+                f'p{i}:repository(owner:{json.dumps(owner)},name:{json.dumps(name)})'
+                '{isPrivate nameWithOwner '
+                f'pullRequest(number:{number}){{author{{login}} state}}}}'
+            )
+        payload = api("graphql", "--input", "-", data=json.dumps({"query": "query {" + "\n".join(queries) + "}"}))
+        for error in payload.get("errors", []):
+            if error.get("type") != "NOT_FOUND" or not error.get("path"):
+                raise RuntimeError(f"GitHub GraphQL error: {error.get('type', 'unknown')}")
+        for i, key in enumerate(batch):
+            repo = payload["data"][f"p{i}"]
+            if not repo or repo["isPrivate"] or not repo["pullRequest"]:
+                continue
+            pr = repo["pullRequest"]
+            if pr["state"] not in ("OPEN", "CLOSED", "MERGED"):
+                raise ValueError("Unknown upstream PR state")
+            author = (pr["author"] or {}).get("login", "").lower()
+            found[key] = Pull(repo["nameWithOwner"], key[1], author, pr["state"])
+    return found
+
+
+def section(text, name, replacement=None):
+    begin, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) > text.index(end):
+        raise ValueError(f"Missing, duplicated or reversed markers: {name}")
+    before, _, tail = text.partition(begin)
+    body, _, after = tail.partition(end)
+    if replacement is None:
+        return body
+    return before + begin + "\n" + replacement + "\n" + end + after
+
+
+def last_known(report):
+    """Read only the previously generated progress lists, never stories in the report."""
+    known = {}
+    user = None
+    for line in section(report, "progress").splitlines():
+        match = re.fullmatch(rf'<a id="prs-({LOGIN})"></a>', line)
+        if match:
+            user = match.group(1)
+        for state, name in STATES.items():
+            if user and line.startswith(f"- **{name}（"):
+                for project, number in PR.findall(line):
+                    pull = Pull(project, int(number), user, state)
+                    known[user, pull.key] = pull
+    return known
+
+
+def verify(registry, upstream, known):
+    by_user, total = defaultdict(dict), {}
+    for user, person in registry.people.items():
+        for key in sorted(person.claims):
+            pr = upstream.get(key)
+            if pr is None:
+                pr = known.get((user, key))
+                note = "暂时无法查询，保留上次状态" if pr else "未找到公开 PR，暂未计入"
+            elif pr.author != user and key not in person.coauthored:
+                note, pr = "提交账号不匹配，待核对协作署名", None
+            else:
+                note = ""
+            if note and not person.hidden:
+                registry.review.add(f"{user} · {key[0]} #{key[1]}，{note}。")
+            if pr and pr.key[0] != REPO:
+                if pr.state != "MERGED" and key in registry.manual:
+                    pr = Pull(pr.project, pr.number, pr.author, "MANUAL")
+                by_user[user][pr.key] = total[pr.key] = pr
+    return by_user, total
+
+
+def other_contributions(report):
+    rows = report.split("## 通过其他方式交付的贡献\n", 1)[1].split("\n## ", 1)[0]
+    for line in rows.splitlines():
+        if not line.startswith("| ["):
+            continue
+        _, who, record, *_ = line.split("|")
+        user = re.search(rf"{PROFILES}/({LOGIN})\.md", who)
+        project = re.search(PROJECT, record)
+        if not user or not project:
+            raise ValueError("Check the contributor and upstream links in the non-PR table")
+        yield user.group(1).lower(), project.group(1).lower()
+
+
+def counts(records):
+    values = Counter(p.state for p in records.values())
+    return " | ".join(map(str, [len(records)] + [values[s] for s in STATES]))
+
+
+def progress(user, person, records):
+    rows = [f'<a id="prs-{user}"></a>', "<details>", f"<summary>{person.name} · {len(records)} 份 PR</summary>", ""]
+    for state, title in STATES.items():
+        items = [pr.link() for _, pr in sorted(records.items()) if pr.state == state]
+        if items:
+            rows.append(f"- **{title}（{len(items)}）** " + " · ".join(items))
+    return "\n".join(rows + ["", "</details>"])
+
+
+def render(registry, upstream, report, readme):
+    by_user, total = verify(registry, upstream, last_known(report))
+    other = list(other_contributions(report))
+    users = set(by_user) | {user for user, _ in other}
+    projects = {repo for repo, _ in total}
+    all_projects = projects | {repo for _, repo in other}
+    c = Counter(pr.state for pr in total.values())
+    headline = (
+        f"**{len(users)} 位志愿者**参与了 **{len(all_projects)} 个上游项目**，"
+        f"向其中 {len(projects)} 个项目提交 **{len(total)} 份 PR**，"
+        f"已有 **{c['MERGED'] + c['MANUAL']} 份获采纳**。"
+    )
+    overview = [
+        headline + f"另有 [**{len(other)} 项其他贡献**](#通过其他方式交付的贡献)。",
+        "", "| 上游 PR | 已合并 | 手动采纳 | 开放 | 关闭未采纳 |",
+        "| ---: | ---: | ---: | ---: | ---: |", f"| {counts(total)} |", "",
+        "## 按志愿者查明细", "",
+        "| 志愿者 | 贡献记录 | 提交 PR | 已合并 | 手动采纳 | 开放 | 关闭未采纳 |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    details = []
+    for user, person in registry.people.items():
+        if person.hidden or user not in users:
+            continue
+        refs = []
+        if by_user[user]:
+            refs.append(f"[进度](#prs-{user})")
+            details.append(progress(user, person, by_user[user]))
+        if person.profile:
+            refs.append(f"[档案]({PROFILES}/{person.profile})")
+        refs.extend(f"[#{n}]({HOME}/issues/{n})" for n in person.issues)
+        overview.append(f"| [{person.name}](https://github.com/{user}) | {' · '.join(refs)} | {counts(by_user[user])} |")
+    if registry.review:
+        overview.extend(["", "### 待人工核对", ""] + ["- " + item for item in sorted(registry.review)])
+    report = section(report, "stats", "\n".join(overview))
+    report = section(report, "progress", "\n\n".join(details))
+    intro = (
+        headline + f"其中 {c['MERGED']} 份已合并、{c['MANUAL']} 份由维护者手动采纳，"
+        f"另有 {c['OPEN']} 份开放、{c['CLOSED']} 份关闭未采纳。"
+        f"另记录了 {len(other)} 项补丁、复现、测试与评审等贡献。[查看明细和统计说明]({REPORT})"
+    )
+    readme = section(readme, "stats", intro)
+
+    def update_example(row):
+        key = next(links(row[1].split("|")[1]), None)
+        if key not in total:
+            return row[0]
+        return row[1] + " " + STATES[total[key].state] + " |"
+
+    readme = re.sub(r"^(\| [^|\n]+ \| [^|\n]+ \|) [^|\n]* \|$", update_example, readme, flags=re.M)
+    return {REPORT: report, "README.md": readme}, headline
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="exit 1 for stale reports, without writing")
+    args = parser.parse_args()
+    current = {name: (ROOT / name).read_text(encoding="utf-8") for name in (REPORT, "README.md")}
+    registry = Registry()
+    registry.collect(ROOT)
+    upstream = lookup(registry.keys())
+    output, headline = render(registry, upstream, current[REPORT], current["README.md"])
+    changed = [name for name in output if output[name] != current[name]]
+    result = "、".join(changed) if changed else "汇总已是最新，无需提交"
+    summary = [headline, result, *sorted(registry.review)]
+    print("\n".join(summary))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+            handle.write("\n\n".join(summary) + "\n")
+    if args.check:
+        return int(bool(changed))
+    for name in changed:
+        (ROOT / name).write_text(output[name], encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

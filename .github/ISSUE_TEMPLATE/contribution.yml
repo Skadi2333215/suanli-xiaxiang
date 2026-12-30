@@ -13,7 +13,7 @@ body:
     id: records
     attributes:
       label: "贡献清单"
-      description: "每行一条上游 PR 链接即可。也可粘贴现成的 Markdown 表格，或给出可公开访问的清单链接。没有 PR 时，请附上游讨论或测试报告链接并简述你做的事。"
+      description: "贴出自己提交的完整 GitHub PR 链接即可自动统计。也可粘贴现成的 Markdown 表格，或给出可公开访问的清单链接。没有 PR 时，请附上游讨论或测试报告链接并简述你做的事。"
       placeholder: |
         https://github.com/owner/project/pull/123
         https://github.com/owner/another/pull/45
@@ -36,4 +36,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        有新进展时，直接在这条 Issue 下面补充链接。核对后，维护者会更新[贡献汇总](https://github.com/wanhenger/suanli-xiaxiang/blob/main/%E8%B4%A1%E7%8C%AE%E6%88%90%E6%9E%9C%E6%B1%87%E6%80%BB.md)和[志愿者荣誉墙](https://github.com/wanhenger/suanli-xiaxiang/blob/main/%E5%BF%97%E6%84%BF%E8%80%85%E8%8D%A3%E8%AA%89%E5%A2%99.md)。
+        有新进展时，编辑清单或用发帖账号在下面补充 PR 链接。系统会自动刷新[贡献汇总](https://github.com/wanhenger/suanli-xiaxiang/blob/main/%E8%B4%A1%E7%8C%AE%E6%88%90%E6%9E%9C%E6%B1%87%E6%80%BB.md)。维护者会另行核对非 PR 贡献和手动采纳，整理[志愿者荣誉墙](https://github.com/wanhenger/suanli-xiaxiang/blob/main/%E5%BF%97%E6%84%BF%E8%80%85%E8%8D%A3%E8%AA%89%E5%A2%99.md)。
