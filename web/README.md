@@ -38,6 +38,7 @@
 | 原帖入口 | 卡片和详情页都有「原帖 #N / 看原帖 / 去原帖认领 / 评论 / 更新进度」，一律指向主仓库对应 Issue |
 | 主仓库入口 | 导航栏「发起求助 / 登记贡献 / 贡献成果」和右上角「主仓库」；首页底部主仓库卡片 + 「给主仓库求 Star」按钮 |
 | 两种来源 | 主仓库 Issue 标「主仓库 Issue」；网站早期数据库里已有的站内登记标「站内登记」，只读保留、一并展示（见下文「数据来源」） |
+| 加入群聊 | 首页底部卡片「群聊」一行 → `#join` 页：官方抖音群 / QQ 群各一张卡片（二维码、群名、群号复制、进群方式）。群名、群号、二维码、有效期集中在 `src/lib/groups.ts`，改群只改这里；抖音群二维码有有效期（到 2027-01-06），过期后页面自动变灰并提示改搜群号 |
 
 **v1 不直接写入 GitHub**：站内登记、评论、改状态的写入接口已停用（返回 `405 READ_ONLY`），发起求助等操作都在主仓库完成。
 
@@ -79,11 +80,13 @@ web/                      ← 本目录（主仓库的 web/）
 │   │       ├── requests/[id]/route.ts          GET 单条详情（gh-<编号> / site-<id>）；PATCH 已停用 405
 │   │       └── requests/[id]/comments/route.ts POST 已停用 405
 │   ├── components/
-│   │   ├── AppClient.tsx          客户端主组件：hash 路由（#home / #a/<id>）+ 求助墙 + 详情/原帖评论（只读）
+│   │   ├── AppClient.tsx          客户端主组件：hash 路由（#home / #a/<id> / #join）+ 求助墙 + 详情/原帖评论（只读）
+│   │   ├── JoinGroups.tsx         加入群聊页（#join）：官方抖音群 / QQ 群卡片、复制群号、二维码有效期提示
 │   │   ├── Icon.tsx               线性图标 + 像素头像
 │   │   └── time.ts                「刚刚 / N 分钟前 / N 小时前」
 │   └── lib/
 │       ├── repo.ts                主仓库地址与入口常量（求助表单 / 贡献登记 / 汇总 / 荣誉墙）
+│       ├── groups.ts              官方群聊配置：群名 / 群号 / 二维码 / 有效期 + 过期判断
 │       ├── github-issues.ts       主仓库 Issue → 求助：模板解析、状态映射、30~60s 内存/ISR 缓存
 │       ├── feed.ts                两种来源合并：主仓库 Issue（主）+ 站内登记（历史只读）
 │       ├── requests.ts            站内登记只读数据访问（Postgres）
@@ -157,6 +160,7 @@ web/                      ← 本目录（主仓库的 web/）
 - **字体**：中文走 `PingFang SC / Microsoft YaHei / Noto Sans CJK`，拉丁字母走系统 UI 字体
 - **动效**：统一 `--time: 180ms ease-out`；卡片 hover 轻抬；`prefers-reduced-motion` 下全部关掉
 - **路由**：hash 路由 `#home` `#a/<id>`（`id` 为 `gh-<编号>` 或 `site-<id>`）
+- **加入群聊页**：`#join`（首页底部卡片「群聊」进入）——两张并排卡片（手机单列），每张：平台标签 + 群名、220px 二维码（`public/images/douyin-group.png` / `qq-group.png`，已裁成纯码、保留白边）、进群说明、群号 + 复制按钮、抖音码有效期提示；底部「群满了 / 码失效了？」兜底卡片链到发起求助与主仓库
 - **主仓库卡片**：求助墙下方一张「算力下乡 · 赛博扶贫」卡片（`#source`）—— **主仓库** `wanhenger/suanli-xiaxiang` 排第一 + **官网站点** `mutualgrid.online` 排第二 + **贡献** 登记贡献 / 全体贡献汇总 / 志愿者荣誉墙，右边黑色「给主仓库求 Star」按钮指向主仓库
 
 首页首屏长这样（显卡 logo 就是上面那张 `public/images/gpu.png`）：
@@ -165,7 +169,7 @@ web/                      ← 本目录（主仓库的 web/）
 | --- | --- |
 | ![首页桌面版](docs/screenshot-home-desktop.png) | ![首页手机版](docs/screenshot-home-mobile.png) |
 
-> 截图放在 `docs/`：`screenshot-home-desktop.png`（1440 宽，首页 + 求助墙）、`screenshot-home-mobile.png`（390 宽）、`screenshot-detail.png`（求助详情页，如 #9）。
+> 截图放在 `docs/`：`screenshot-home-desktop.png`（1440 宽，首页 + 求助墙）、`screenshot-home-mobile.png`（390 宽）、`screenshot-detail.png`（求助详情页，如 #9）、`screenshot-join.png`（加入群聊页 #join）。
 
 设计稿来源：OpenDesign + Pi + GPT-6.3 Astra high 产出
 
