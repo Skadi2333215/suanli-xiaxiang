@@ -28,10 +28,10 @@ interface Config {
   devLogin: boolean;
 }
 
-/** 算力下乡原项目（小白龙 Mars 发起）。「算力下乡」这个名字、规则和求助帖都以它为主。 */
+/** 算力下乡主仓库（小白龙 Mars 发起）。网站代码已并入它的 web/ 目录。 */
 const UPSTREAM_REPO = "https://github.com/wanhenger/suanli-xiaxiang";
-/** 本站（线上求助墙）的源码仓库，服务上面的原项目。 */
-const SOURCE_REPO = "https://github.com/kindredzhang/suanli-gongshe";
+/** 官方网站地址（当前线上站点）。 */
+const SITE_URL = "https://mutualgrid.online";
 
 export function AppClient() {
   return (
@@ -372,7 +372,7 @@ function App() {
                       <span>把闲着的算力、时间和经验，用在真实的开发问题上。</span>
                     </h2>
                     <p className="source-line">
-                      <span className="source-tag">原项目</span>
+                      <span className="source-tag">主仓库</span>
                       <a
                         className="source-repo"
                         href={UPSTREAM_REPO}
@@ -382,20 +382,20 @@ function App() {
                         wanhenger/suanli-xiaxiang
                         <Icon name="external" size={15} />
                       </a>
-                      <span className="source-desc">小白龙 Mars 发起 · 求助 / 贡献都在这里</span>
+                      <span className="source-desc">小白龙 Mars 发起 · 求助 / 贡献 / 网站源码都在这里</span>
                     </p>
                     <p className="source-line">
-                      <span className="source-tag secondary">本站</span>
+                      <span className="source-tag secondary">官网</span>
                       <a
                         className="source-repo"
-                        href={SOURCE_REPO}
+                        href={SITE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        kindredzhang/suanli-gongshe
+                        mutualgrid.online
                         <Icon name="external" size={15} />
                       </a>
-                      <span className="source-desc">算力下乡的线上求助墙 · 开源</span>
+                      <span className="source-desc">你正在看的这个网站 · 源码在 web/ 目录</span>
                     </p>
                   </div>
                   <a
@@ -403,11 +403,11 @@ function App() {
                     href={UPSTREAM_REPO}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="去 GitHub 给算力下乡原项目 wanhenger/suanli-xiaxiang 点个 Star"
+                    aria-label="去 GitHub 给算力下乡主仓库 wanhenger/suanli-xiaxiang 点个 Star"
                   >
                     <img src="/images/github.svg" alt="" width="18" height="18" />
                     <Icon name="star" size={16} />
-                    给原项目求 Star
+                    给主仓库求 Star
                   </a>
                 </div>
               </section>
