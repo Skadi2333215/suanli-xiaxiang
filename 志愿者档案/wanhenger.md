@@ -4,7 +4,7 @@
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
-截至 2026 年 12 月 30 日（北京时间），共参与 31 个上游仓库，提交 32 份 PR。其中 10 份已合并，1 份手动采纳，21 份开放。点击每一行的 PR 可以查看最新进展。
+截至 2026 年 12 月 30 日（北京时间），共参与 34 个上游仓库，提交 35 份 PR。其中 10 份已合并，1 份手动采纳，24 份开放。点击每一行的 PR 可以查看最新进展。
 
 ## 已合并 · 10 份
 
@@ -27,12 +27,15 @@
 | --- | --- |
 | [hxfuxyy/iPadOS-nabu #14](https://github.com/hxfuxyy/iPadOS-nabu/pull/14) | 为 Ubuntu 镜像补上 Unicorn 需要的 pkg-config。维护者手动纳入 27.2，未确认完整容器构建。 [维护者确认](https://github.com/hxfuxyy/iPadOS-nabu/pull/14#issuecomment-8184776784) · [f208a91](https://github.com/hxfuxyy/iPadOS-nabu/commit/f208a916d3e0822686bbacaed0c77f5873825d6f) |
 
-## 开放 · 21 份
+## 开放 · 24 份
 
 | 上游 PR | 解决的问题与验证记录 |
 | --- | --- |
+| [lanyueliang12/k30pro-ios-por #1](https://github.com/lanyueliang12/k30pro-ios-por/pull/1) | 红米 K30 Pro 的 GPU 卡死分析工具遇到截断或缺行的串口日志时，保留已读出的统计信息，跳过不可靠的绘图匹配。Python 3.9 和 3.12 各 7 项模拟日志测试通过，未实机复测。 |
+| [Luminous418/hakios-a32 #1](https://github.com/Luminous418/hakios-a32/pull/1) | 三星 Galaxy A32 的离线打包工具现在会指出输入缺失的区段并保留旧输出。用合成数据分别截短 5 个区段，均能拦截。4 组完整输入生成的文件与原版逐字节一致。Python 3.9 和 3.12 各 5 项测试通过，未刷机。 |
+| [kiwiiiii-eth/hakios-fajita #9](https://github.com/kiwiiiii-eth/hakios-fajita/pull/9) | 一加 6T 的麦克风日志转换工具按次分开采集记录，缺行按原位置补静音，避免混入上次的采样。Python 3.9 和 3.12 各 8 项测试通过。另核对 48 组模拟日志及 16 个完整样本输出，未使用真实录音或手机。 |
 | [Aisamo-fi/iDroidik #2](https://github.com/Aisamo-fi/iDroidik/pull/2) | 修复安卓镜像合并时混入校验清单或旧分片的问题。12 字节样本原来拼成 168 字节，修复后逐字节一致。macOS Bash 3.2 两种语言环境均通过测试，分片缺失或损坏时保留原输出。未刷机。 |
-| [skiptools/skip-foundation #157](https://github.com/skiptools/skip-foundation/pull/157) | 修复[跨月天数计算错误 #104](https://github.com/skiptools/skip-foundation/issues/104)。构建通过后，在 JVM 上单独对比转译后的天数计算与苹果 Foundation，6 个时区共 7,308 组输入，差异从 3,928 组降至 0 组。本机缺少 Xcode 资源工具，未跑完整测试套件或安卓模拟器。 |
+| [skiptools/skip-foundation #157](https://github.com/skiptools/skip-foundation/pull/157) | 修复[跨月天数计算错误 #104](https://github.com/skiptools/skip-foundation/issues/104)。构建通过后，在 JVM 上单独对比转译后的天数计算与苹果 Foundation，6 个时区共 7,308 组输入，差异从 3,928 组降至 0 组。本机缺少 Xcode 资源工具，未跑完整测试套件或安卓模拟器。[上游检查](https://github.com/skiptools/skip-foundation/actions/runs/52667595396)的安卓任务通过，macOS 任务因未分配到运行环境而取消，整次检查未通过。 |
 | [0xBEEBAD/hakios-mt6768 #1](https://github.com/0xBEEBAD/hakios-mt6768/pull/1) | 修复截屏日志末帧残缺时读不到上一张完整画面的问题。用模拟日志覆盖缺行、截断和错误编码等情况，Python 3.9 和 3.12 各 4 项测试通过。未做真机验证。 |
 | [Awuqing/BackupX #238](https://github.com/Awuqing/BackupX/pull/238) | 修复带尾斜杠的目录排除规则，避免升级后差异恢复误删排除项。双源 2,000 个样本中，预期保留的 1,000 个全部恢复。[求助与实测反馈](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206527692) |
 | [napca/hakios-beryllium #1](https://github.com/napca/hakios-beryllium/pull/1) | 用上游锁定清单核对离线导出是否完整。21 项测试通过，未做真机或内核构建验证。 |

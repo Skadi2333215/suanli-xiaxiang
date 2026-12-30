@@ -26,7 +26,7 @@
 
 ## 大家一起做成了什么
 
-截至 2026 年 12 月 30 日，三位志愿者的已核实记录覆盖 **48 个上游项目**。共提交 **51 份 PR，14 份获采纳**，其中 13 份已合并、1 份由维护者手动采纳，另有 37 份开放。还通过 Issue 交付了 [1 份补丁](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776)和 [1 份代码走查反馈](https://github.com/liuli-cc/comsol-mac-mcp/issues/1)。[查看明细和统计说明](贡献成果汇总.md)
+截至 2026 年 12 月 30 日，三位志愿者的已核实记录覆盖 **51 个上游项目**。共提交 **54 份 PR，14 份获采纳**，其中 13 份已合并、1 份由维护者手动采纳，另有 40 份开放。还通过 Issue 交付了 [1 份补丁](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776)和 [1 份代码走查反馈](https://github.com/liuli-cc/comsol-mac-mcp/issues/1)。[查看明细和统计说明](贡献成果汇总.md)
 
 | 项目 | 这次搭了什么手 | 进度 |
 | --- | --- | --- |
