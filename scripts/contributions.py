@@ -293,7 +293,25 @@ def other_contributions(report):
         project = re.search(PROJECT, record)
         if not user or not project:
             raise ValueError("Check the contributor and upstream links in the non-PR table")
+        if project.group(1).lower() == REPO:
+            raise ValueError("List main repository work under 社区建设")
         yield user.group(1).lower(), project.group(1).lower()
+
+
+def community_contributions(report):
+    """Read curated local PR credits separately from upstream submissions."""
+    _, heading, body = report.partition("## 社区建设\n")
+    if not heading:
+        return
+    for row in body.split("\n## ", 1)[0].splitlines():
+        if not row.startswith("| ["):
+            continue
+        _, who, record, *_ = row.split("|")
+        user = re.search(rf"{PROFILES}/({LOGIN})\.md", who)
+        pr = re.search(rf"\({re.escape(HOME)}/pull/([1-9]\d*)\)", record)
+        if not user or not pr:
+            raise ValueError("Check the profile and main repository PR links in 社区建设")
+        yield user.group(1).lower(), int(pr.group(1))
 
 
 def counts(records):
@@ -314,21 +332,28 @@ def render(registry, upstream, report, readme):
     by_user, total = verify(registry, upstream, last_known(report))
     archives = sync_archives(registry, by_user, upstream)
     other = list(other_contributions(report))
-    users = set(by_user) | {user for user, _ in other}
+    community = set(community_contributions(report))
+    builders = {user for user, _ in community}
+    upstream_users = set(by_user) | {user for user, _ in other}
+    users = upstream_users | builders
     projects = {repo for repo, _ in total}
     all_projects = projects | {repo for _, repo in other}
     c = Counter(pr.state for pr in total.values())
     headline = (
-        f"**{len(users)} 位志愿者**参与了 **{len(all_projects)} 个上游项目**，"
+        f"算力下乡已有 **{len(users)} 位志愿者**。其中 {len(upstream_users)} 位参与了 **{len(all_projects)} 个上游项目**，"
         f"向其中 {len(projects)} 个项目提交 **{len(total)} 份 PR**，"
         f"已有 **{c['MERGED'] + c['MANUAL']} 份获采纳**。"
     )
+    local_count = len({number for _, number in community})
+    community_note = f"[**{local_count} 项社区建设**]"
+    local_report = f"、{community_note}(#社区建设)" if community else ""
+    local_home = f"和{community_note}({REPORT}#社区建设)" if community else ""
     overview = [
-        headline + f"另有 [**{len(other)} 项其他贡献**](#通过其他方式交付的贡献)。",
+        headline + f"另有 [**{len(other)} 项其他贡献**](#通过其他方式交付的贡献){local_report}。",
         "", "| 上游 PR | 已合并 | 手动采纳 | 开放 | 关闭未采纳 |",
         "| ---: | ---: | ---: | ---: | ---: |", f"| {counts(total)} |", "",
         "## 按志愿者查明细", "",
-        "| 志愿者 | 贡献记录 | 提交 PR | 已合并 | 手动采纳 | 开放 | 关闭未采纳 |",
+        "| 志愿者 | 贡献记录 | 上游 PR | 已合并 | 手动采纳 | 开放 | 关闭未采纳 |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     details = []
@@ -341,8 +366,11 @@ def render(registry, upstream, report, readme):
             details.append(progress(user, person, by_user[user]))
         if person.profile:
             refs.append(f"[档案]({PROFILES}/{person.profile})")
+        if user in builders:
+            refs.append("[社区建设](#社区建设)")
         refs.extend(f"[#{n}]({HOME}/issues/{n})" for n in person.issues)
-        overview.append(f"| [{person.name}](https://github.com/{user}) | {' · '.join(refs)} | {counts(by_user[user])} |")
+        stats = counts(by_user[user]) if by_user[user] else "— | — | — | — | —"
+        overview.append(f"| [{person.name}](https://github.com/{user}) | {' · '.join(refs)} | {stats} |")
     if registry.review:
         overview.extend(["", "### 待人工核对", ""] + ["- " + item for item in sorted(registry.review)])
     report = section(report, "stats", "\n".join(overview))
@@ -350,7 +378,8 @@ def render(registry, upstream, report, readme):
     intro = (
         headline + f"其中 {c['MERGED']} 份已合并、{c['MANUAL']} 份由维护者手动采纳，"
         f"另有 {c['OPEN']} 份开放、{c['CLOSED']} 份关闭未采纳。"
-        f"另记录了 {len(other)} 项补丁、复现、测试与评审等贡献。[查看明细和统计说明]({REPORT})"
+        f"另记录了 {len(other)} 项补丁、复现、测试与评审等贡献{local_home}。"
+        f"[查看明细和统计说明]({REPORT})"
     )
     readme = section(readme, "stats", intro)
 

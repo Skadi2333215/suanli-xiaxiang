@@ -18,7 +18,7 @@
 
 - **求助墙的数据只有一份：本仓库的 Issue。** 在网站上看到的求助、评论都来自本仓库的 `[求助]` Issue；发起求助、认领、评论、更新进度也都回到本仓库的 Issue 里完成（网站 v1 只读展示，不另存一份记录）
 - 网站上的「发起求助」跳到[项目求助表单](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=project-help.yml)，「登记贡献」跳到[贡献登记表](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml)，「贡献成果」跳到[全体贡献汇总](贡献成果汇总.md)
-- 网站代码就在本仓库的 [`web/`](web/) 目录，由 [kindredzhang](https://github.com/kindredzhang) 主导开发和维护（网站最初独立在 `kindredzhang/suanli-gongshe`，2026-12 并入主仓库，完整保留提交记录和署名）
+- 网站由 [kindredzhang](志愿者档案/kindredzhang.md) 主导开发和维护。网站源码和原始提交历史已通过 [#19](https://github.com/wanhenger/suanli-xiaxiang/pull/19) 并入 [`web/`](web/) 目录。
 - 想一起改进网站：看 [`web/README.md`](web/README.md)；网站相关的问题可以在本仓库开 Issue，标题加 `[官网]` 前缀
 
 ## 我们现在做什么
@@ -36,7 +36,7 @@
 ## 大家一起做成了什么
 
 <!-- stats:start -->
-**6 位志愿者**参与了 **109 个上游项目**，向其中 105 个项目提交 **137 份 PR**，已有 **33 份获采纳**。其中 32 份已合并、1 份由维护者手动采纳，另有 100 份开放、4 份关闭未采纳。另记录了 5 项补丁、复现、测试与评审等贡献。[查看明细和统计说明](贡献成果汇总.md)
+算力下乡已有 **7 位志愿者**。其中 6 位参与了 **109 个上游项目**，向其中 105 个项目提交 **137 份 PR**，已有 **34 份获采纳**。其中 33 份已合并、1 份由维护者手动采纳，另有 99 份开放、4 份关闭未采纳。另记录了 5 项补丁、复现、测试与评审等贡献和[**1 项社区建设**](贡献成果汇总.md#社区建设)。[查看明细和统计说明](贡献成果汇总.md)
 <!-- stats:end -->
 
 | 项目 | 这次搭了什么手 | 进度 |

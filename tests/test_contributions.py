@@ -139,6 +139,27 @@ class RegistryTests(unittest.TestCase):
             self.assertNotIn(credit, out[sync.REPORT])
             self.assertEqual(URL in out[sync.REPORT], credit != "不展示")
 
+    def test_community_credit_counts_people_without_inflating_upstream_totals(self):
+        self.profile("# Website contributor", "bob")
+        self.r.issue(issue(), [])
+        local = f"[官网]({sync.HOME}/pull/19)"
+        report = REPORT + (
+            "\n## 社区建设\n\n"
+            f"| [Bob](志愿者档案/bob.md) | {local} | Website |\n"
+            f"| [Ann](志愿者档案/ann.md) | {local} | Testing |\n"
+        )
+        out, title = sync.render(self.r, live("MERGED"), report, HOME)
+        self.assertIn("2 位志愿者", title)
+        self.assertIn("1 位参与了", title)
+        self.assertIn("2 个上游项目", title)
+        self.assertIn("1 份 PR", title)
+        self.assertIn("1 份获采纳", title)
+        self.assertIn("1 项社区建设", out[sync.REPORT])
+        self.assertIn("[档案](志愿者档案/bob.md)", out[sync.REPORT])
+        self.assertNotIn("prs-bob", out[sync.REPORT])
+        self.assertIn("贡献成果汇总.md#社区建设", out["README.md"])
+        self.assertEqual(sync.last_known(out[sync.REPORT]), {("ann", KEY): live("MERGED")[KEY]})
+
     def test_no_pr_registration_visible_for_review(self):
         self.r.issue(issue("https://github.com/Org/Project/issues/1"), [])
         self.assertTrue(self.r.review)
