@@ -14,14 +14,30 @@ input::placeholder,textarea::placeholder{color:#687873}input:focus,textarea:focu
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);outline-color:var(--error-bg)}
 .form-end{justify-content:flex-end;gap:var(--sm);margin-top:var(--u)}.counter{font-variant-numeric:tabular-nums}
 .empty{padding:40px;text-align:center;color:var(--muted)}.empty .text-link{margin-top:var(--med)}
-#detail-title,.reply p,.description{overflow-wrap:anywhere;white-space:pre-wrap}.posted{margin-top:var(--sm);font-size:var(--s-sm)}.posted time,.reply time{font-size:var(--s-xs)}
+#detail-title,.reply .od-fill > p,.description{overflow-wrap:anywhere;white-space:pre-wrap}.posted{margin-top:var(--sm);font-size:var(--s-sm)}.posted time,.reply time{font-size:var(--s-xs)}
 .description{font-size:var(--s-lg);margin:var(--xl) 0;line-height:1.75}.issue-strip{border-radius:var(--control);padding:var(--sm) var(--med);font:500 var(--s-sm)/1.6 var(--latin);background:var(--page);border:1px solid var(--line-soft);overflow-wrap:anywhere}
 /* 没附 issue 的登记：卡片脚部放一个淡色占位，保持与有 issue 的卡片同一排版 */
 .issue-none{margin-left:auto;font:500 var(--s-sm)/1.5 var(--latin);color:var(--muted);white-space:nowrap}
 .status-actions{margin-top:var(--xl);padding-top:var(--lg);border-top:1px solid var(--line-soft)}.status-actions strong{margin-right:auto;font-size:var(--s-sm)}.withdraw{font-size:var(--s-sm);padding-inline:var(--sm)}
 #discussion{scroll-margin-top:var(--xl);font-size:var(--s-xl)}#discussion span{font-size:var(--s-body);margin-left:var(--u);color:var(--muted);font-weight:500}
+.comment-markdown{margin-top:var(--xs);line-height:1.75;color:var(--text);overflow-wrap:anywhere}
+.comment-markdown :where(p,ul,ol,blockquote,pre,h1,h2,h3,h4,h5,h6){margin:0}
+.comment-markdown > * + *,.comment-markdown li + li,.comment-markdown blockquote > * + *{margin-top:var(--sm)}
+.comment-markdown :is(h1,h2,h3,h4,h5,h6){font-size:var(--s-lg);color:var(--headline)}
+.comment-markdown a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.comment-markdown :is(ul,ol){padding-left:1.6em}
+.comment-markdown input[type=checkbox]{display:inline-block;width:auto;min-height:0;margin:0 .4em 0 0}
+.comment-markdown .task-list-item{list-style:none}
+.comment-markdown blockquote{padding-left:var(--sm);border-left:3px solid var(--line);color:var(--muted)}
+.comment-markdown code{font-size:.9em}
+.comment-markdown :not(pre) > code{padding:2px 5px;background:var(--gray-bg);border-radius:4px}
+.comment-markdown pre,.comment-table{overflow-x:auto}
+.comment-markdown pre{padding:var(--sm);background:var(--page);border-radius:var(--control);line-height:1.5}
+.comment-markdown table{border-collapse:collapse;font-size:var(--s-sm);line-height:1.6}
+.comment-markdown :is(th,td){border:1px solid var(--line);padding:var(--xs) var(--sm);min-width:7em;vertical-align:top}
+.comment-markdown th{background:var(--page)}.comment-markdown th:not([align]){text-align:left}
 .replies{padding:0;list-style:none}.reply{--od-gap:var(--sm);padding:var(--lg) 0;border-bottom:1px solid var(--line-soft)}
-.reply strong{font:650 var(--s-med)/1.5 var(--latin)}.reply p{margin-top:var(--xs);line-height:1.75;color:var(--text)}.author{font-size:12px;border-radius:5px;background:var(--light-green);color:var(--deep);padding:1px 6px}
+.reply .od-cluster > strong{font:650 var(--s-med)/1.5 var(--latin)}.reply .od-fill > p{margin-top:var(--xs);line-height:1.75;color:var(--text)}.author{font-size:12px;border-radius:5px;background:var(--light-green);color:var(--deep);padding:1px 6px}
 .compose{margin-top:var(--xl);--od-gap:var(--sm)}.send .text-link{font-size:var(--s-sm);min-height:44px}
 #modal{position:fixed;margin:auto;border:none;border-radius:var(--radius);box-shadow:0 16px 64px #0e302b30;padding:var(--xxl);width:min(424px,100% - 32px);color:var(--ink);background:white}
 #modal::backdrop{background:#0d262466}#modal-heading{padding-right:var(--xl);font-size:var(--s-xl)}#modal p{margin:var(--med) 0 var(--xl);line-height:1.8}

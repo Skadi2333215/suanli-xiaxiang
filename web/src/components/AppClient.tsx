@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   CONTRIBUTION_FORM_URL,
@@ -15,6 +16,8 @@ import { OFFICIAL_GROUPS } from "@/lib/groups";
 import { Avatar, Icon } from "./Icon";
 import { JoinGroups } from "./JoinGroups";
 import { timeAgo } from "./time";
+
+const CommentMarkdown = dynamic(() => import("./CommentMarkdown"));
 
 type Route = { page: "home" } | { page: "detail"; id: string } | { page: "join" };
 
@@ -529,7 +532,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
                         {ta.text}
                       </time>
                     </div>
-                    <p>{c.text}</p>
+                    {isGithub ? <CommentMarkdown text={c.text} /> : <p>{c.text}</p>}
                   </div>
                 </li>
               );
