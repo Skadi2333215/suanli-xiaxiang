@@ -2,9 +2,24 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日（北京时间），在 **8 个项目提交 10 份 PR**，目前全部开放。另向第 9 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
+截至 2026 年 12 月 30 日（北京时间），在 **44 个项目提交 64 份 PR**，其中 **10 份已合并、54 份开放**。另向第 45 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
 
-以下本地验证由志愿者在 Windows 上完成，代码和测试有 OpenAI Codex 协助。整理时核对了上游原帖、改动和进度。另行复核的范围见表后说明。
+以下本地验证由志愿者在 Windows 纯无界面命令行环境下完成（代码与测试分别有 OpenAI Codex 与 Antigravity 协助）。整理时核对了上游原帖、改动和进度。另行复核的范围见表后说明。
+
+## 已合并 · 10 份
+
+| 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
+| --- | --- | --- | --- |
+| [tandoku/tandoku #30](https://github.com/tandoku/tandoku/pull/30) | [字幕时间轴对齐器性能退化（#6）](https://github.com/tandoku/tandoku/issues/6)。候选搜索耗尽后推进索引起点并在超出源区间后提前终止，消除重复全量扫描。 | `.NET` 构建与新增 4 组边界单测通过；上游维护者已审核合并。 | 已合并 |
+| [Serg-Norseman/GKCommunicator #4](https://github.com/Serg-Norseman/GKCommunicator/pull/4) | [Linux 系统级安装写入只读目录报错（#3）](https://github.com/Serg-Norseman/GKCommunicator/issues/3)。在 Linux 下将应用数据路径统一解析至 `~/.config/gedkeeper/appdata/`。 | 本地构建与跨平台路径逻辑单测通过；上游维护者已合并致谢。 | 已合并 |
+| [instantiator/presence #60](https://github.com/instantiator/presence/pull/60) | [消除社交平台工厂硬编码分支（#15）](https://github.com/instantiator/presence/issues/15)。改用缓存程序集反射自动发现平台实现并公开 `SupportedNetworks`。 | 解决方案构建与两套工厂单测全部通过；上游维护者已合并。 | 已合并 |
+| [yuta-yoshinaga/ReversiAspDotNetCore #66](https://github.com/yuta-yoshinaga/ReversiAspDotNetCore/pull/66) | [镜像摘要固定后版本校验钩子失配（#59）](https://github.com/yuta-yoshinaga/ReversiAspDotNetCore/issues/59)。兼容 `@sha256` 镜像行的正则校验与幂等替换。 | 本地脚本双次幂等测试与仓库 Hook Tests 检查通过；上游维护者已合并。 | 已合并 |
+| [Vasar007/Acolyte.NET #477](https://github.com/Vasar007/Acolyte.NET/pull/477) | [拦截惰性容器初始化期重入重置（#290）](https://github.com/Vasar007/Acolyte.NET/issues/290)。在 `ResetableLazy<T>` 工厂回调执行期间拒绝 `Reset()` 等重入修改并抛出 `InvalidOperationException`。 | `.NET 10.0` 构建与 28 项并发及边界单测通过；上游维护者已合并。 | 已合并 |
+| [DonSchenck/netcorever #6](https://github.com/DonSchenck/netcorever/pull/6) | [默认支持多语言 .NET 项目扫描（#1）](https://github.com/DonSchenck/netcorever/issues/1)。未传入扩展名过滤时默认同时扫描 `.csproj`、`.fsproj` 与 `.vbproj`。 | 本地命令行多项目目录扫描验证通过；上游维护者已合并。 | 已合并 |
+| [adeutscher/RedShirt.Example.JobWorker #149](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/149) | [简化 ActiveMQ 订阅停止机制（#109）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/109)。以 `AddOnStopCallback` 替代常驻后台等待任务。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
+| [adeutscher/RedShirt.Example.JobWorker #150](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/150) | [简化 RabbitMQ 订阅停止机制（#110）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/110)。在停止回调中通过后台任务执行器安全取消异步消费者。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
+| [dailydevops/extensions.hosting.winforms #829](https://github.com/dailydevops/extensions.hosting.winforms/pull/829) | [修复宿主上下文集成测试偶发失败（#738）](https://github.com/dailydevops/extensions.hosting.winforms/issues/738)。同步等待线程上下文初始化并改用线程级退出事件与带超时等待。 | 编译与仓库 CI 集成检查通过（本地未直接弹窗运行桌面宿主）；上游维护者已合并。 | 已合并 |
+| [shmuelie/environment #57](https://github.com/shmuelie/environment/pull/57) | [Windows PowerShell 5.1 下状态栏误显 `git: ?`（#54）](https://github.com/shmuelie/environment/issues/54)。在 Git 调用函数内局部隔离 `$ErrorActionPreference`，避免原生命令 `stderr` 触发终止异常。 | Windows PowerShell 5.1 本地实测与 Pester 单测通过；上游维护者已合并。 | 已合并 |
 
 ## 兼容与功能增强 · 4 份
 
@@ -32,6 +47,55 @@
 | [DJTommek/pldr-gallery #173](https://github.com/DJTommek/pldr-gallery/pull/173) | [加载图库时显示忙碌光标](https://github.com/DJTommek/pldr-gallery/issues/113)，避免重叠请求、取消或出错后光标状态不对。 | 22 项测试通过，在 Chrome 离线模拟请求和媒体事件，未连接真实图库数据库。 | 开放 |
 | [jonross/kugl #156](https://github.com/jonross/kugl/pull/156) | [让缓存时长提示更易读](https://github.com/jonross/kugl/issues/116)，例如把 70 秒显示为 `1m10s`。 | 76 项相关测试通过，使用本地缓存和模拟时钟，未连接 Kubernetes 集群。 | 开放 |
 | [shubhamk0205/Hint-Hub #54](https://github.com/shubhamk0205/Hint-Hub/pull/54) | [让键盘用户也能选择经验等级](https://github.com/shubhamk0205/Hint-Hub/issues/26)。原来焦点只停在关闭按钮，现在三个选项都可操作。 | 构建通过。Chrome 模拟登录和聊天服务，三个选项的回车、空格和鼠标操作共 9 项通过。 | 开放 |
+
+## 持续帮扶开放中 · 44 份
+
+| 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
+| --- | --- | --- | --- |
+| [jiangbingo/reservation #2](https://github.com/jiangbingo/reservation/pull/2) | [CLI 的 `-s` 参数冲突导致状态查询分支不可达（#1）](https://github.com/jiangbingo/reservation/issues/1)。保留 `-s`/`--single` 创建单次任务，拆出 `-S`/`--status` 查询状态，清理未实现的 `create` 选项并统一 `argparse` 帮助输出。 | 9 项无网络 Mock 分派单元测试通过，AST 静态检查确认兼容 Python 2.7 与 Python 3；未连接真实业务接口。 | 开放 |
+| [guibranco/MSBuild.Version.Target #42](https://github.com/guibranco/MSBuild.Version.Target/pull/42) | [支持整个解决方案共用单个 `Version.txt`（#12）](https://github.com/guibranco/MSBuild.Version.Target/issues/12)。串行化 `/m` 多进程并行构建原子递增，兼容混合配置与 SDK 风格项目程序集版本注入。 | `.NET Framework MSBuild` 与 `dotnet build` 双任务工厂并行构建测试通过，AppVeyor、Codacy、SonarCloud 与 Sourcery 复审通过。 | 开放 |
+| [shmuelie/environment #56](https://github.com/shmuelie/environment/pull/56) | [修正 `Start-WtmuxPopup.ps1` 默认目录属性名拼写（#55）](https://github.com/shmuelie/environment/issues/55)。改为 `CurrentFileSystemLocation.ProviderPath` 并补充 CI 检查。 | 本地 PowerShell 语法与模拟路径回退验证通过。 | 开放 |
+| [Arnab-Developer/LogicAppHealthCheck #8](https://github.com/Arnab-Developer/LogicAppHealthCheck/pull/8) | [全新会话导入模块报类型缺失（#1）](https://github.com/Arnab-Developer/LogicAppHealthCheck/issues/1)。移除模块解析期对 `Az.LogicApp` CLR 类型的强约束。 | 无 `Az.LogicApp` 环境下全新 PowerShell 会话导入与单测通过。 | 开放 |
+| [dsccommunity/DscResource.Base #76](https://github.com/dsccommunity/DscResource.Base/pull/76) | [目标资源不存在时误触发属性比对（#69）](https://github.com/dsccommunity/DscResource.Base/issues/69)。当期望 `_exist = $false` 时仅比对存在性，避免误重建资源。 | 本地 Pester 单测与仓库 12 项 CI 检查及覆盖率门禁全部通过。 | 开放 |
+| [joealessi/Empire #54](https://github.com/joealessi/Empire/pull/54) | [增加经典兵种贴图完整性自检（#21）](https://github.com/joealessi/Empire/issues/21)。在引擎自检中反射校验普通与老兵贴图并补齐遗漏的 `Veteran/Miner.png`。 | Release 编译与静态资源核验通过，未在宿主机弹出桌面窗口。 | 开放 |
+| [joealessi/Empire #55](https://github.com/joealessi/Empire/pull/55) | [新增 Windows 自动编译与自检工作流（#23）](https://github.com/joealessi/Empire/issues/23)。配置 GitHub Actions 在 `windows-latest` 执行构建、等待 `--self-test` 并上传日志产物。 | 工作流 YAML 结构与命令参数本地核验通过，待上游触发 Actions。 | 开放 |
+| [beakersoft/santatracker.net #41](https://github.com/beakersoft/santatracker.net/pull/41) | [圣诞节过后倒计时未滚动至下一年（#37）](https://github.com/beakersoft/santatracker.net/issues/37)。自 UTC 12 月 26 日起及跨元旦自动推算下一年度出发时间。 | 全解决方案构建与跨年时间边界单测通过。 | 开放 |
+| [beakersoft/santatracker.net #42](https://github.com/beakersoft/santatracker.net/pull/42) | [新增德语、韩语与荷兰语翻译（#39）](https://github.com/beakersoft/santatracker.net/issues/39)。补齐三语种本地化 JSON、注册中性语言文化并新增资源键一致性单测。 | 构建与多语言键值完整性单元测试全部通过。 | 开放 |
+| [beakersoft/santatracker.net #43](https://github.com/beakersoft/santatracker.net/pull/43) | [补充 WebApi 控制器与宿主健康检查测试（#5）](https://github.com/beakersoft/santatracker.net/issues/5)。新增控制器单测及基于内存 `TestServer` 的 `/health` 与本地化接口集成测试。 | 全解决方案 26 项无界面测试零警告通过。 | 开放 |
+| [K-Wojciechowski/FeedFilter #8](https://github.com/K-Wojciechowski/FeedFilter/pull/8) | [健康检查增加外部连通性探测（#7）](https://github.com/K-Wojciechowski/FeedFilter/issues/7)。在 `/_healthcheck` 中探测可配置远程 URL，断网或非成功状态码返回 500。 | 本地注入模拟 `HttpMessageHandler` 覆盖成功、503 与断网异常测试通过。 | 开放 |
+| [ThreeMammals/Ocelot.Discovery.Consul #5](https://github.com/ThreeMammals/Ocelot.Discovery.Consul/pull/5) | [消除 `PollConsul` 同步锁阻塞异步调用（#4）](https://github.com/ThreeMammals/Ocelot.Discovery.Consul/issues/4)。改为非阻塞冷启动共享刷新与后台轮询更新。 | 构建及受限双线程线程池 200 并发压测通过，未连接外部真实 Consul 集群。 | 开放 |
+| [signature-opensource/CK-MQTT #39](https://github.com/signature-opensource/CK-MQTT/pull/39) | [构建器返回类型无法直接订阅 `OnMessage`（#38）](https://github.com/signature-opensource/CK-MQTT/issues/38)。将 `MQTTClientBuilder.Build()` 返回类型调整为 `MQTTClientAgent`。 | 编译与新增工厂类型契约单元测试通过。 | 开放 |
+| [signature-opensource/CK-MQTT #40](https://github.com/signature-opensource/CK-MQTT/pull/40) | [MQTT UTF-8 字符串编码与禁用码点校验（#28）](https://github.com/signature-opensource/CK-MQTT/issues/28)。修正多字节字符长度前缀，补齐代理对、控制字符与非字符校验。 | 报文读写与 RFC 边界码点单元测试全部通过。 | 开放 |
+| [signature-opensource/CK-MQTT #41](https://github.com/signature-opensource/CK-MQTT/pull/41) | [跨 MQTT 协议版本重连时重置会话存储（#21）](https://github.com/signature-opensource/CK-MQTT/issues/21)。记录存储协议级别并在协议切换重连时自动清空旧状态。 | 客户端与服务端协议切换重连单元测试全部通过。 | 开放 |
+| [webmd-health-services/Prism #37](https://github.com/webmd-health-services/Prism/pull/37) | [预发布模块版本号排序错误（#27）](https://github.com/webmd-health-services/Prism/issues/27)。实现自然数值预发布标签排序，使 `rc10` 正确高于 `rc9`。 | 本地 Pester 排序单测与仓库 CI 检查通过。 | 开放 |
+| [zerofailed/ZeroFailed.Build.Python #20](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/20) | [`RunFlake8` 硬编码目录且多参数未拆分（#10）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/10)。改为读取 `$PythonSourceDirectory` 并按空白展开参数数组。 | PowerShell 构建任务参数传递单元测试通过。 | 开放 |
+| [zerofailed/ZeroFailed.Build.Python #21](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/21) | [空覆盖率过滤参数导致覆盖率归零（#11）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/11)。仅在 `$CoverageOmit`/`$CoverageInclude` 非空时附加对应参数。 | 本地函数参数组合单测通过。 | 开放 |
+| [zerofailed/ZeroFailed.Build.Python #22](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/22) | [模块清单通配符误导出私有函数（#12）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/12)。显式固定 `FunctionsToExport` 公开函数列表并置空导出变量。 | `Test-ModuleManifest` 与模块导入导出符号校验通过。 | 开放 |
+| [zerofailed/ZeroFailed.Build.Python #23](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/23) | [打包任务局部变量遮蔽同名构建属性（#13）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/13)。改用独立局部变量名 `$_preReleaseTag`。 | PowerShell AST 与任务作用域回归校验通过。 | 开放 |
+| [BryanApellanes/bam.data.schema #18](https://github.com/BryanApellanes/bam.data.schema/pull/18) | [SQLite 表名含单引号导致元数据提取失败或注入（#13）](https://github.com/BryanApellanes/bam.data.schema/issues/13)。对 `PRAGMA table_info` 表名按 SQL 字面量转义单引号。 | 真实内存与临时 SQLite 库含单引号表名提取测试通过。 | 开放 |
+| [BryanApellanes/bam.data.schema #19](https://github.com/BryanApellanes/bam.data.schema/pull/19) | [代码生成模板缺少标准生成头注释（#16）](https://github.com/BryanApellanes/bam.data.schema/issues/16)。为 `Collection.tmpl` 与 `ColumnsClass.tmpl` 补齐统一文件头。 | 模板文件与渲染输出校验单测通过。 | 开放 |
+| [BryanApellanes/bam.console #19](https://github.com/BryanApellanes/bam.console/pull/19) | [命令执行错误未输出到标准错误流（#17）](https://github.com/BryanApellanes/bam.console/issues/17)。新增 `StandardErrorConsoleLogger` 将失败命令与异常统一导向 `stderr`。 | 标准输出与标准错误流隔离单元测试通过。 | 开放 |
+| [standardbeagle/BifrostQL #237](https://github.com/standardbeagle/BifrostQL/pull/237) | [突发通知合并测试存在异步计数竞态（#176）](https://github.com/standardbeagle/BifrostQL/issues/176)。等待全部通知批次处理完成后再断言确定性的重载次数。 | 本地连续运行 50 轮回归测试全部零波动通过。 | 开放 |
+| [Arbeidstilsynet/dotnet-common #297](https://github.com/Arbeidstilsynet/dotnet-common/pull/297) | [GeoNorge 客户端公开邻近点查询与坐标系参数（#94）](https://github.com/Arbeidstilsynet/dotnet-common/issues/94)。暴露 `GET /punkt` 接口并独立支持 `Koordsys` 与 `Utkoordsys`。 | 58 项单元测试与 ArchUnit 架构规则测试全部通过。 | 开放 |
+| [andrey-aka-skif/AndreyAkaSkif.ServiceDefaults #152](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/pull/152) | [提供严格 JSON 数值模式扩展（#135）](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/issues/135)。新增 `AddStrictJsonNumbers` 同步配置 Minimal API 与 MVC 并消除 OpenAPI 联合类型。 | 301 项 xUnit 测试、OpenAPI 规范校验与 DocFX 文档构建通过。 | 开放 |
+| [fscpscollaborative/fscps.gh #5](https://github.com/fscpscollaborative/fscps.gh/pull/5) | [仓库首次发版无历史 Release 时脚本报错（#4）](https://github.com/fscpscollaborative/fscps.gh/issues/4)。在 `StrictMode 2.0` 下对空 `$latestRelease` 做安全判空保护。 | Pester 单元测试覆盖首次发版与后续发版场景通过。 | 开放 |
+| [fscpscollaborative/fscps.gh #6](https://github.com/fscpscollaborative/fscps.gh/pull/6) | [支持配置自定义区域 LCS API 地址（#3）](https://github.com/fscpscollaborative/fscps.gh/issues/3)。新增 `lcs_api_uri` 输入、`settingsJson` 回退与裸域名规范化。 | Pester 单元测试覆盖多区域域名与回退优先级通过。 | 开放 |
+| [STARIONGROUP/Kalliope #107](https://github.com/STARIONGROUP/Kalliope/pull/107) | [模型同步时未保持引用列表顺序（#89）](https://github.com/STARIONGROUP/Kalliope/issues/89)。更新 Liquid 代码生成模板按 DTO 索引原地对齐列表顺序并重生成扩展类。 | 全套 761 项模型双向同步与乱序重排测试全部通过。 | 开放 |
+| [David-Martel/CargoTools #79](https://github.com/David-Martel/CargoTools/pull/79) | [完善磁盘空间守卫结构化输出与卷识别（#43）](https://github.com/David-Martel/CargoTools/issues/43)。补齐 `--llm` 模式 NDJSON 决策事件，统一本地路径与回环 UNC 卷序列号比对。 | 本地 Pester 磁盘空间守卫单元测试全部通过。 | 开放 |
+| [jaapbrasser/PwshWeb #22](https://github.com/jaapbrasser/PwshWeb/pull/22) | [定制服务对象的默认表格显示格式（#19）](https://github.com/jaapbrasser/PwshWeb/issues/19)。新增 `PwshWeb.Format.ps1xml` 并在模块清单注册，隐藏冗长的 `HttpListener` 原始字段。 | 模块清单校验与默认格式化输出测试通过。 | 开放 |
+| [Tuasco/router-quack #66](https://github.com/Tuasco/router-quack/pull/66) | [GNS3 项目不存在时报错信息不明确（#49）](https://github.com/Tuasco/router-quack/issues/49)。反序列化前先检查 HTTP 状态码，并在未找到项目时列出可用项目清单。 | 157 项 TUnit 单元测试全部通过。 | 开放 |
+| [Tuasco/router-quack #67](https://github.com/Tuasco/router-quack/pull/67) | [支持为路由器配置自定义 `hostname`（#3）](https://github.com/Tuasco/router-quack/issues/3)。在 YAML 与核心模型中新增可选 `Hostname`，输出配置时优先采用并保留原名做拓扑关联。 | 157 项 TUnit 单元测试全部通过。 | 开放 |
+| [Tuasco/router-quack #68](https://github.com/Tuasco/router-quack/pull/68) | [为工作流任务显式声明最小权限（#1）](https://github.com/Tuasco/router-quack/issues/1)。在 `release.yaml` 的 `test` 与 `check-props` 任务中添加 `permissions: contents: read`。 | 工作流配置核验与本地全量测试通过。 | 开放 |
+| [Tuasco/router-quack #69](https://github.com/Tuasco/router-quack/pull/69) | [不同客户 VRF Route-Target 编号相互串号递增（#61）](https://github.com/Tuasco/router-quack/issues/61)。按客户 CE ASN 独立重置起始序号为 `{ceASN}:100`。 | 新增单 PE 与多 PE 多客户场景测试，155 项 TUnit 测试通过。 | 开放 |
+| [ricardoboss/Blism #8](https://github.com/ricardoboss/Blism/pull/8) | [新增 JSON 语法高亮支持（#1）](https://github.com/ricardoboss/Blism/issues/1)。实现 JSON 词法分析器、样式映射器及 Blazor/WPF 组件封装。 | 核心词法与无界面 bUnit/NUnit 组件测试全部通过，未运行桌面 WPF 示例窗口。 | 开放 |
+| [Garados007/MaxLib.WebServer #77](https://github.com/Garados007/MaxLib.WebServer/pull/77) | [`multipart/form-data` 参数大小写敏感导致解析失败（#37）](https://github.com/Garados007/MaxLib.WebServer/issues/37)。按 RFC 规范对 `boundary` 参数名和 `form-data` 标识做大小写不敏感匹配并保留分隔符原值。 | `.NET 8`（449 项）与 `.NET 10`（450 项）单元测试全部通过。 | 开放 |
+| [Garados007/MaxLib.WebServer #78](https://github.com/Garados007/MaxLib.WebServer/pull/78) | [`Environment.TickCount` 溢出回绕导致连接超时误判（#27）](https://github.com/Garados007/MaxLib.WebServer/issues/27)。改用抗溢出的有符号差值比较计算空闲毫秒数。 | `.NET 8`（452 项）与 `.NET 10`（453 项）含回绕边界单测全部通过。 | 开放 |
+| [Garados007/MaxLib.WebServer #80](https://github.com/Garados007/MaxLib.WebServer/pull/80) | [`HttpPost` 释放时数据层抛错导致底层流泄漏（#32）](https://github.com/Garados007/MaxLib.WebServer/issues/32)。在同步与异步 `Dispose` 中增加 `try/finally` 确保 `ContentStream` 始终释放。 | `.NET 8`（451 项）与 `.NET 10`（452 项）单元测试全部通过。 | 开放 |
+| [charliefoxtwo/DCS-BIOS-Communicator #7](https://github.com/charliefoxtwo/DCS-BIOS-Communicator/pull/7) | [未找到配置文件时缺少告警提示（#5）](https://github.com/charliefoxtwo/DCS-BIOS-Communicator/issues/5)。在配置路径为空、目录缺失或无有效飞机配置时记录含完整路径的 Warning 日志。 | 全套 30 项 NUnit 单元测试通过。 | 开放 |
+| [Consolonia/Consolonia.Modal #19](https://github.com/Consolonia/Consolonia.Modal/pull/19) | [支持模态对话框关闭时携带返回值（#4）](https://github.com/Consolonia/Consolonia.Modal/issues/4)。新增 `CloseModal(object)` 与泛型 `ShowModalAsync<TResult>`，`Escape` 取消时返回默认值。 | Release 零警告构建及纯无界面字符缓冲区引用/值类型返回测试通过。 | 开放 |
+| [hazeliscoding/quickbase-net #24](https://github.com/hazeliscoding/quickbase-net/pull/24) | [移除冗余的 `Microsoft.AspNet.WebApi.Client` 包依赖（#19）](https://github.com/hazeliscoding/quickbase-net/issues/19)。清理未使用依赖并为 `net48` 条件添加框架级 `System.Net.Http` 引用。 | `netstandard2.0`/`2.1`、`net5.0`/`6.0` 与 `net48` 五目标框架编译及 8 项单测通过。 | 开放 |
+| [mubbashir-ahmed/LemonSqueezySharp #15](https://github.com/mubbashir-ahmed/LemonSqueezySharp/pull/15) | [补充预 1.0 版本变更日志（#3）](https://github.com/mubbashir-ahmed/LemonSqueezySharp/issues/3)。按 Keep a Changelog 规范编写 `CHANGELOG.md` 并更新贡献指南说明。 | 文档链接核验与全套单元测试通过。 | 开放 |
+| [mubbashir-ahmed/LemonSqueezySharp #16](https://github.com/mubbashir-ahmed/LemonSqueezySharp/pull/16) | [补齐结账界面的试用跳过与细粒度配色选项（#12）](https://github.com/mubbashir-ahmed/LemonSqueezySharp/issues/12)。新增 `SkipTrial` 及 10 项颜色属性并将旧版 `Dark` 标为 `[Obsolete]`。 | `net10.0`、`net48` 与 `net472` 三目标框架各 161 项往返序列化单测零警告通过。 | 开放 |
 
 ## 经 Issue 交付的补丁 · 1 份
 
