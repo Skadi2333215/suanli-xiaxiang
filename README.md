@@ -14,10 +14,11 @@
 
 ## 官方网站
 
-[**mutualgrid.online**](https://mutualgrid.online) 是算力下乡的官方网站，也可以直接当作「线上求助墙」用：把大家的求助摆到一个可以按状态筛选、能评论对接的页面上，让「谁在求助、谁在帮」更直观。
+[**mutualgrid.online**](https://mutualgrid.online) 是算力下乡的官方网站，也是一个「线上求助墙」：它直接读取本仓库的 `[求助]` Issue，摆到一个可以按状态筛选、能看原帖评论的页面上，让「谁在求助、谁在帮」更直观。
 
+- **求助墙的数据只有一份：本仓库的 Issue。** 在网站上看到的求助、评论都来自本仓库的 `[求助]` Issue；发起求助、认领、评论、更新进度也都回到本仓库的 Issue 里完成（网站 v1 只读展示，不另存一份记录）
+- 网站上的「发起求助」跳到[项目求助表单](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=project-help.yml)，「登记贡献」跳到[贡献登记表](https://github.com/wanhenger/suanli-xiaxiang/issues/new?template=contribution.yml)，「贡献成果」跳到[全体贡献汇总](贡献成果汇总.md)
 - 网站代码就在本仓库的 [`web/`](web/) 目录，由 [kindredzhang](https://github.com/kindredzhang) 主导开发和维护（网站最初独立在 `kindredzhang/suanli-gongshe`，2026-12 并入主仓库，完整保留提交记录和署名）
-- **求助、认领、进度、贡献记录统一以本仓库的 GitHub Issue 为准**，网站只负责提供更方便、更直观的展示和对接体验
 - 想一起改进网站：看 [`web/README.md`](web/README.md)；网站相关的问题可以在本仓库开 Issue，标题加 `[官网]` 前缀
 
 ## 我们现在做什么
