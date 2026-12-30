@@ -2,7 +2,7 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日 12:39（北京时间），向 **54 个上游项目提交 79 份 PR**，其中 [16 份已合并](#已合并)、[59 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
+截至 2026 年 12 月 30 日 13:20（北京时间），向 **55 个上游项目提交 80 份 PR**，其中 [17 份已合并](#已合并)、[59 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
 
 [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6)、[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 和[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。按上游仓库和 PR 编号去重，档案更新本身不计入上游 PR。
 
@@ -12,6 +12,7 @@
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 已合并 |
 | [li20240713/EQReply #6](https://github.com/li20240713/EQReply/pull/6) | [长期记忆分层与来源核对](https://github.com/li20240713/EQReply/issues/2)。按会话分层，修复手动重建后旧约定被召回、旧偏好纠正和同批超长事实保留。 | 124 项离线测试通过，另用 181 条虚构消息复验增量、重建和两种检索路径。 | 已合并 |
 | [li20240713/EQReply #7](https://github.com/li20240713/EQReply/pull/7) | [联系人独立关系画像](https://github.com/li20240713/EQReply/issues/3)。手动编辑、独立删除，仅由用户明确选用，按应用、会话和群成员核对身份。 | 111 项测试通过，离屏验证窗口和同名联系人，未连接真实微信。 | 已合并 |
 | [li20240713/EQReply #8](https://github.com/li20240713/EQReply/pull/8) | [只从确认采用的回复学习偏好](https://github.com/li20240713/EQReply/issues/4)。默认暂停，区分复制、填入和最终确认，按对象和场景统计，可暂停或重置。 | 114 项离线测试通过，与分层记忆和联系人画像合测 145 项通过。检查过落盘内容，未接入真实微信或在线模型。 | 已合并 |
@@ -37,6 +38,7 @@
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [m668689/zhizhi #1](https://github.com/m668689/zhizhi/pull/1) | [算力下乡 #12 的五空间镜头交接](https://github.com/wanhenger/suanli-xiaxiang/issues/12)。提供两页镜头与素材表、版本与收件检查、周更和 12 项验收单，复测第一集遮挡。[首轮答复](https://github.com/wanhenger/suanli-xiaxiang/issues/12#issuecomment-8210262560)和[七项跟进](https://github.com/wanhenger/suanli-xiaxiang/issues/16#issuecomment-8210927666)。 | 24 项离线测试通过，另跑 17 步模拟交接。复测公开成片 4,323 帧。未接入私有空间，未代为发布。 | 开放 |
 | [NexusTools/node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [Express 找不到模板引擎](https://github.com/NexusTools/node-nhp/issues/3)。补上包级 `__express` 入口，成功或出错都释放文件监听器。 | 29 项测试通过，另用 Express 5 验证自动发现、并发渲染和报错后重试。 | 开放 |
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
@@ -45,7 +47,6 @@
 | [OpenVoiceOS/ovos-stt-plugin-whisper #26](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/pull/26) | [Whisper 拒绝四种语言标签](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/issues/23)。支持 `he`、`jv`、`fil` 和 `nb`，保留旧代码和自动检测。 | 16 种传参及配置组合通过，核对原有 99 个代码，文档检查与构建通过。使用模拟推理管道，未验证真实转录。 | 开放 |
 | [andrey-aka-skif/AndreyAkaSkif.ServiceDefaults #152](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/pull/152) | [提供严格 JSON 数值模式扩展（#135）](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/issues/135)。新增 `AddStrictJsonNumbers` 同步配置 Minimal API 与 MVC 并消除 OpenAPI 联合类型。 | 301 项 xUnit 测试、OpenAPI 规范校验与 DocFX 文档构建通过。 | 开放 |
 | [Arbeidstilsynet/dotnet-common #297](https://github.com/Arbeidstilsynet/dotnet-common/pull/297) | [GeoNorge 客户端公开邻近点查询与坐标系参数（#94）](https://github.com/Arbeidstilsynet/dotnet-common/issues/94)。暴露 `GET /punkt` 接口并独立支持 `Koordsys` 与 `Utkoordsys`。 | 58 项单元测试与 ArchUnit 架构规则测试全部通过。 | 开放 |
-| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
 | [Consolonia/Consolonia.Modal #19](https://github.com/Consolonia/Consolonia.Modal/pull/19) | [支持模态对话框关闭时携带返回值（#4）](https://github.com/Consolonia/Consolonia.Modal/issues/4)。新增 `CloseModal(object)` 与泛型 `ShowModalAsync<TResult>`，`Escape` 取消时返回默认值。 | Release 零警告构建及纯无界面字符缓冲区引用/值类型返回测试通过。 | 开放 |
 | [K-Wojciechowski/FeedFilter #8](https://github.com/K-Wojciechowski/FeedFilter/pull/8) | [健康检查增加外部连通性探测（#7）](https://github.com/K-Wojciechowski/FeedFilter/issues/7)。在 `/_healthcheck` 中探测可配置远程 URL，断网或非成功状态码返回 500。 | 本地注入模拟 `HttpMessageHandler` 覆盖成功、503 与断网异常测试通过。 | 开放 |
 | [mubbashir-ahmed/LemonSqueezySharp #16](https://github.com/mubbashir-ahmed/LemonSqueezySharp/pull/16) | [补齐结账界面的试用跳过与细粒度配色选项（#12）](https://github.com/mubbashir-ahmed/LemonSqueezySharp/issues/12)。新增 `SkipTrial` 及 10 项颜色属性并将旧版 `Dark` 标为 `[Obsolete]`。 | `net10.0`、`net48` 与 `net472` 三目标框架各 161 项往返序列化单测零警告通过。 | 开放 |
@@ -65,7 +66,7 @@
 | [beakersoft/santatracker.net #41](https://github.com/beakersoft/santatracker.net/pull/41) | [圣诞节过后倒计时未滚动至下一年（#37）](https://github.com/beakersoft/santatracker.net/issues/37)。自 UTC 12 月 26 日起及跨元旦自动推算下一年度出发时间。 | 全解决方案构建与跨年时间边界单测通过。 | 开放 |
 | [BryanApellanes/bam.console #19](https://github.com/BryanApellanes/bam.console/pull/19) | [命令执行错误未输出到标准错误流（#17）](https://github.com/BryanApellanes/bam.console/issues/17)。新增 `StandardErrorConsoleLogger` 将失败命令与异常统一导向 `stderr`。 | 标准输出与标准错误流隔离单元测试通过。 | 开放 |
 | [BryanApellanes/bam.data.schema #18](https://github.com/BryanApellanes/bam.data.schema/pull/18) | [SQLite 表名含单引号导致元数据提取失败或注入（#13）](https://github.com/BryanApellanes/bam.data.schema/issues/13)。对 `PRAGMA table_info` 表名按 SQL 字面量转义单引号。 | 真实内存与临时 SQLite 库含单引号表名提取测试通过。 | 开放 |
-| [dsccommunity/DscResource.Base #76](https://github.com/dsccommunity/DscResource.Base/pull/76) | [目标资源不存在时误触发属性比对（#69）](https://github.com/dsccommunity/DscResource.Base/issues/69)。当期望 `_exist = $false` 时仅比对存在性，避免误重建资源。 | 本地 Pester 单测与仓库 12 项 CI 检查及覆盖率门禁全部通过。 | 开放 |
+| [dsccommunity/DscResource.Base #76](https://github.com/dsccommunity/DscResource.Base/pull/76) | [资源应不存在时的属性比对（#69）](https://github.com/dsccommunity/DscResource.Base/issues/69)。默认只比对存在性，显式排除 `_exist` 时继续检查其他属性。 | PowerShell 7.7 下 118 项单测、45 项集成测试通过。5.1 下 40 项集成测试通过，5 项仅限 Core。额外单测在新旧两版均有 17 处模拟类初始化失败。 | 开放 |
 | [Garados007/MaxLib.WebServer #77](https://github.com/Garados007/MaxLib.WebServer/pull/77) | [`multipart/form-data` 参数大小写敏感导致解析失败（#37）](https://github.com/Garados007/MaxLib.WebServer/issues/37)。按 RFC 规范对 `boundary` 参数名和 `form-data` 标识做大小写不敏感匹配并保留分隔符原值。 | `.NET 8`（449 项）与 `.NET 10`（450 项）单元测试全部通过。 | 开放 |
 | [Garados007/MaxLib.WebServer #78](https://github.com/Garados007/MaxLib.WebServer/pull/78) | [`Environment.TickCount` 溢出回绕导致连接超时误判（#27）](https://github.com/Garados007/MaxLib.WebServer/issues/27)。改用抗溢出的有符号差值比较计算空闲毫秒数。 | `.NET 8`（452 项）与 `.NET 10`（453 项）含回绕边界单测全部通过。 | 开放 |
 | [Garados007/MaxLib.WebServer #80](https://github.com/Garados007/MaxLib.WebServer/pull/80) | [`HttpPost` 释放时数据层抛错导致底层流泄漏（#32）](https://github.com/Garados007/MaxLib.WebServer/issues/32)。在同步与异步 `Dispose` 中增加 `try/finally` 确保 `ContentStream` 始终释放。 | `.NET 8`（451 项）与 `.NET 10`（452 项）单元测试全部通过。 | 开放 |
