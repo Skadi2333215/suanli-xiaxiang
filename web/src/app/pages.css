@@ -106,7 +106,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);o
 .join-howto{font-size:var(--s-sm);color:var(--text);line-height:1.7;text-align:center}
 .join-number-row{display:flex;align-items:center;gap:var(--xs);flex-wrap:wrap;padding-top:var(--sm);border-top:1px solid var(--line-soft)}
 .join-number-label{font-size:var(--s-sm);color:var(--muted)}
-.join-number{flex:1;min-width:0;font:650 var(--s-med)/1.6 var(--latin);letter-spacing:.03em;color:var(--deep);user-select:all}
+.join-number{flex:1;min-width:max-content;font:650 var(--s-med)/1.6 var(--latin);letter-spacing:.03em;color:var(--deep);user-select:all}
 .join-copy{margin-left:auto;min-height:36px;padding-inline:var(--med)}
 .join-expiry{margin:0;font-size:var(--s-xs);color:var(--muted);line-height:1.7}
 .join-expiry.is-expired{color:var(--error)}

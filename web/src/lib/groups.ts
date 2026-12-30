@@ -47,7 +47,7 @@ export const OFFICIAL_GROUPS: ChatGroup[] = [
 /** 二维码是否已过期（按北京时间当天结束算） */
 export function isGroupQrExpired(group: ChatGroup, now: Date = new Date()): boolean {
   if (!group.expiresAt) return false;
-  const end = new Date(`${group.expiresAt}T23:59:59+08:00`).getTime();
+  const end = new Date(`${group.expiresAt}T23:59:59.999+08:00`).getTime();
   return now.getTime() > end;
 }
 

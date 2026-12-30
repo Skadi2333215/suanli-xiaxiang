@@ -16,7 +16,22 @@ export function JoinGroups({ onBack }: { onBack: () => void }) {
 
   // 只在浏览器里判断有效期，避免 SSR 与客户端时间不一致导致 hydration 警告
   useEffect(() => {
-    setNow(new Date());
+    // 页面跨过北京时间零点时也更新过期提示，切回标签页后重新核对。
+    let timer: number;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      const current = new Date();
+      setNow(current);
+      const day = 86_400_000;
+      const elapsed = (current.getTime() + 8 * 3_600_000) % day;
+      timer = window.setTimeout(refresh, day - elapsed);
+    };
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, []);
 
   useEffect(() => {
