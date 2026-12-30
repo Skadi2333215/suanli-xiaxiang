@@ -12,8 +12,13 @@ export default function CommentMarkdown({ text }: { text: string }) {
         components={{
           a({ href, children }) {
             if (!href) return <>{children}</>;
-            const url = URL.parse(href, MAIN_REPO_URL + "/");
-            if (!url || !["http:", "https:", "mailto:"].includes(url.protocol)) return <>{children}</>;
+            let url: URL;
+            try {
+              url = new URL(href, MAIN_REPO_URL + "/");
+            } catch {
+              return <>{children}</>;
+            }
+            if (!["http:", "https:", "mailto:"].includes(url.protocol)) return <>{children}</>;
             return <a href={url.href} target="_blank" rel="noopener noreferrer ugc">{children}</a>;
           },
           // 避免打开评论时自动请求第三方图片。
