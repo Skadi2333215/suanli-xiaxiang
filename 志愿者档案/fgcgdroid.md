@@ -22,3 +22,13 @@
 | [rohitdi/linkinbio-generator #6](https://github.com/rohitdi/linkinbio-generator/pull/6) | 支持在 YAML 中用 `accentColor` 和 `fontFamily` 自定义主题强调色与字体。 | 覆盖默认值、自定义配置和非法输入。9 项测试和 TypeScript 构建通过。 |
 
 [补充进展](https://github.com/wanhenger/suanli-xiaxiang/issues/18) · [返回首页](../README.md)
+
+<!-- registration:start -->
+## 自动收录的登记
+
+[登记帖 #11](https://github.com/wanhenger/suanli-xiaxiang/issues/11) · [登记帖 #18](https://github.com/wanhenger/suanli-xiaxiang/issues/18) · [登记帖 #23](https://github.com/wanhenger/suanli-xiaxiang/issues/23)
+
+| 上游 PR | 进度 |
+| --- | --- |
+| [Khan-ipak/karvon #62](https://github.com/Khan-ipak/karvon/pull/62) | 开放 |
+<!-- registration:end -->
