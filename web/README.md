@@ -165,7 +165,7 @@ web/                      ← 本目录（主仓库的 web/）
 | --- | --- |
 | ![首页桌面版](docs/screenshot-home-desktop.png) | ![首页手机版](docs/screenshot-home-mobile.png) |
 
-> 截图放在 `docs/`：`screenshot-home-desktop.png`（1440 宽）、`screenshot-home-mobile.png`（390 宽）、`screenshot-form.png`（旧版登记表单）。
+> 截图放在 `docs/`：`screenshot-home-desktop.png`（1440 宽，首页 + 求助墙）、`screenshot-home-mobile.png`（390 宽）、`screenshot-detail.png`（求助详情页，如 #9）。
 
 设计稿来源：OpenDesign + Pi + GPT-6.3 Astra high 产出
 
