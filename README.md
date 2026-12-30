@@ -26,7 +26,7 @@
 
 ## 大家一起做成了什么
 
-截至 2026 年 12 月 30 日，三位志愿者的已核实记录覆盖 **45 个上游项目**。共提交 **48 份 PR，14 份获采纳**，其中 13 份已合并、1 份由维护者手动采纳，另有 34 份开放。还通过 Issue 交付了 [1 份补丁](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776)和 [1 份代码走查反馈](https://github.com/liuli-cc/comsol-mac-mcp/issues/1)。[查看明细和统计说明](贡献成果汇总.md)
+截至 2026 年 12 月 30 日，三位志愿者的已核实记录覆盖 **48 个上游项目**。共提交 **51 份 PR，14 份获采纳**，其中 13 份已合并、1 份由维护者手动采纳，另有 37 份开放。还通过 Issue 交付了 [1 份补丁](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776)和 [1 份代码走查反馈](https://github.com/liuli-cc/comsol-mac-mcp/issues/1)。[查看明细和统计说明](贡献成果汇总.md)
 
 | 项目 | 这次搭了什么手 | 进度 |
 | --- | --- | --- |
@@ -37,6 +37,7 @@
 | [BackupX #238](https://github.com/Awuqing/BackupX/pull/238) | 响应[社区求助](https://github.com/wanhenger/suanli-xiaxiang/issues/1)，实测文件与 SQLite 恢复，修复目录排除规则。[查看实测结果](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206527692) | 已提交，待审核 |
 | [BackupX #239](https://github.com/Awuqing/BackupX/pull/239) | 同一条求助下，[Fika](志愿者档案/zmk0520.md) 修正维护窗口时区、本机差异备份和外部符号链接处理，补上三组[回归验证](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206803012)。 | 已提交，待审核 |
 | [node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [joren1666-dev](志愿者档案/joren1666-dev.md) 复现了 [2014 年提出的问题](https://github.com/NexusTools/node-nhp/issues/3)，给 Express 补上模板引擎入口，并验证渲染后能释放文件监听器。 | 已提交，待审核 |
+| [SkipFoundation #157](https://github.com/skiptools/skip-foundation/pull/157) | 修复 Swift 应用移植到安卓后，1 月 1 日到 2 月 1 日相差 31 天却算成 0 天的问题。单独测试转译后的天数计算，6 个时区的 7,308 组结果均与苹果 Foundation 一致。 | 已提交，待审核 |
 
 ## 怎么参加
 

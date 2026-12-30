@@ -4,7 +4,7 @@
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
-截至 2026 年 12 月 30 日（北京时间），共参与 28 个上游仓库，提交 29 份 PR。其中 10 份已合并，1 份手动采纳，18 份开放。点击每一行的 PR 可以查看最新进展。
+截至 2026 年 12 月 30 日（北京时间），共参与 31 个上游仓库，提交 32 份 PR。其中 10 份已合并，1 份手动采纳，21 份开放。点击每一行的 PR 可以查看最新进展。
 
 ## 已合并 · 10 份
 
@@ -27,10 +27,13 @@
 | --- | --- |
 | [hxfuxyy/iPadOS-nabu #14](https://github.com/hxfuxyy/iPadOS-nabu/pull/14) | 为 Ubuntu 镜像补上 Unicorn 需要的 pkg-config。维护者手动纳入 27.2，未确认完整容器构建。 [维护者确认](https://github.com/hxfuxyy/iPadOS-nabu/pull/14#issuecomment-8184776784) · [f208a91](https://github.com/hxfuxyy/iPadOS-nabu/commit/f208a916d3e0822686bbacaed0c77f5873825d6f) |
 
-## 开放 · 18 份
+## 开放 · 21 份
 
 | 上游 PR | 解决的问题与验证记录 |
 | --- | --- |
+| [Aisamo-fi/iDroidik #2](https://github.com/Aisamo-fi/iDroidik/pull/2) | 修复安卓镜像合并时混入校验清单或旧分片的问题。12 字节样本原来拼成 168 字节，修复后逐字节一致。macOS Bash 3.2 两种语言环境均通过测试，分片缺失或损坏时保留原输出。未刷机。 |
+| [skiptools/skip-foundation #157](https://github.com/skiptools/skip-foundation/pull/157) | 修复[跨月天数计算错误 #104](https://github.com/skiptools/skip-foundation/issues/104)。构建通过后，在 JVM 上单独对比转译后的天数计算与苹果 Foundation，6 个时区共 7,308 组输入，差异从 3,928 组降至 0 组。本机缺少 Xcode 资源工具，未跑完整测试套件或安卓模拟器。 |
+| [0xBEEBAD/hakios-mt6768 #1](https://github.com/0xBEEBAD/hakios-mt6768/pull/1) | 修复截屏日志末帧残缺时读不到上一张完整画面的问题。用模拟日志覆盖缺行、截断和错误编码等情况，Python 3.9 和 3.12 各 4 项测试通过。未做真机验证。 |
 | [Awuqing/BackupX #238](https://github.com/Awuqing/BackupX/pull/238) | 修复带尾斜杠的目录排除规则，避免升级后差异恢复误删排除项。双源 2,000 个样本中，预期保留的 1,000 个全部恢复。[求助与实测反馈](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206527692) |
 | [napca/hakios-beryllium #1](https://github.com/napca/hakios-beryllium/pull/1) | 用上游锁定清单核对离线导出是否完整。21 项测试通过，未做真机或内核构建验证。 |
 | [iidamie/hakios-oneplus-ace6 #5](https://github.com/iidamie/hakios-oneplus-ace6/pull/5) | 比较一加 Ace 6 的画布尺寸和触控坐标映射。7 项宿主机测试通过，尚未真机验证。 |
