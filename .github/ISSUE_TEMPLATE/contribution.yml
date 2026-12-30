@@ -1,6 +1,7 @@
 name: "登记志愿贡献"
 description: "一次登记一项或一整批贡献。支持 PR 清单、复现、测试、文档和代码审查。"
 title: "[志愿贡献] "
+labels: ["志愿贡献"]
 body:
   - type: markdown
     attributes:
