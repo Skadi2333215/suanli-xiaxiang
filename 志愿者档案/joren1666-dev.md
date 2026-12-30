@@ -2,11 +2,11 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日（北京时间），在 **8 个项目提交 10 份 PR**，目前全部开放。另向第 9 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
+截至 2026 年 12 月 30 日（北京时间），在 **9 个项目提交 11 份 PR**，目前全部开放。另向第 10 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
 
 以下本地验证由志愿者在 Windows 上完成，代码和测试有 OpenAI Codex 协助。整理时核对了上游原帖、改动和进度。另行复核的范围见表后说明。
 
-## 兼容与功能增强 · 4 份
+## 兼容与功能增强 · 5 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
 | [Iamsdt/snowflakekit #60](https://github.com/Iamsdt/snowflakekit/pull/60) | [为工作节点编号变动提供通知](https://github.com/Iamsdt/snowflakekit/issues/48)。首次取得或重新取得时记录日志并触发可选回调，普通续租保持安静。 | 运行时测试 369 项通过、18 项跳过。完整测试中 Redis 的 1 毫秒过期用例在原版和改动版均偶发失败。 | 开放 |
+| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
 
 ## 缺陷修复 · 3 份
 
