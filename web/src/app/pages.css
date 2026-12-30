@@ -80,6 +80,10 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);o
 .conv-note{margin:var(--xs) 0 var(--med);font-size:var(--s-sm);color:var(--muted)}
 .conv-empty{padding:var(--lg) 0}
 .conv-foot{margin-top:var(--lg);display:flex;justify-content:flex-end}
+.pager{display:flex;align-items:center;justify-content:center;gap:var(--med);flex-wrap:wrap;margin-top:var(--xl);font-size:var(--s-sm);color:var(--muted);font-variant-numeric:tabular-nums}
+.pager .btn{padding-inline:var(--med)}
+.pager .btn:disabled{opacity:.45;cursor:default}
+#wall-title,#discussion{scroll-margin-top:84px}
 @media(max-width:767px){
   .card-top{flex-wrap:wrap}.card-tags{gap:4px}.src-badge{font-size:11px;padding:2px 6px}
   .detail-cta .btn{width:100%;justify-content:center}.conv-foot .btn{width:100%;justify-content:center}

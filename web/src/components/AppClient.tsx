@@ -31,6 +31,31 @@ interface Feed {
 }
 
 const STATUS_ORDER: RequestStatus[] = ["open", "paired", "solved", "closed"];
+const CARDS_PER_PAGE = 6;
+const COMMENTS_PER_PAGE = 10;
+
+function Pager({ label, heading, page, pages, onChange }: {
+  label: string;
+  heading: string;
+  page: number;
+  pages: number;
+  onChange: (page: number) => void;
+}) {
+  if (pages < 2) return null;
+  function jump(value: number) {
+    onChange(value);
+    const target = document.getElementById(heading);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }
+  return (
+    <nav aria-label={label} className="pager">
+      <button className="btn outline" type="button" disabled={page <= 1} onClick={() => jump(page - 1)}>上一页</button>
+      <span aria-live="polite" aria-atomic="true">第 {page} / {pages} 页</span>
+      <button className="btn outline" type="button" disabled={page >= pages} onClick={() => jump(page + 1)}>下一页</button>
+    </nav>
+  );
+}
 
 function ext(href: string): { href: string; target: string; rel: string } {
   return { href, target: "_blank", rel: "noopener noreferrer" };
@@ -45,6 +70,11 @@ export function AppClient() {
   });
   const [route, setRoute] = useState<Route>({ page: "home" });
   const [filter, setFilter] = useState<"all" | RequestStatus>("all");
+  const [page, setPage] = useState(1);
+  function chooseFilter(value: "all" | RequestStatus) {
+    setFilter(value);
+    setPage(1);
+  }
   const [loaded, setLoaded] = useState(false);
 
   // 路由同步（只认 #home 和 #a/<id>；旧的 #new / #mine 等回首页）
@@ -69,6 +99,7 @@ export function AppClient() {
   const refresh = useCallback(async () => {
     try {
       const r = await fetch("/api/requests", { cache: "no-store" });
+      if (!r.ok) throw new Error("Feed unavailable");
       const j = (await r.json()) as Feed;
       if (Array.isArray(j.requests)) setRequests(j.requests);
       setMeta({
@@ -90,6 +121,9 @@ export function AppClient() {
   const visible = useMemo(() => {
     return requests.filter((r) => filter === "all" || r.status === filter);
   }, [requests, filter]);
+  const pages = Math.ceil(visible.length / CARDS_PER_PAGE);
+  const current = Math.max(1, Math.min(pages, page));
+  const cards = visible.slice((current - 1) * CARDS_PER_PAGE, current * CARDS_PER_PAGE);
 
   // 数据里实际出现过的状态才显示筛选按钮，避免一排空标签
   const presentStatuses = useMemo(() => {
@@ -98,7 +132,7 @@ export function AppClient() {
   }, [requests]);
 
   useEffect(() => {
-    if (filter !== "all" && !presentStatuses.includes(filter)) setFilter("all");
+    if (filter !== "all" && !presentStatuses.includes(filter)) chooseFilter("all");
   }, [filter, presentStatuses]);
 
   return (
@@ -168,11 +202,11 @@ export function AppClient() {
                   求助墙
                 </h2>
                 <div className="filters" role="group" aria-label="按状态筛选">
-                  <button type="button" className="filter" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
+                  <button type="button" className="filter" aria-pressed={filter === "all"} onClick={() => chooseFilter("all")}>
                     全部
                   </button>
                   {presentStatuses.map((s) => (
-                    <button key={s} type="button" className="filter" aria-pressed={filter === s} onClick={() => setFilter(s)}>
+                    <button key={s} type="button" className="filter" aria-pressed={filter === s} onClick={() => chooseFilter(s)}>
                       {STATUS_LABEL[s]}
                     </button>
                   ))}
@@ -190,13 +224,14 @@ export function AppClient() {
 
               {meta.sourceError ? (
                 <div className="panel wall-alert" role="status">
-                  暂时读不到主仓库的 Issue（{meta.sourceError}），先显示站内已有的登记；稍后刷新页面重试。
+                  求助列表未能完整加载。请稍后刷新，或
+                  <a className="text-link" {...ext(`${MAIN_REPO_URL}/issues`)}>直接查看主仓库</a>。
                 </div>
               ) : null}
 
               {visible.length > 0 ? (
                 <div className="cards od-grid" id="cards">
-                  {visible.map((item) => (
+                  {cards.map((item) => (
                     <article className="card" key={item.id}>
                       <div className="card-top od-row">
                         <h3 className="repo">
@@ -246,16 +281,17 @@ export function AppClient() {
                     </article>
                   ))}
                 </div>
-              ) : loaded ? (
+              ) : loaded && !meta.sourceError ? (
                 <div className="panel empty" id="no-results">
                   <p>{filter === "all" ? "现在还没有求助，欢迎来发起第一条。" : "这个状态下还没有求助。"}</p>
                   {filter !== "all" ? (
-                    <button type="button" className="text-link" onClick={() => setFilter("all")}>
+                    <button type="button" className="text-link" onClick={() => chooseFilter("all")}>
                       查看全部
                     </button>
                   ) : null}
                 </div>
               ) : null}
+              <Pager label="求助墙分页" heading="wall-title" page={current} pages={pages} onChange={setPage} />
             </section>
 
             <section className="wrap source" id="source" aria-labelledby="source-title">
@@ -327,6 +363,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
   );
   const [loading, setLoading] = useState(!listItem || listItem.source === "github");
   const [error, setError] = useState<string | null>(null);
+  const [commentPage, setCommentPage] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -373,6 +410,9 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
   }
 
   const isGithub = item.source === "github";
+  const commentPages = Math.ceil(item.comments.length / COMMENTS_PER_PAGE);
+  const currentPage = Math.max(1, Math.min(commentPages, commentPage));
+  const replies = item.comments.slice((currentPage - 1) * COMMENTS_PER_PAGE, currentPage * COMMENTS_PER_PAGE);
   const posted = timeAgo(item.createdAt);
 
   return (
@@ -449,16 +489,21 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
 
       <section className="panel sheet conversation">
         <h2 id="discussion" tabIndex={-1}>
-          {isGithub ? "原帖评论" : "评论"} <span>{item.comments.length}</span>
+          {isGithub ? "原帖评论" : "评论"} <span>{item.commentCount}</span>
         </h2>
         {isGithub ? (
           <p className="conv-note">以下评论读取自主仓库原帖，只读展示。回复、认领请点上面的按钮去 GitHub 原帖。</p>
         ) : (
           <p className="conv-note">这条记录是网站早期的站内登记，评论只读展示。</p>
         )}
+        {item.commentsIncomplete ? (
+          <p className="panel wall-alert" role="status">评论未能完整加载。
+            <a className="text-link" {...ext(item.issueUrl ?? MAIN_REPO_URL)}>去原帖查看全部评论</a>
+          </p>
+        ) : null}
         {item.comments.length > 0 ? (
           <ul className="replies">
-            {item.comments.map((c) => {
+            {replies.map((c) => {
               const ta = timeAgo(c.createdAt);
               return (
                 <li className="od-row-top reply" key={c.id}>
@@ -477,11 +522,12 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
               );
             })}
           </ul>
-        ) : item.source === "github" && item.commentCount > 0 ? (
+        ) : item.commentsIncomplete ? null : item.source === "github" && item.commentCount > 0 ? (
           <div className="panel empty">暂时读不到原帖评论（可能触发了 GitHub 匿名访问频率限制）。<a className="text-link" {...ext(item.issueUrl ?? MAIN_REPO_URL)}>直接去 GitHub 看原帖</a></div>
         ) : (
           <p className="hint conv-empty">还没有评论。</p>
         )}
+        <Pager label="评论分页" heading="discussion" page={currentPage} pages={commentPages} onChange={setCommentPage} />
         {isGithub && item.issueUrl ? (
           <div className="conv-foot">
             <a className="btn outline" {...ext(item.issueUrl)}>

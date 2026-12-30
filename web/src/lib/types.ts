@@ -58,4 +58,6 @@ export interface HelpRequest {
   commentCount: number;
   /** 已加载的评论：站内登记直接带全量；主仓库 Issue 在详情页按需加载 */
   comments: RequestComment[];
+  /** GitHub 评论分页没有完整读取，已读取的评论仍可查看。 */
+  commentsIncomplete?: boolean;
 }

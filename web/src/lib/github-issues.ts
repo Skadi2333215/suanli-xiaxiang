@@ -138,35 +138,83 @@ interface CacheEntry<T> {
   value: T;
 }
 
-let issueCache: CacheEntry<{ ok: boolean; error?: string; issues: GhIssueRaw[] }> | null = null;
-const commentCache = new Map<number, CacheEntry<{ ok: boolean; error?: string; comments: GhCommentRaw[] }>>();
+interface Pages<T> {
+  ok: boolean;
+  error?: string;
+  items: T[];
+}
 
-export async function fetchMainRepoIssues(force = false): Promise<{ ok: boolean; error?: string; issues: GhIssueRaw[] }> {
-  const now = Date.now();
-  if (!force && issueCache && now - issueCache.at < LIST_TTL_MS) return issueCache.value;
-  let value: { ok: boolean; error?: string; issues: GhIssueRaw[] };
+// Follow GitHub's raw pages even if a page contains no help issues.
+// Preserve opaque cursors in Link, but never send credentials to another origin.
+async function fetchPages<T>(endpoint: string, key: (item: T) => number, include?: (item: T) => boolean): Promise<Pages<T>> {
+  let url = new URL(endpoint);
+  const visited = new Set<string>();
+  const seen = new Set<number>();
+  const items: T[] = [];
+  const fail = (error: string) => ({ ok: false, error, items });
   try {
-    const res = await fetch(
-      `${API}/repos/${MAIN_REPO}/issues?state=all&per_page=100&sort=created&direction=desc`,
-      { headers: headers(), next: { revalidate: 60 } },
-    );
-    if (!res.ok) {
-      value = { ok: false, error: res.status === 403 || res.status === 429 ? "RATE_LIMITED" : `HTTP ${res.status}`, issues: [] };
-    } else {
-      const data = (await res.json()) as GhIssueRaw[];
-      value = { ok: true, issues: Array.isArray(data) ? data.filter(isHelpIssue) : [] };
+    for (;;) {
+      if (url.origin !== API || visited.has(url.href)) return fail("INVALID_PAGINATION");
+      visited.add(url.href);
+      const response = await fetch(url.href, { headers: headers(), cache: "no-store", redirect: "error" });
+      if (!response.ok) {
+        const status = response.status;
+        return fail(status === 403 || status === 429 ? "RATE_LIMITED" : status === 404 ? "NOT_FOUND" : `HTTP ${status}`);
+      }
+      const data: T[] = await response.json();
+      if (!Array.isArray(data)) return fail("INVALID_RESPONSE");
+      for (const item of data) {
+        const id = key(item);
+        if (!seen.has(id) && (!include || include(item))) items.push(item);
+        seen.add(id);
+      }
+      const link = response.headers.get("link") ?? "";
+      const next = link.match(/<([^>]+)>\s*;\s*rel="next"/i);
+      if (!next) return { ok: true, items };
+      url = new URL(next[1], url);
     }
   } catch {
-    value = { ok: false, error: "NETWORK", issues: [] };
+    return fail("NETWORK");
   }
-  if (value.ok) issueCache = { at: now, value };
-  return value;
+}
+
+// Concurrent readers share one traversal. Never cache an incomplete page set.
+function cachedPages<T>(ttl: number) {
+  const cache = new Map<number, CacheEntry<Pages<T>>>();
+  const pending = new Map<number, Promise<Pages<T>>>();
+  return (id: number, load: () => Promise<Pages<T>>, force = false): Promise<Pages<T>> => {
+    const entry = cache.get(id);
+    if (!force && entry && Date.now() - entry.at < ttl) return Promise.resolve(entry.value);
+    const current = pending.get(id);
+    if (current) return current;
+    const task = load().then((value) => {
+      if (value.ok) {
+        const now = Date.now();
+        for (const [key, old] of cache) if (now - old.at >= ttl) cache.delete(key);
+        cache.set(id, { at: now, value });
+      }
+      return value;
+    }).finally(() => pending.delete(id));
+    pending.set(id, task);
+    return task;
+  };
+}
+
+const issuePages = cachedPages<GhIssueRaw>(LIST_TTL_MS);
+const commentPages = cachedPages<GhCommentRaw>(COMMENTS_TTL_MS);
+
+export async function fetchMainRepoIssues(force = false) {
+  const result = await issuePages(0, () => fetchPages<GhIssueRaw>(
+    `${API}/repos/${MAIN_REPO}/issues?state=all&per_page=100&sort=created&direction=desc`,
+    (issue) => issue.number, isHelpIssue,
+  ), force);
+  return { ok: result.ok, error: result.error, issues: result.items };
 }
 
 export async function fetchIssue(
   number: number,
 ): Promise<{ ok: boolean; error?: string; issue?: GhIssueRaw }> {
-  // 先看列表缓存里有没有；没有（比如还没刷新到 / 超出 100 条）再单独拉
+  // 复用列表结果。若列表刷新不全或有新帖，再单独查原帖。
   const list = await fetchMainRepoIssues();
   const hit = list.issues.find((i) => i.number === number);
   if (hit) return { ok: true, issue: hit };
@@ -184,29 +232,12 @@ export async function fetchIssue(
   }
 }
 
-export async function fetchIssueComments(
-  number: number,
-): Promise<{ ok: boolean; error?: string; comments: GhCommentRaw[] }> {
-  const now = Date.now();
-  const cached = commentCache.get(number);
-  if (cached && now - cached.at < COMMENTS_TTL_MS) return cached.value;
-  let value: { ok: boolean; error?: string; comments: GhCommentRaw[] };
-  try {
-    const res = await fetch(
-      `${API}/repos/${MAIN_REPO}/issues/${number}/comments?per_page=100&sort=created&direction=asc`,
-      { headers: headers(), next: { revalidate: 60 } },
-    );
-    if (!res.ok) {
-      value = { ok: false, error: res.status === 404 ? "NOT_FOUND" : `HTTP ${res.status}`, comments: [] };
-    } else {
-      const data = (await res.json()) as GhCommentRaw[];
-      value = { ok: true, comments: Array.isArray(data) ? data : [] };
-    }
-  } catch {
-    value = { ok: false, error: "NETWORK", comments: [] };
-  }
-  if (value.ok) commentCache.set(number, { at: now, value });
-  return value;
+export async function fetchIssueComments(number: number) {
+  const result = await commentPages(number, () => fetchPages<GhCommentRaw>(
+    `${API}/repos/${MAIN_REPO}/issues/${number}/comments?per_page=100&sort=created&direction=asc`,
+    (comment) => comment.id,
+  ));
+  return { ok: result.ok, error: result.error, comments: result.items };
 }
 
 /** 主仓库 Issue 的一级评论 → RequestComment（只读展示） */
@@ -224,8 +255,7 @@ export function commentToRequestComment(c: GhCommentRaw): HelpRequest["comments"
 /** 主仓库里全部 `[求助]` Issue（新的在前） */
 export async function listGithubRequests(): Promise<{ ok: boolean; error?: string; requests: HelpRequest[] }> {
   const res = await fetchMainRepoIssues();
-  if (!res.ok) return { ok: false, error: res.error, requests: [] };
   const requests = res.issues.map((i) => issueToRequest(i));
   requests.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
-  return { ok: true, requests };
+  return { ok: res.ok, error: res.error, requests };
 }
