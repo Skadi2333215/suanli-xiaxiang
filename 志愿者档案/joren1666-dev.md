@@ -1,6 +1,6 @@
 # joren1666-dev
 
-> [完整登记清单](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · 截至 2026 年 12 月 30 日，47 个上游项目共 69 份 PR，10 份已合并、55 份开放、4 份关闭未采纳。以下分批列出，合计已包含[补充登记](#补充登记)。
+> [完整登记清单](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · 截至 2026 年 12 月 30 日，50 个上游项目共 72 份 PR，10 份已合并、58 份开放、4 份关闭未采纳。以下分批列出，合计已包含[补充登记](#补充登记)。
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
@@ -43,11 +43,14 @@
 
 ## 补充登记
 
-### 开放 · 1 份
+### 开放 · 4 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
 | [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
+| [OpenVoiceOS/ovos-stt-plugin-whisper #26](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/pull/26) | [Whisper 拒绝四种语言标签](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/issues/23)。支持 `he`、`jv`、`fil` 和 `nb`，保留旧代码和自动检测。 | 16 种传参及配置组合通过，核对原有 99 个代码，文档检查与构建通过。使用模拟推理管道，未验证真实转录。 | 开放 |
+| [aprameyak/llm-load-balancer #52](https://github.com/aprameyak/llm-load-balancer/pull/52) | [异常限额导致无法选出服务](https://github.com/aprameyak/llm-load-balancer/issues/50)。校验计数和剩余额度，防止坏数据影响正常服务，保留未设置限额的行为。 | 构建通过，116 项测试通过。Windows 上原有 lint 通配符失效，显式检查 9 个源文件通过。未调用真实模型。 | 开放 |
+| [cdli-gh/jtf-lib #27](https://github.com/cdli-gh/jtf-lib/pull/27) | [提供浏览器版 JTF 解析库](https://github.com/cdli-gh/jtf-lib/issues/15)。增加独立构建命令，限制解析器对页面全局变量的写入，保留 Node 入口。 | 15 项测试通过。离线 Chrome 的 4 条转写和 1 份文档与 Node 结果一致。未验证远程导入器，原有单字符转换错误已另行说明。 | 开放 |
 
 ### 关闭未采纳 · 4 份
 
