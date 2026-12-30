@@ -1,12 +1,14 @@
 # joren1666-dev
 
+> [完整登记清单](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · 截至 2026 年 12 月 30 日，47 个上游项目共 69 份 PR，10 份已合并、55 份开放、4 份关闭未采纳。以下分批列出，合计已包含[补充登记](#补充登记)。
+
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日（北京时间），在 **9 个项目提交 11 份 PR**，目前全部开放。另向第 10 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
+截至 2026 年 12 月 30 日（北京时间），在 **8 个项目提交 10 份 PR**，目前全部开放。另向第 9 个项目通过 Issue 交付了 **1 份补丁**，等待上游反馈。
 
 以下本地验证由志愿者在 Windows 上完成，代码和测试有 OpenAI Codex 协助。整理时核对了上游原帖、改动和进度。另行复核的范围见表后说明。
 
-## 兼容与功能增强 · 5 份
+## 兼容与功能增强 · 4 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
@@ -14,7 +16,6 @@
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
 | [Iamsdt/snowflakekit #60](https://github.com/Iamsdt/snowflakekit/pull/60) | [为工作节点编号变动提供通知](https://github.com/Iamsdt/snowflakekit/issues/48)。首次取得或重新取得时记录日志并触发可选回调，普通续租保持安静。 | 运行时测试 369 项通过、18 项跳过。完整测试中 Redis 的 1 毫秒过期用例在原版和改动版均偶发失败。 | 开放 |
-| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
 
 ## 缺陷修复 · 3 份
 
@@ -39,6 +40,25 @@
 | 公开记录 | 改动 | 验证与进度 |
 | --- | --- | --- |
 | [aktin/p21-script #11](https://github.com/aktin/p21-script/issues/11) · [交付留言](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776) · [补丁 40e53ea](https://github.com/joren1666-dev/p21-script/commit/40e53ea46f04380ed8cc827f06c2adf5fd07a286) | 按 CSV 文件识别 UTF-8、UTF-16 或 UTF-32 字节序标记。无标记时默认使用 UTF-8，也可为旧文件指定编码。 | 用模拟数据验证，按模块分进程执行的 110 项单元测试通过。单进程运行仍有原版的 4 项测试隔离错误。已交付，待反馈，单独记录。 |
+
+## 补充登记
+
+### 开放 · 1 份
+
+| 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
+| --- | --- | --- | --- |
+| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
+
+### 关闭未采纳 · 4 份
+
+以下提交均已由上游关闭，未合并。保留原问题和维护者说明，单列于此，不计入采纳数。
+
+| 上游 PR | 原问题与改动 | 关闭原因 | 进度 |
+| --- | --- | --- | --- |
+| [motowilliams/bolt #228](https://github.com/motowilliams/bolt/pull/228) | [原问题 #225](https://github.com/motowilliams/bolt/issues/225)。限定下载脚本的目标目录，排除同名前缀的相邻目录。 | [维护者反馈](https://github.com/motowilliams/bolt/pull/228#issuecomment-8190589512)。未按流程先在 Issue 留言认领。 | 关闭未采纳 |
+| [motowilliams/bolt #229](https://github.com/motowilliams/bolt/pull/229) | [原问题 #226](https://github.com/motowilliams/bolt/issues/226)。让任务补全遵守项目目录范围。 | [维护者反馈](https://github.com/motowilliams/bolt/pull/229#issuecomment-8190591805)。未按流程先在 Issue 留言认领。 | 关闭未采纳 |
+| [motowilliams/bolt #230](https://github.com/motowilliams/bolt/pull/230) | [原问题 #213](https://github.com/motowilliams/bolt/issues/213)。发现任务时跳过以点或下划线开头的辅助目录。 | [维护者反馈](https://github.com/motowilliams/bolt/pull/230#issuecomment-8190594118)。未先认领，且上游已暂停这项设计。 | 关闭未采纳 |
+| [blokyk/starkid #66](https://github.com/blokyk/starkid/pull/66) | [原问题 #41](https://github.com/blokyk/starkid/issues/41)。处理可重复选项触发的 C# 可空性警告。 | [维护者反馈](https://github.com/blokyk/starkid/pull/66#issuecomment-8185608051)。维护者说明项目不接受大语言模型辅助的贡献。 | 关闭未采纳 |
 
 ## 问题复现与兼容性验证 · 2 项
 
