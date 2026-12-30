@@ -39,4 +39,13 @@
 | --- | --- | --- |
 | [aktin/p21-script #11](https://github.com/aktin/p21-script/issues/11) · [交付留言](https://github.com/aktin/p21-script/issues/11#issuecomment-8205393776) · [补丁 40e53ea](https://github.com/joren1666-dev/p21-script/commit/40e53ea46f04380ed8cc827f06c2adf5fd07a286) | 按 CSV 文件识别 UTF-8、UTF-16 或 UTF-32 字节序标记。无标记时默认使用 UTF-8，也可为旧文件指定编码。 | 用模拟数据验证，按模块分进程执行的 110 项单元测试通过。单进程运行仍有原版的 4 项测试隔离错误。已交付，待反馈，单独记录。 |
 
+## 问题复现与兼容性验证 · 2 项
+
+这两项通过上游 Issue 反馈，单独记录，不计入 PR 或补丁数量。
+
+| 公开记录 | 复现与验证 | 结果与限制 |
+| --- | --- | --- |
+| [nicfv/npm #120](https://github.com/nicfv/npm/issues/120#issuecomment-8206010571) | 核对 `viridis` 的 npm 发布包。1.4.2 的入口仍使用 `require()`，1.5.0 已提供原生 ESM 导出。 | 在 Node.js 24.24.0 上成功导入 1.7.2。使用 esbuild 0.25.12 打包时，19 个输入均为 ESM，无警告。未运行提问者的 Angular 应用。 |
+| [AthennaIO/Common #187](https://github.com/AthennaIO/Common/issues/187#issuecomment-8205442516) | 在 Windows 上比对导出路径和文件名，确认两处大小写不符。只改大小写后，在新进程中先导入 `helpers/exception` 仍会触发初始化错误。 | 本地调整初始化顺序后，两个子路径均能在独立的 Node.js 24 进程中导入。已向维护者反馈，等待确认后再提 PR，未在 Linux 上复测。 |
+
 [补充进展](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [返回首页](../README.md)
