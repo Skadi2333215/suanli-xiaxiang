@@ -1,0 +1,21 @@
+# kindredzhang
+
+[GitHub · kindredzhang](https://github.com/kindredzhang) · [算力下乡官网](https://mutualgrid.online) · [网站源码](../web/) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [社区建设记录](../贡献成果汇总.md#社区建设)
+
+## 把主仓库的求助带到线上
+
+kindredzhang 发起并开发了算力下乡官网初版，搭建线上求助墙，负责网站的部署与维护。2026 年 12 月 30 日，他通过 [主仓库 PR #19](https://github.com/wanhenger/suanli-xiaxiang/pull/19) 将网站源码和原始提交历史一起带入 `web/` 目录。
+
+- **找求助**。把主仓库的求助帖整理成卡片，支持按状态筛选，在详情页阅读问题、复现步骤和原帖评论。
+- **一起接单**。将求助、认领、讨论和进度更新引回 GitHub 原帖，停用站内独立写入。志愿者从网页和仓库进入时能在同一处继续讨论。
+- **留下贡献记录**。将官网的登记入口、贡献成果和志愿者荣誉墙接到主仓库。
+
+## 交付与验收
+
+| 社区建设 | 交付依据 | 验收结果 |
+| --- | --- | --- |
+| 官网初版及求助墙接入 | [#19](https://github.com/wanhenger/suanli-xiaxiang/pull/19) · [只读接入改动](https://github.com/wanhenger/suanli-xiaxiang/commit/d45e4f3f7ba7c51ebcd56286c592432b4b87acd3) · [合并记录](https://github.com/wanhenger/suanli-xiaxiang/commit/b30287186bc10fd54a1cbe8dd56cb33961d0475e) | 已合并。验收时网站与主仓库的 8 条求助一致，[知知 #9](https://github.com/wanhenger/suanli-xiaxiang/issues/9) 的原帖链接和评论核对通过。 |
+
+这项工作计入社区建设。上游项目的 PR 和采纳数单独统计。
+
+[查看官网使用说明](../web/README.md) · [返回首页](../README.md)

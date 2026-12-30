@@ -42,7 +42,12 @@ export async function getFeedItem(id: string): Promise<HelpRequest | null> {
     const res = await fetchIssue(number);
     if (!res.ok || !res.issue) return null;
     const cs = await fetchIssueComments(number);
-    return issueToRequest(res.issue, cs.comments.map(commentToRequestComment));
+    const item = issueToRequest(res.issue, cs.comments.map(commentToRequestComment));
+    if (!cs.ok) {
+      item.commentsIncomplete = true;
+      item.commentCount = Math.max(item.commentCount, res.issue.comments);
+    }
+    return item;
   }
   const site = id.match(/^site-(\d+)$/);
   if (site) return getSiteRequest(Number(site[1])).catch(() => null);
