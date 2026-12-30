@@ -2,7 +2,7 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日 12:36（北京时间），向 **54 个上游项目提交 79 份 PR**，其中 [13 份已合并](#已合并)、[62 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
+截至 2026 年 12 月 30 日 12:39（北京时间），向 **54 个上游项目提交 79 份 PR**，其中 [16 份已合并](#已合并)、[59 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
 
 [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6)、[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 和[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。按上游仓库和 PR 编号去重，档案更新本身不计入上游 PR。
 
@@ -12,6 +12,9 @@
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [li20240713/EQReply #6](https://github.com/li20240713/EQReply/pull/6) | [长期记忆分层与来源核对](https://github.com/li20240713/EQReply/issues/2)。按会话分层，修复手动重建后旧约定被召回、旧偏好纠正和同批超长事实保留。 | 124 项离线测试通过，另用 181 条虚构消息复验增量、重建和两种检索路径。 | 已合并 |
+| [li20240713/EQReply #7](https://github.com/li20240713/EQReply/pull/7) | [联系人独立关系画像](https://github.com/li20240713/EQReply/issues/3)。手动编辑、独立删除，仅由用户明确选用，按应用、会话和群成员核对身份。 | 111 项测试通过，离屏验证窗口和同名联系人，未连接真实微信。 | 已合并 |
+| [li20240713/EQReply #8](https://github.com/li20240713/EQReply/pull/8) | [只从确认采用的回复学习偏好](https://github.com/li20240713/EQReply/issues/4)。默认暂停，区分复制、填入和最终确认，按对象和场景统计，可暂停或重置。 | 114 项离线测试通过，与分层记忆和联系人画像合测 145 项通过。检查过落盘内容，未接入真实微信或在线模型。 | 已合并 |
 | [shmuelie/environment #56](https://github.com/shmuelie/environment/pull/56) | [修正默认目录属性名拼写（#55）](https://github.com/shmuelie/environment/issues/55)。修复 PATH 中存在多份 pwsh 时的弹窗启动问题。 | PowerShell 7.7 和 Windows PowerShell 5.1 实测通过，[3 项 CI 检查](https://github.com/shmuelie/environment/actions/runs/52675946257)通过。 | 已合并 |
 | [li20240713/EQReply #5](https://github.com/li20240713/EQReply/pull/5) | 跟进[摘要与约定保留问题](https://github.com/li20240713/EQReply/issues/1)和[长期记忆求助](https://github.com/wanhenger/suanli-xiaxiang/issues/8)。在 V1.4.4 上优先保留未完成的约定，摘要放不下时保留旧进度，允许重试。 | Windows、Python 3.12 下整组 87 项测试通过，其中摘要测试 12 项。只用临时存档与模拟响应，未使用真实聊天或在线模型。 | 已合并 |
 | [aprameyak/llm-load-balancer #52](https://github.com/aprameyak/llm-load-balancer/pull/52) | [异常限额导致无法选出服务](https://github.com/aprameyak/llm-load-balancer/issues/50)。校验计数和剩余额度，防止坏数据影响正常服务，保留未设置限额的行为。 | 构建通过，116 项测试通过。Windows 上原有 lint 通配符失效，显式检查 9 个源文件通过。未调用真实模型。 | 已合并 |
@@ -30,13 +33,10 @@
 
 其中 MSBuild.Version.Target #42 已获批准，仍待上游合并，计入开放。
 
-### 功能与兼容性 · 17 份
+### 功能与兼容性 · 14 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
-| [li20240713/EQReply #6](https://github.com/li20240713/EQReply/pull/6) | [长期记忆分层与来源核对](https://github.com/li20240713/EQReply/issues/2)。按会话分层，修复手动重建后旧约定被召回、旧偏好纠正和同批超长事实保留。 | 124 项离线测试通过，另用 181 条虚构消息复验增量、重建和两种检索路径。 | 开放 |
-| [li20240713/EQReply #7](https://github.com/li20240713/EQReply/pull/7) | [联系人独立关系画像](https://github.com/li20240713/EQReply/issues/3)。手动编辑、独立删除，仅由用户明确选用，按应用、会话和群成员核对身份。 | 111 项测试通过，与分层记忆合并测试 126 项通过。离屏验证窗口和同名联系人，未连接真实微信。 | 开放 |
-| [li20240713/EQReply #8](https://github.com/li20240713/EQReply/pull/8) | [只从确认采用的回复学习偏好](https://github.com/li20240713/EQReply/issues/4)。默认暂停，区分复制、填入和最终确认，按对象和场景统计，可暂停或重置。 | 114 项离线测试通过，与分层记忆和联系人画像合测 145 项通过。检查过落盘内容，未接入真实微信或在线模型。 | 开放 |
 | [NexusTools/node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [Express 找不到模板引擎](https://github.com/NexusTools/node-nhp/issues/3)。补上包级 `__express` 入口，成功或出错都释放文件监听器。 | 29 项测试通过，另用 Express 5 验证自动发现、并发渲染和报错后重试。 | 开放 |
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
