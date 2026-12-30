@@ -73,5 +73,5 @@
 
 | 上游 PR | 进度 |
 | --- | --- |
-| [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 开放 |
+| [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 已合并 |
 <!-- registration:end -->

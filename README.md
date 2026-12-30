@@ -36,7 +36,7 @@
 ## 大家一起做成了什么
 
 <!-- stats:start -->
-算力下乡已有 **10 位志愿者**。其中 8 位参与了 **111 个上游项目**，向其中 107 个项目提交 **142 份 PR**，已有 **36 份获采纳**。其中 35 份已合并、1 份由维护者手动采纳，另有 59 份开放、47 份关闭未采纳。另记录了 5 项补丁、复现、测试与评审等贡献和[**3 项社区建设**](贡献成果汇总.md#社区建设)。[查看明细和统计说明](贡献成果汇总.md)
+算力下乡已有 **10 位志愿者**。其中 8 位参与了 **111 个上游项目**，向其中 107 个项目提交 **142 份 PR**，已有 **39 份获采纳**。其中 38 份已合并、1 份由维护者手动采纳，另有 41 份开放、62 份关闭未采纳。另记录了 5 项补丁、复现、测试与评审等贡献和[**3 项社区建设**](贡献成果汇总.md#社区建设)。[查看明细和统计说明](贡献成果汇总.md)
 <!-- stats:end -->
 
 | 项目 | 这次搭了什么手 | 进度 |
@@ -47,7 +47,7 @@
 | [OmniForge #12](https://github.com/asny374/OmniForge/pull/12) | 修正底部任务栏状态，区分排队和执行，优先展示正在执行的任务。三个模拟场景验证通过，未做 Windows 真机验证。 | 已合并 |
 | [BackupX #238](https://github.com/Awuqing/BackupX/pull/238) | 响应[社区求助](https://github.com/wanhenger/suanli-xiaxiang/issues/1)，实测文件与 SQLite 恢复，修复目录排除规则。[查看实测结果](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206527692) | 开放 |
 | [BackupX #239](https://github.com/Awuqing/BackupX/pull/239) | 同一条求助下，[Fika](志愿者档案/zmk0520.md) 修正维护窗口时区、本机差异备份和外部符号链接处理，补上三组[回归验证](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8206803012)。 | 开放 |
-| [node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [joren1666-dev](志愿者档案/joren1666-dev.md) 复现了 [2014 年提出的问题](https://github.com/NexusTools/node-nhp/issues/3)，给 Express 补上模板引擎入口，并验证渲染后能释放文件监听器。 | 开放 |
+| [node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [joren1666-dev](志愿者档案/joren1666-dev.md) 复现了 [2014 年提出的问题](https://github.com/NexusTools/node-nhp/issues/3)，给 Express 补上模板引擎入口，并验证渲染后能释放文件监听器。 | 关闭未采纳 |
 | [SkipFoundation #157](https://github.com/skiptools/skip-foundation/pull/157) | 修复 Swift 应用移植到安卓后，1 月 1 日到 2 月 1 日相差 31 天却算成 0 天的问题。单独测试转译后的天数计算，6 个时区的 7,308 组结果均与苹果 Foundation 一致。 | 开放 |
 | [EQReply #5](https://github.com/li20240713/EQReply/pull/5) | [joren1666-dev](志愿者档案/joren1666-dev.md) 跟进[求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)，让长对话压缩时优先保留见面约定，约定放不下时保留进度以便重试。 | 已合并 |
 | [TWS-Air3Pro-Compose #2](https://github.com/asny374/TWS-Air3Pro-Compose/pull/2) | [Yagami Light](志愿者档案/yagami-hue.md) 修复耳机开盖重连重复计数和多设备历史记录混用等问题，44 项单元测试通过。 | 已合并 |
