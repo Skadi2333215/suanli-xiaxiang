@@ -2,17 +2,22 @@
 
 [GitHub 主页](https://github.com/joren1666-dev) · [登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
-截至 2026 年 12 月 30 日（北京时间），向 **51 个上游项目提交 73 份 PR**，其中 [12 份已合并](#已合并)、[57 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
+截至 2026 年 12 月 30 日 13:20（北京时间），向 **55 个上游项目提交 80 份 PR**，其中 [17 份已合并](#已合并)、[59 份开放](#开放)、[4 份关闭未采纳](#关闭未采纳)。另有 [1 份补丁和 2 项复现与验证](#其他协作)，均通过 Issue 交付，单独统计。
 
-[登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 的 72 份 PR 已包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6) 和[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 中的上游记录。另有 1 份来自[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。两份档案更新本身不计入上游 PR。
+[登记帖 #3](https://github.com/wanhenger/suanli-xiaxiang/issues/3) 包含[档案更新 #6](https://github.com/wanhenger/suanli-xiaxiang/pull/6)、[补充登记 #7](https://github.com/wanhenger/suanli-xiaxiang/pull/7) 和[求助 #8 的交付](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8208067689)。按上游仓库和 PR 编号去重，档案更新本身不计入上游 PR。
 
-本地验证结果由志愿者提供，使用 Windows 环境，代码与测试有 OpenAI Codex 和 Antigravity 协助。维护者核对了公开链接、作者和上游状态，另行复核的范围见 ao5 记录。
+本地验证结果由志愿者提供，使用 Windows 环境，代码与测试有 OpenAI Codex 和 Antigravity 协助。前批记录由维护者核对公开链接、作者和上游状态，另行复核的范围见 ao5 记录。
 
 ## 已合并
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
-| [li20240713/EQReply #5](https://github.com/li20240713/EQReply/pull/5) | 跟进[长期记忆求助](https://github.com/wanhenger/suanli-xiaxiang/issues/8)。在 V1.4.4 上优先保留未完成的约定，摘要放不下时保留旧进度，允许重试。 | Windows、Python 3.12 下整组 87 项测试通过，其中摘要测试 12 项。只用临时存档与模拟响应，未使用真实聊天或在线模型。 | 已合并 |
+| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 已合并 |
+| [li20240713/EQReply #6](https://github.com/li20240713/EQReply/pull/6) | [长期记忆分层与来源核对](https://github.com/li20240713/EQReply/issues/2)。按会话分层，修复手动重建后旧约定被召回、旧偏好纠正和同批超长事实保留。 | 124 项离线测试通过，另用 181 条虚构消息复验增量、重建和两种检索路径。 | 已合并 |
+| [li20240713/EQReply #7](https://github.com/li20240713/EQReply/pull/7) | [联系人独立关系画像](https://github.com/li20240713/EQReply/issues/3)。手动编辑、独立删除，仅由用户明确选用，按应用、会话和群成员核对身份。 | 111 项测试通过，离屏验证窗口和同名联系人，未连接真实微信。 | 已合并 |
+| [li20240713/EQReply #8](https://github.com/li20240713/EQReply/pull/8) | [只从确认采用的回复学习偏好](https://github.com/li20240713/EQReply/issues/4)。默认暂停，区分复制、填入和最终确认，按对象和场景统计，可暂停或重置。 | 114 项离线测试通过，与分层记忆和联系人画像合测 145 项通过。检查过落盘内容，未接入真实微信或在线模型。 | 已合并 |
+| [shmuelie/environment #56](https://github.com/shmuelie/environment/pull/56) | [修正默认目录属性名拼写（#55）](https://github.com/shmuelie/environment/issues/55)。修复 PATH 中存在多份 pwsh 时的弹窗启动问题。 | PowerShell 7.7 和 Windows PowerShell 5.1 实测通过，[3 项 CI 检查](https://github.com/shmuelie/environment/actions/runs/52675946257)通过。 | 已合并 |
+| [li20240713/EQReply #5](https://github.com/li20240713/EQReply/pull/5) | 跟进[摘要与约定保留问题](https://github.com/li20240713/EQReply/issues/1)和[长期记忆求助](https://github.com/wanhenger/suanli-xiaxiang/issues/8)。在 V1.4.4 上优先保留未完成的约定，摘要放不下时保留旧进度，允许重试。 | Windows、Python 3.12 下整组 87 项测试通过，其中摘要测试 12 项。只用临时存档与模拟响应，未使用真实聊天或在线模型。 | 已合并 |
 | [aprameyak/llm-load-balancer #52](https://github.com/aprameyak/llm-load-balancer/pull/52) | [异常限额导致无法选出服务](https://github.com/aprameyak/llm-load-balancer/issues/50)。校验计数和剩余额度，防止坏数据影响正常服务，保留未设置限额的行为。 | 构建通过，116 项测试通过。Windows 上原有 lint 通配符失效，显式检查 9 个源文件通过。未调用真实模型。 | 已合并 |
 | [adeutscher/RedShirt.Example.JobWorker #149](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/149) | [简化 ActiveMQ 订阅停止机制（#109）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/109)。以 `AddOnStopCallback` 替代常驻后台等待任务。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
 | [adeutscher/RedShirt.Example.JobWorker #150](https://github.com/adeutscher/RedShirt.Example.JobWorker/pull/150) | [简化 RabbitMQ 订阅停止机制（#110）](https://github.com/adeutscher/RedShirt.Example.JobWorker/issues/110)。在停止回调中通过后台任务执行器安全取消异步消费者。 | 构建与严格模式 Moq 单元测试全部通过；上游维护者已合并。 | 已合并 |
@@ -33,6 +38,7 @@
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [m668689/zhizhi #1](https://github.com/m668689/zhizhi/pull/1) | [算力下乡 #12 的五空间镜头交接](https://github.com/wanhenger/suanli-xiaxiang/issues/12)。提供两页镜头与素材表、版本与收件检查、周更和 12 项验收单，复测第一集遮挡。[首轮答复](https://github.com/wanhenger/suanli-xiaxiang/issues/12#issuecomment-8210262560)和[七项跟进](https://github.com/wanhenger/suanli-xiaxiang/issues/16#issuecomment-8210927666)。 | 24 项离线测试通过，另跑 17 步模拟交接。复测公开成片 4,323 帧。未接入私有空间，未代为发布。 | 开放 |
 | [NexusTools/node-nhp #11](https://github.com/NexusTools/node-nhp/pull/11) | [Express 找不到模板引擎](https://github.com/NexusTools/node-nhp/issues/3)。补上包级 `__express` 入口，成功或出错都释放文件监听器。 | 29 项测试通过，另用 Express 5 验证自动发现、并发渲染和报错后重试。 | 开放 |
 | [DJTommek/pldr-gallery #172](https://github.com/DJTommek/pldr-gallery/pull/172) | [为图库增加 Docker 健康检查](https://github.com/DJTommek/pldr-gallery/issues/30)。默认检查服务响应，公开目录可选检查读取权限。 | 26 项测试通过，本地验证 HTTP 和 HTTPS，未运行 Docker 镜像或数据库集成测试。 | 开放 |
 | [jonross/kugl #155](https://github.com/jonross/kugl/pull/155) | [支持 TOML 资源](https://github.com/jonross/kugl/issues/110)。可读取单个文件或整个目录，格式错误时指出文件名。 | 4 项新增测试由失败转为通过，未单独在 Python 3.9、3.10 运行。 | 开放 |
@@ -41,17 +47,18 @@
 | [OpenVoiceOS/ovos-stt-plugin-whisper #26](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/pull/26) | [Whisper 拒绝四种语言标签](https://github.com/OpenVoiceOS/ovos-stt-plugin-whisper/issues/23)。支持 `he`、`jv`、`fil` 和 `nb`，保留旧代码和自动检测。 | 16 种传参及配置组合通过，核对原有 99 个代码，文档检查与构建通过。使用模拟推理管道，未验证真实转录。 | 开放 |
 | [andrey-aka-skif/AndreyAkaSkif.ServiceDefaults #152](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/pull/152) | [提供严格 JSON 数值模式扩展（#135）](https://github.com/andrey-aka-skif/AndreyAkaSkif.ServiceDefaults/issues/135)。新增 `AddStrictJsonNumbers` 同步配置 Minimal API 与 MVC 并消除 OpenAPI 联合类型。 | 301 项 xUnit 测试、OpenAPI 规范校验与 DocFX 文档构建通过。 | 开放 |
 | [Arbeidstilsynet/dotnet-common #297](https://github.com/Arbeidstilsynet/dotnet-common/pull/297) | [GeoNorge 客户端公开邻近点查询与坐标系参数（#94）](https://github.com/Arbeidstilsynet/dotnet-common/issues/94)。暴露 `GET /punkt` 接口并独立支持 `Koordsys` 与 `Utkoordsys`。 | 58 项单元测试与 ArchUnit 架构规则测试全部通过。 | 开放 |
-| [artimora/kronos #18](https://github.com/artimora/kronos/pull/18) | [服务器支持取消监听](https://github.com/artimora/kronos/issues/17)。空闲时可立即停止，正在处理的请求仍可完成响应。 | Windows 上完成 .NET 10 回归测试，36 轮本机端口复用验证通过，其中 24 轮有请求正在处理。 | 开放 |
 | [Consolonia/Consolonia.Modal #19](https://github.com/Consolonia/Consolonia.Modal/pull/19) | [支持模态对话框关闭时携带返回值（#4）](https://github.com/Consolonia/Consolonia.Modal/issues/4)。新增 `CloseModal(object)` 与泛型 `ShowModalAsync<TResult>`，`Escape` 取消时返回默认值。 | Release 零警告构建及纯无界面字符缓冲区引用/值类型返回测试通过。 | 开放 |
 | [K-Wojciechowski/FeedFilter #8](https://github.com/K-Wojciechowski/FeedFilter/pull/8) | [健康检查增加外部连通性探测（#7）](https://github.com/K-Wojciechowski/FeedFilter/issues/7)。在 `/_healthcheck` 中探测可配置远程 URL，断网或非成功状态码返回 500。 | 本地注入模拟 `HttpMessageHandler` 覆盖成功、503 与断网异常测试通过。 | 开放 |
 | [mubbashir-ahmed/LemonSqueezySharp #16](https://github.com/mubbashir-ahmed/LemonSqueezySharp/pull/16) | [补齐结账界面的试用跳过与细粒度配色选项（#12）](https://github.com/mubbashir-ahmed/LemonSqueezySharp/issues/12)。新增 `SkipTrial` 及 10 项颜色属性并将旧版 `Dark` 标为 `[Obsolete]`。 | `net10.0`、`net48` 与 `net472` 三目标框架各 161 项往返序列化单测零警告通过。 | 开放 |
 | [signature-opensource/CK-MQTT #39](https://github.com/signature-opensource/CK-MQTT/pull/39) | [构建器返回类型无法直接订阅 `OnMessage`（#38）](https://github.com/signature-opensource/CK-MQTT/issues/38)。将 `MQTTClientBuilder.Build()` 返回类型调整为 `MQTTClientAgent`。 | 编译与新增工厂类型契约单元测试通过。 | 开放 |
 | [Tuasco/router-quack #67](https://github.com/Tuasco/router-quack/pull/67) | [支持为路由器配置自定义 `hostname`（#3）](https://github.com/Tuasco/router-quack/issues/3)。在 YAML 与核心模型中新增可选 `Hostname`，输出配置时优先采用并保留原名做拓扑关联。 | 157 项 TUnit 单元测试全部通过。 | 开放 |
 
-### 缺陷修复与性能 · 17 份
+### 缺陷修复与性能 · 18 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [neul-labs/memorg #102](https://github.com/neul-labs/memorg/pull/102) | [批量导入向量时重复保存索引](https://github.com/neul-labs/memorg/issues/65)。一次事务写入整批向量，只保存一次索引，覆盖更新、重复编号和失败回滚。 | 170 项测试通过，实测 1000 条向量并核对重开后的检索。已构建并检查源码包，Windows 阻止了单独回读 wheel。 | 开放 |
+| [codemonkey-uk/local_time #28](https://github.com/codemonkey-uk/local_time/pull/28) | [选区失效时的时间提示框异常](https://github.com/codemonkey-uk/local_time/issues/26)。选区不存在时隐藏提示框，避免读取空对象的 isCollapsed。仅关联原问题，未请求自动关闭。 | 9 项测试通过。在 Chrome 移除 iframe 后手动调用原回调可复现异常，修复后正常隐藏。未复现 CSS 警告或扩展停用。 | 开放 |
 | [democritus-project/d8s-json #50](https://github.com/democritus-project/d8s-json/pull/50) | [键名含冒号时，搜索结果会截断或误匹配](https://github.com/democritus-project/d8s-json/issues/5)。改为遍历对象和数组，保留完整路径。 | 3 项新增测试先复现问题，修复后全部 16 项测试通过。 | 开放 |
 | [jonastirona/ao5 #11](https://github.com/jonastirona/ao5/pull/11) | [为计时格式补测试](https://github.com/jonastirona/ao5/issues/3)，修复分析页四舍五入后出现 `1:60.00` 的问题，正确显示为 `2:00.00`。 | 18 项测试通过，未构建完整工作区。[Vercel 预览部署需项目方授权](https://github.com/jonastirona/ao5/pull/11#issuecomment-8205517754)。 | 开放 |
 | [neogentrics/AutoDownloader #54](https://github.com/neogentrics/AutoDownloader/pull/54) | [限制持续增长的日志队列](https://github.com/neogentrics/AutoDownloader/issues/45)。内存只保留最近 2,048 条，订阅和文件导出仍保留完整记录。 | Release 构建和 448 项测试通过，另验证并发写入和清空队列。 | 开放 |
@@ -59,12 +66,11 @@
 | [beakersoft/santatracker.net #41](https://github.com/beakersoft/santatracker.net/pull/41) | [圣诞节过后倒计时未滚动至下一年（#37）](https://github.com/beakersoft/santatracker.net/issues/37)。自 UTC 12 月 26 日起及跨元旦自动推算下一年度出发时间。 | 全解决方案构建与跨年时间边界单测通过。 | 开放 |
 | [BryanApellanes/bam.console #19](https://github.com/BryanApellanes/bam.console/pull/19) | [命令执行错误未输出到标准错误流（#17）](https://github.com/BryanApellanes/bam.console/issues/17)。新增 `StandardErrorConsoleLogger` 将失败命令与异常统一导向 `stderr`。 | 标准输出与标准错误流隔离单元测试通过。 | 开放 |
 | [BryanApellanes/bam.data.schema #18](https://github.com/BryanApellanes/bam.data.schema/pull/18) | [SQLite 表名含单引号导致元数据提取失败或注入（#13）](https://github.com/BryanApellanes/bam.data.schema/issues/13)。对 `PRAGMA table_info` 表名按 SQL 字面量转义单引号。 | 真实内存与临时 SQLite 库含单引号表名提取测试通过。 | 开放 |
-| [dsccommunity/DscResource.Base #76](https://github.com/dsccommunity/DscResource.Base/pull/76) | [目标资源不存在时误触发属性比对（#69）](https://github.com/dsccommunity/DscResource.Base/issues/69)。当期望 `_exist = $false` 时仅比对存在性，避免误重建资源。 | 本地 Pester 单测与仓库 12 项 CI 检查及覆盖率门禁全部通过。 | 开放 |
+| [dsccommunity/DscResource.Base #76](https://github.com/dsccommunity/DscResource.Base/pull/76) | [资源应不存在时的属性比对（#69）](https://github.com/dsccommunity/DscResource.Base/issues/69)。默认只比对存在性，显式排除 `_exist` 时继续检查其他属性。 | PowerShell 7.7 下 118 项单测、45 项集成测试通过。5.1 下 40 项集成测试通过，5 项仅限 Core。额外单测在新旧两版均有 17 处模拟类初始化失败。 | 开放 |
 | [Garados007/MaxLib.WebServer #77](https://github.com/Garados007/MaxLib.WebServer/pull/77) | [`multipart/form-data` 参数大小写敏感导致解析失败（#37）](https://github.com/Garados007/MaxLib.WebServer/issues/37)。按 RFC 规范对 `boundary` 参数名和 `form-data` 标识做大小写不敏感匹配并保留分隔符原值。 | `.NET 8`（449 项）与 `.NET 10`（450 项）单元测试全部通过。 | 开放 |
 | [Garados007/MaxLib.WebServer #78](https://github.com/Garados007/MaxLib.WebServer/pull/78) | [`Environment.TickCount` 溢出回绕导致连接超时误判（#27）](https://github.com/Garados007/MaxLib.WebServer/issues/27)。改用抗溢出的有符号差值比较计算空闲毫秒数。 | `.NET 8`（452 项）与 `.NET 10`（453 项）含回绕边界单测全部通过。 | 开放 |
 | [Garados007/MaxLib.WebServer #80](https://github.com/Garados007/MaxLib.WebServer/pull/80) | [`HttpPost` 释放时数据层抛错导致底层流泄漏（#32）](https://github.com/Garados007/MaxLib.WebServer/issues/32)。在同步与异步 `Dispose` 中增加 `try/finally` 确保 `ContentStream` 始终释放。 | `.NET 8`（451 项）与 `.NET 10`（452 项）单元测试全部通过。 | 开放 |
 | [jiangbingo/reservation #2](https://github.com/jiangbingo/reservation/pull/2) | [CLI 的 `-s` 参数冲突导致状态查询分支不可达（#1）](https://github.com/jiangbingo/reservation/issues/1)。保留 `-s`/`--single` 创建单次任务，拆出 `-S`/`--status` 查询状态，清理未实现的 `create` 选项并统一 `argparse` 帮助输出。 | 9 项无网络 Mock 分派单元测试通过，AST 静态检查确认兼容 Python 2.7 与 Python 3；未连接真实业务接口。 | 开放 |
-| [shmuelie/environment #56](https://github.com/shmuelie/environment/pull/56) | [修正 `Start-WtmuxPopup.ps1` 默认目录属性名拼写（#55）](https://github.com/shmuelie/environment/issues/55)。改为 `CurrentFileSystemLocation.ProviderPath` 并补充 CI 检查。 | 本地 PowerShell 语法与模拟路径回退验证通过。 | 开放 |
 | [signature-opensource/CK-MQTT #41](https://github.com/signature-opensource/CK-MQTT/pull/41) | [跨 MQTT 协议版本重连时重置会话存储（#21）](https://github.com/signature-opensource/CK-MQTT/issues/21)。记录存储协议级别并在协议切换重连时自动清空旧状态。 | 客户端与服务端协议切换重连单元测试全部通过。 | 开放 |
 | [STARIONGROUP/Kalliope #107](https://github.com/STARIONGROUP/Kalliope/pull/107) | [模型同步时未保持引用列表顺序（#89）](https://github.com/STARIONGROUP/Kalliope/issues/89)。更新 Liquid 代码生成模板按 DTO 索引原地对齐列表顺序并重生成扩展类。 | 全套 761 项模型双向同步与乱序重排测试全部通过。 | 开放 |
 | [ThreeMammals/Ocelot.Discovery.Consul #5](https://github.com/ThreeMammals/Ocelot.Discovery.Consul/pull/5) | [消除 `PollConsul` 同步锁阻塞异步调用（#4）](https://github.com/ThreeMammals/Ocelot.Discovery.Consul/issues/4)。改为非阻塞冷启动共享刷新与后台轮询更新。 | 构建及受限双线程线程池 200 并发压测通过，未连接外部真实 Consul 集群。 | 开放 |
@@ -103,10 +109,11 @@
 | [zerofailed/ZeroFailed.Build.Python #22](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/22) | [模块清单通配符误导出私有函数（#12）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/12)。显式固定 `FunctionsToExport` 公开函数列表并置空导出变量。 | `Test-ModuleManifest` 与模块导入导出符号校验通过。 | 开放 |
 | [zerofailed/ZeroFailed.Build.Python #23](https://github.com/zerofailed/ZeroFailed.Build.Python/pull/23) | [打包任务局部变量遮蔽同名构建属性（#13）](https://github.com/zerofailed/ZeroFailed.Build.Python/issues/13)。改用独立局部变量名 `$_preReleaseTag`。 | PowerShell AST 与任务作用域回归校验通过。 | 开放 |
 
-### 测试与文档 · 5 份
+### 测试与文档 · 6 份
 
 | 上游 PR | 原问题与改动 | 本地验证与限制 | 进度 |
 | --- | --- | --- | --- |
+| [chinjon/nyc-events #49](https://github.com/chinjon/nyc-events/pull/49) | [检查首页及两个开放数据接口](https://github.com/chinjon/nyc-events/issues/4)。增加 Playwright 测试，检查更新时间、活动卡片和合法空列表，接口测试复用应用的实际查询。 | 本地 Astro 与真实接口 3 项通过，另验 5 个模拟页面。类型检查和构建通过。当前环境访问部署首页返回 Cloudflare 403。 | 开放 |
 | [beakersoft/santatracker.net #43](https://github.com/beakersoft/santatracker.net/pull/43) | [补充 WebApi 控制器与宿主健康检查测试（#5）](https://github.com/beakersoft/santatracker.net/issues/5)。新增控制器单测及基于内存 `TestServer` 的 `/health` 与本地化接口集成测试。 | 全解决方案 26 项无界面测试零警告通过。 | 开放 |
 | [joealessi/Empire #54](https://github.com/joealessi/Empire/pull/54) | [增加经典兵种贴图完整性自检（#21）](https://github.com/joealessi/Empire/issues/21)。在引擎自检中反射校验普通与老兵贴图并补齐遗漏的 `Veteran/Miner.png`。 | Release 编译与静态资源核验通过，未在宿主机弹出桌面窗口。 | 开放 |
 | [mubbashir-ahmed/LemonSqueezySharp #15](https://github.com/mubbashir-ahmed/LemonSqueezySharp/pull/15) | [补充预 1.0 版本变更日志（#3）](https://github.com/mubbashir-ahmed/LemonSqueezySharp/issues/3)。按 Keep a Changelog 规范编写 `CHANGELOG.md` 并更新贡献指南说明。 | 文档链接核验与全套单元测试通过。 | 开放 |
