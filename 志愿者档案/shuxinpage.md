@@ -9,6 +9,7 @@
 
 | 上游 PR | 进度 |
 | --- | --- |
+| [asny374/TWS-Air3Pro-Compose #5](https://github.com/asny374/TWS-Air3Pro-Compose/pull/5) | 已合并 · [求助 #44](https://github.com/wanhenger/suanli-xiaxiang/issues/44#issuecomment-8255401401) |
 | [datalayer/jupyter-mcp-tools #16](https://github.com/datalayer/jupyter-mcp-tools/pull/16) | 开放 |
 | [drusifer/zipmt #7](https://github.com/drusifer/zipmt/pull/7) | 开放 |
 | [filipchristiansen/mkdocs-source-links #196](https://github.com/filipchristiansen/mkdocs-source-links/pull/196) | 开放 |
