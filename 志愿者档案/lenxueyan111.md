@@ -7,5 +7,6 @@
 
 | 上游 PR | 进度 |
 | --- | --- |
+| [li20240713/EQReply #34](https://github.com/li20240713/EQReply/pull/34) | 开放 · [求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8246860537) |
 | [m668689/zhizhi #6](https://github.com/m668689/zhizhi/pull/6) | 开放 · [求助 #17](https://github.com/wanhenger/suanli-xiaxiang/issues/17#issuecomment-8246502276) |
 <!-- registration:end -->
