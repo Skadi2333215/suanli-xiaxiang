@@ -3,7 +3,7 @@
 [GitHub · wanhenger](https://github.com/wanhenger) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [全体贡献](../贡献成果汇总.md)
 
 <!-- totals:start -->
-> [最新进度](../贡献成果汇总.md#prs-wanhenger) · 37 份上游 PR · 11 份已合并 · 1 份手动采纳 · 25 份开放
+> [最新进度](../贡献成果汇总.md#prs-wanhenger) · 38 份上游 PR · 11 份已合并 · 1 份手动采纳 · 26 份开放
 <!-- totals:end -->
 
 以下手写记录保留登记时的进度和验证条件。
@@ -79,4 +79,5 @@
 | --- | --- |
 | [Awuqing/BackupX #244](https://github.com/Awuqing/BackupX/pull/244) | 开放 · [求助 #1](https://github.com/wanhenger/suanli-xiaxiang/issues/1#issuecomment-8241664371) |
 | [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 已合并 · [求助 #24](https://github.com/wanhenger/suanli-xiaxiang/issues/24#issuecomment-8226231488) |
+| [li20240713/EQReply #28](https://github.com/li20240713/EQReply/pull/28) | 开放 · [求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8241735700) |
 <!-- registration:end -->
