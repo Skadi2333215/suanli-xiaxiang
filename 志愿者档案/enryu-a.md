@@ -41,6 +41,7 @@
 | [HomeroKemmerich/journalistic-importer #7](https://github.com/HomeroKemmerich/journalistic-importer/pull/7) | 开放 |
 | [ingeniumdesign/indexed_search_autocomplete #42](https://github.com/ingeniumdesign/indexed_search_autocomplete/pull/42) | 开放 |
 | [isosuite/releso #86](https://github.com/isosuite/releso/pull/86) | 开放 |
+| [Jacob-Stevens-Haas/mitosis #68](https://github.com/Jacob-Stevens-Haas/mitosis/pull/68) | 开放 |
 | [Jay1023CN/QuotaGlass #45](https://github.com/Jay1023CN/QuotaGlass/pull/45) | 已合并 |
 | [JohT/data-restructor-js #575](https://github.com/JohT/data-restructor-js/pull/575) | 开放 |
 | [kit-data-manager/ro-crate-java #403](https://github.com/kit-data-manager/ro-crate-java/pull/403) | 开放 |
