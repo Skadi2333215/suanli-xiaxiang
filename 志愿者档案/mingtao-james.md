@@ -19,7 +19,7 @@
 | [heiafr-isc/Data-Cockpit #102](https://github.com/heiafr-isc/Data-Cockpit/pull/102) | 开放 |
 | [langrenn-sprint/race-service #203](https://github.com/langrenn-sprint/race-service/pull/203) | 开放 |
 | [martinfrancois/android-chrome-tabs-exporter #306](https://github.com/martinfrancois/android-chrome-tabs-exporter/pull/306) | 已合并 |
-| [martinfrancois/audio-offset-finder #47](https://github.com/martinfrancois/audio-offset-finder/pull/47) | 开放 |
+| [martinfrancois/audio-offset-finder #47](https://github.com/martinfrancois/audio-offset-finder/pull/47) | 已合并 |
 | [martinfrancois/dropbox-duplicate-file-finder #59](https://github.com/martinfrancois/dropbox-duplicate-file-finder/pull/59) | 关闭未采纳 |
 | [martinfrancois/pdf-pack-and-crop #63](https://github.com/martinfrancois/pdf-pack-and-crop/pull/63) | 已合并 |
 | [martinfrancois/siusdata-to-postgres-adapter #396](https://github.com/martinfrancois/siusdata-to-postgres-adapter/pull/396) | 已合并 |
