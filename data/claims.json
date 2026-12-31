@@ -79,19 +79,12 @@
     "through": 8226631390
   },
   "31": {
-    "count": 6,
-    "holders": [
-      {
-        "comment": 8246722793,
-        "expires": "2027-01-03T06:42:58Z",
-        "login": "Timid-yuluo",
-        "userId": 29217848
-      }
-    ],
+    "count": 7,
+    "holders": [],
     "issueId": 7401294777,
     "limit": 2,
     "open": true,
-    "through": 8247269513
+    "through": 8247304222
   },
   "8": {
     "count": 7,
