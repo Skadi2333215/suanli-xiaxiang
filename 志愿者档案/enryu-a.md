@@ -50,6 +50,7 @@
 | [JohT/data-restructor-js #575](https://github.com/JohT/data-restructor-js/pull/575) | 开放 |
 | [kit-data-manager/ro-crate-java #403](https://github.com/kit-data-manager/ro-crate-java/pull/403) | 开放 |
 | [kkloas/astrbot_plugin_name_fight #6](https://github.com/kkloas/astrbot_plugin_name_fight/pull/6) | 已合并 · [求助 #31](https://github.com/wanhenger/suanli-xiaxiang/issues/31#issuecomment-8247269513) |
+| [kore/portalific #17](https://github.com/kore/portalific/pull/17) | 开放 |
 | [li20240713/EQReply #9](https://github.com/li20240713/EQReply/pull/9) | 已合并 |
 | [mateusabelli/http-language-server #51](https://github.com/mateusabelli/http-language-server/pull/51) | 开放 |
 | [mdolab/baseclasses #108](https://github.com/mdolab/baseclasses/pull/108) | 关闭未采纳 |
