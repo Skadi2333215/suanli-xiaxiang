@@ -3,7 +3,7 @@
 [GitHub · lixbyte](https://github.com/lixbyte) · [登记帖 #22](https://github.com/wanhenger/suanli-xiaxiang/issues/22) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
 <!-- totals:start -->
-> [最新进度](../贡献成果汇总.md#prs-lixbyte) · 2 份上游 PR · 2 份开放
+> [最新进度](../贡献成果汇总.md#prs-lixbyte) · 3 份上游 PR · 3 份开放
 <!-- totals:end -->
 
 以下手写记录保留登记时的进度和验证条件。
@@ -18,3 +18,13 @@
 | [m668689/zhizhi #2](https://github.com/m668689/zhizhi/pull/2) | 响应[求助 #12](https://github.com/wanhenger/suanli-xiaxiang/issues/12#issuecomment-8217329092)，增加离线快照对比脚本、测试和使用说明，检查重建后空间重复、缺失和定时任务归属变化。 | Python 3.9 和 3.12 各通过 17 项测试。仅核对公开快照和模拟数据，实际视图、权限和定时任务仍需在原环境确认。 |
 
 [补充进展](https://github.com/wanhenger/suanli-xiaxiang/issues/22) · [返回首页](../README.md)
+
+<!-- registration:start -->
+## 自动收录的登记
+
+[登记帖 #22](https://github.com/wanhenger/suanli-xiaxiang/issues/22)
+
+| 上游 PR | 进度 |
+| --- | --- |
+| [li20240713/EQReply #30](https://github.com/li20240713/EQReply/pull/30) | 开放 · [求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8242414572) |
+<!-- registration:end -->
