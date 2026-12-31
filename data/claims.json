@@ -107,19 +107,12 @@
     "through": 8246764507
   },
   "8": {
-    "count": 6,
-    "holders": [
-      {
-        "comment": 8246768237,
-        "expires": "2027-01-03T06:45:17Z",
-        "login": "lenxueyan111",
-        "userId": 109267935
-      }
-    ],
+    "count": 7,
+    "holders": [],
     "issueId": 7375468706,
     "limit": 2,
     "open": true,
-    "through": 8246768237
+    "through": 8246860537
   },
   "9": {
     "count": 2,
