@@ -81,7 +81,14 @@
   },
   "8": {
     "count": 4,
-    "holders": [],
+    "holders": [
+      {
+        "comment": 8242414572,
+        "expires": "2027-01-03T02:58:13Z",
+        "login": "lixbyte",
+        "userId": 190683598
+      }
+    ],
     "issueId": 7375468706,
     "limit": 2,
     "open": true,
