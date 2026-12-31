@@ -1,18 +1,11 @@
 {
   "1": {
-    "count": 14,
-    "holders": [
-      {
-        "comment": 8254030475,
-        "expires": "2027-01-03T12:30:43Z",
-        "login": "yue4569",
-        "userId": 260155034
-      }
-    ],
+    "count": 15,
+    "holders": [],
     "issueId": 7360926329,
     "limit": 2,
     "open": true,
-    "through": 8254030475
+    "through": 8254431453
   },
   "12": {
     "count": 6,
