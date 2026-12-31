@@ -21,9 +21,11 @@
 
 | 上游 PR | 进度 |
 | --- | --- |
+| [HomeroKemmerich/journalistic-importer #7](https://github.com/HomeroKemmerich/journalistic-importer/pull/7) | 开放 |
 | [kkloas/astrbot_plugin_name_fight #6](https://github.com/kkloas/astrbot_plugin_name_fight/pull/6) | 开放 · [求助 #31](https://github.com/wanhenger/suanli-xiaxiang/issues/31#issuecomment-8247269513) |
 | [mateusabelli/http-language-server #51](https://github.com/mateusabelli/http-language-server/pull/51) | 开放 |
 | [metcoder95/cloud-pine #107](https://github.com/metcoder95/cloud-pine/pull/107) | 开放 |
+| [noir-lang/vscode-noir #126](https://github.com/noir-lang/vscode-noir/pull/126) | 开放 |
 | [reswitched/robocop-ng #99](https://github.com/reswitched/robocop-ng/pull/99) | 开放 |
 | [SpaceXLand/client #432](https://github.com/SpaceXLand/client/pull/432) | 开放 |
 <!-- registration:end -->
