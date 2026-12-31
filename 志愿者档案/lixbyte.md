@@ -3,7 +3,7 @@
 [GitHub · lixbyte](https://github.com/lixbyte) · [登记帖 #22](https://github.com/wanhenger/suanli-xiaxiang/issues/22) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [贡献成果汇总](../贡献成果汇总.md)
 
 <!-- totals:start -->
-> [最新进度](../贡献成果汇总.md#prs-lixbyte) · 4 份上游 PR · 4 份开放
+> [最新进度](../贡献成果汇总.md#prs-lixbyte) · 4 份上游 PR · 1 份已合并 · 3 份开放
 <!-- totals:end -->
 
 以下手写记录保留登记时的进度和验证条件。
@@ -27,5 +27,5 @@
 | 上游 PR | 进度 |
 | --- | --- |
 | [chamilo/chamilo-munin #19](https://github.com/chamilo/chamilo-munin/pull/19) | 开放 |
-| [li20240713/EQReply #30](https://github.com/li20240713/EQReply/pull/30) | 开放 · [求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8242414572) |
+| [li20240713/EQReply #30](https://github.com/li20240713/EQReply/pull/30) | 已合并 · [求助 #8](https://github.com/wanhenger/suanli-xiaxiang/issues/8#issuecomment-8242414572) |
 <!-- registration:end -->

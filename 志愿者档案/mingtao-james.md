@@ -5,9 +5,10 @@
 
 ## 自动收录的登记
 
-[登记帖 #33](https://github.com/wanhenger/suanli-xiaxiang/issues/33)
+[登记帖 #33](https://github.com/wanhenger/suanli-xiaxiang/issues/33) · [登记帖 #34](https://github.com/wanhenger/suanli-xiaxiang/issues/34)
 
 | 上游 PR | 进度 |
 | --- | --- |
 | [chamilo/chamilo-munin #20](https://github.com/chamilo/chamilo-munin/pull/20) | 开放 |
+| [martinfrancois/siusdata-to-postgres-adapter #396](https://github.com/martinfrancois/siusdata-to-postgres-adapter/pull/396) | 开放 |
 <!-- registration:end -->
