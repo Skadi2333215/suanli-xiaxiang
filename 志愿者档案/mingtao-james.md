@@ -28,7 +28,7 @@
 | [OpenVoiceOS/ovos-translate-server #91](https://github.com/OpenVoiceOS/ovos-translate-server/pull/91) | 开放 |
 | [orphic-inc/stellar-ui #491](https://github.com/orphic-inc/stellar-ui/pull/491) | 开放 |
 | [rajchandra3/cgpa-calculator #42](https://github.com/rajchandra3/cgpa-calculator/pull/42) | 开放 |
-| [sleiph/taroTI #13](https://github.com/sleiph/taroTI/pull/13) | 开放 |
+| [sleiph/taroTI #13](https://github.com/sleiph/taroTI/pull/13) | 已合并 |
 | [SudoVim/automation-traverse #77](https://github.com/SudoVim/automation-traverse/pull/77) | 开放 |
 | [thissophie/mux-video-monitor #252](https://github.com/thissophie/mux-video-monitor/pull/252) | 开放 |
 | [Transport-for-the-North/caf.base #146](https://github.com/Transport-for-the-North/caf.base/pull/146) | 开放 |
