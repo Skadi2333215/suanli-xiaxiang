@@ -10,6 +10,22 @@
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
+## iOS 与 Android 移植互助 · 2026 年 12 月 31 日
+
+本轮在电脑上复现问题，用合成数据和模拟输入验证修复。各项目的回归测试都在 Python 3.9 和 3.12 下通过，未做真机启动或硬件验收。合并状态见[最新汇总](../贡献成果汇总.md#prs-wanhenger)。
+
+| 上游 PR | 解决的问题与验证记录 |
+| --- | --- |
+| [hakancelikdev/ios-to-android-port #1](https://github.com/hakancelikdev/ios-to-android-port/pull/1) | iOS 文案导入 Android 时保留带 BOM 的 UTF-8 文件首条翻译，支持有字节序标记的 UTF-16。另用双语样例核对生成的 XML 和占位符。 |
+| [ihavegoodnameiscool/iphone7-camera-bringup #2](https://github.com/ihavegoodnameiscool/iphone7-camera-bringup/pull/2) | 修复 iPhone 7 上 Android 相机日志解析越界，避免把下一条命令头读成缓冲池描述符。验证 63 和 64 条边界及截断输入。 |
+| [aminnurrashid30987/iDroid-Android17 #1](https://github.com/aminnurrashid30987/iDroid-Android17/pull/1) | 为 iDroid 的 IPA 打包增加临时文件和输入路径检查。用测试 ZIP 验证失败时保留上次构建和两个原始输入。 |
+| [ArThirtyFour/hakios-devices-lynx #3](https://github.com/ArThirtyFour/hakios-devices-lynx/pull/3) | Pixel 7a 的扬声器诊断改为按声道、按每次上电检查 PLL 锁定。前一次成功不再掩盖下一次缺失的记录。 |
+| [Yu-DaTouX/hakios-thor #1](https://github.com/Yu-DaTouX/hakios-thor/pull/1) | 小米 12S Ultra 的连续手势统计去除重叠窗口重复计入的慢帧。样例中超过 18 毫秒的比例由误算的 50% 修正为 33%。 |
+| [nokichh/hakios-shennong #1](https://github.com/nokichh/hakios-shennong/pull/1) | 修复小米 14 Pro 的 GPU 报表重复统计带宽和混入预热数据的问题。验证分组切换与低负载过滤。 |
+| [lizi600jin/hakios-xaga #3](https://github.com/lizi600jin/hakios-xaga/pull/3) | 按实际的 4096 字节头块读取天玑 8100 的触摸日志，恢复末尾报告。覆盖短记录、长记录与正文截断。 |
+
+---
+
 截至 2026 年 12 月 30 日（北京时间），向 34 个上游仓库提交 35 份 PR。其中 10 份已合并，1 份手动采纳，24 份开放。另为 1 个项目交付成片评审。
 
 ## 已合并 · 10 份
