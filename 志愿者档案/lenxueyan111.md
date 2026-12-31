@@ -20,5 +20,5 @@
 | [nexdatas/nxsdatawriter #258](https://github.com/nexdatas/nxsdatawriter/pull/258) | 已合并 |
 | [PermanentOrg/permanent-sdk #727](https://github.com/PermanentOrg/permanent-sdk/pull/727) | 开放 |
 | [PermanentOrg/permanent-sdk #728](https://github.com/PermanentOrg/permanent-sdk/pull/728) | 开放 |
-| [thomaserlang/storitch #20](https://github.com/thomaserlang/storitch/pull/20) | 开放 |
+| [thomaserlang/storitch #20](https://github.com/thomaserlang/storitch/pull/20) | 已合并 |
 <!-- registration:end -->
