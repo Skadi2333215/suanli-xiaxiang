@@ -2,7 +2,11 @@
 
 [GitHub · wanhenger](https://github.com/wanhenger) · [志愿者荣誉墙](../志愿者荣誉墙.md) · [全体贡献](../贡献成果汇总.md)
 
-> 这里保留登记时的进度和验证记录。[查看上游 PR 最新状态](../贡献成果汇总.md#prs-wanhenger)
+<!-- totals:start -->
+> [最新进度](../贡献成果汇总.md#prs-wanhenger) · 36 份上游 PR · 11 份已合并 · 1 份手动采纳 · 24 份开放
+<!-- totals:end -->
+
+以下手写记录保留登记时的进度和验证条件。
 
 算力下乡发起人。喜欢给那些还在认真更新、却很少有人看见的小项目搭把手。
 
@@ -73,5 +77,5 @@
 
 | 上游 PR | 进度 |
 | --- | --- |
-| [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 已合并 |
+| [Jay1023CN/QuotaGlass #51](https://github.com/Jay1023CN/QuotaGlass/pull/51) | 已合并 · [求助 #24](https://github.com/wanhenger/suanli-xiaxiang/issues/24#issuecomment-8226231488) |
 <!-- registration:end -->

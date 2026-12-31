@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - '志愿者档案/**'
+      - '志愿者荣誉墙.md'
       - 'README.md'
       - '贡献成果汇总.md'
       - 'scripts/contributions.py'
@@ -27,7 +28,11 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (!github.event.issue ||
        (!github.event.issue.pull_request &&
-        (contains(github.event.issue.labels.*.name, '志愿贡献') ||
+        (startsWith(github.event.issue.title, '[志愿贡献]') ||
+         startsWith(github.event.issue.title, '[求助]') ||
+         startsWith(github.event.changes.title.from, '[志愿贡献]') ||
+         startsWith(github.event.changes.title.from, '[求助]') ||
+         contains(github.event.issue.labels.*.name, '志愿贡献') ||
          github.event.label.name == '志愿贡献')))
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -49,9 +54,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B scripts/contributions.py
-      - name: 只提交发生变化的汇总和个人档案
+      - name: 只提交发生变化的汇总、个人档案和荣誉墙
         run: |
-          git add -- README.md 贡献成果汇总.md ':(glob)志愿者档案/*.md'
+          git add -- README.md 贡献成果汇总.md 志愿者荣誉墙.md ':(glob)志愿者档案/*.md'
           if git diff --cached --quiet; then
             exit 0
           fi
