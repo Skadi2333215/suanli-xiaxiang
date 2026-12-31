@@ -88,19 +88,12 @@
     "through": 8255517719
   },
   "44": {
-    "count": 2,
-    "holders": [
-      {
-        "comment": 8254618568,
-        "expires": "2027-01-03T12:58:08Z",
-        "login": "shuxinpage",
-        "userId": 88673543
-      }
-    ],
+    "count": 3,
+    "holders": [],
     "issueId": 7405889904,
     "limit": 2,
     "open": true,
-    "through": 8255401401
+    "through": 8255918879
   },
   "47": {
     "count": 0,
