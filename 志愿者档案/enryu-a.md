@@ -12,7 +12,11 @@
 
 [求助 #12 中的复算代码和建议](https://github.com/wanhenger/suanli-xiaxiang/issues/12#issuecomment-8215958404)用两组模拟分数测试五个维度的权重。每次把 10 个百分点从一项挪给另一项，20 种调整中有 4 种会翻转排名。维护者可以优先复核最容易改变结果的评分依据。
 
-两项分别按测试和评审记录，均未计入上游 PR 或采纳数。
+## 复现与技术反馈
+
+纽约夏令时结束当天，相隔一小时的两个时刻，登机牌上都写着 01:30。Enryu-A [给出可复现的时间对照](https://github.com/roznet/flyfunboarding/issues/4#issuecomment-8216456075)，维护者[加入时区标记并上线](https://github.com/roznet/flyfunboarding/issues/4#issuecomment-8232069847)后，他又[复测了重复时段和普通时段](https://github.com/roznet/flyfunboarding/issues/4#issuecomment-8240607565)。
+
+[登记 #37](https://github.com/wanhenger/suanli-xiaxiang/issues/37) 与[补登记 #38](https://github.com/wanhenger/suanli-xiaxiang/issues/38)中的测试、代码审查和补丁按公开交付记录逐项核对。[查看其他贡献明细](../贡献成果汇总.md#enryu-feedback)。上方两个求助中的交付只登记一次，其他贡献与 PR 采纳数分别统计。
 
 <!-- registration:start -->
 ## 自动收录的登记
