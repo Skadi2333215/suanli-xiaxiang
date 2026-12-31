@@ -1,18 +1,11 @@
 {
   "1": {
-    "count": 12,
-    "holders": [
-      {
-        "comment": 8246771940,
-        "expires": "2027-01-03T06:45:28Z",
-        "login": "lenxueyan111",
-        "userId": 109267935
-      }
-    ],
+    "count": 13,
+    "holders": [],
     "issueId": 7360926329,
     "limit": 2,
     "open": true,
-    "through": 8246771940
+    "through": 8246893631
   },
   "12": {
     "count": 5,
