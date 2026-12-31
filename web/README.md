@@ -111,11 +111,19 @@ web/                      ← 本目录（主仓库的 web/）
 - 只取主仓库里**不是 PR**、标题以 `[求助]` 开头的 Issue（大小写、全半角按原样匹配 `[求助]`）。
 - 项目（`repo`）来自求助模板第一栏「项目或原 Issue 链接」里的 GitHub 链接，归一化成 `owner/repo`；解析不到就留空，卡片显示「未填项目链接」。
 - 摘要（`summary`）取模板「你卡在哪里？」；详情页另展示「复现步骤、环境和已尝试的方法」和「希望得到什么帮助？」。`_No response_` 视为空。
-- 状态映射：GitHub 只有 `open` / `closed` —— `open` → **求援中**，`closed` → **已关闭**（GitHub 的 `state_reason` 暂不细分）。
+- 开放且名额已满的求助显示**已对接**，其他开放求助保留**求援中**。已关闭的求助不再提供认领入口。
 - 服务端按 GitHub 响应头中的下一页链接逐页读取，每次最多 100 条。即使一整页都是 PR 或普通讨论，也会继续查后面的求助。按 Issue 编号和评论 ID 分别去重。
 - 求助墙先筛选后分页，每页 6 条。进入详情页再读取原帖评论，每页展示 10 条。认领、回复和更新进度请回原帖。
 - 列表和评论各缓存 60 秒。并发访问共用同一次读取。中途加载失败会保留本次已读的内容，提示用户查看原帖或刷新重试，不会把缺页的结果缓存为完整记录。
 - 在 `web/` 运行 `npm test` 可离线验证跨页筛选、去重、限流和重试。
+
+### 认领与释放
+
+到 GitHub 原帖发新评论，第一行单独写 `/认领`，第二行写明分工。名单上出现自己再开工。默认 2 人，每单可选 1 至 3 人。满员不排队。72 小时内可另发 `/续领`、`/释放` 或 `/完成`。普通留言照常开放。[详细规则](https://github.com/wanhenger/suanli-xiaxiang/blob/main/CONTRIBUTING.md#先确认分工再开工)
+
+主仓库用同一条串行统计工作流运行 `python3 -B -m scripts.claims`。每次扫描完整评论并按 ID 处理未消费的指令，满员时也会记录已处理到的位置。主仓库的 [公开名额记录](https://github.com/wanhenger/suanli-xiaxiang/blob/main/data/claims.json) 和 [认领看板](https://github.com/wanhenger/suanli-xiaxiang/blob/main/认领看板.md) 在同一次提交中更新。请勿手动重置进度。
+
+官网从主仓库一次读取全部名额，服务端缓存 60 秒。名单缺失、评论数量尚未同步或详情页只读到部分评论时显示核对中。网站不接收代发评论的凭据，也不自动申请。看板刷新前，已到期名额按时间失效。使用 `npm test` 运行网页测试。
 
 ### 两种来源的标识
 
@@ -140,7 +148,7 @@ web/                      ← 本目录（主仓库的 web/）
 ## 线上部署（Vercel + mutualgrid.online）
 
 - **生产站点**：<https://mutualgrid.online>（`www.mutualgrid.online` 同）
-- **Vercel**：项目 `kindred-works/suanli-gongshe`，生产域名已绑定 mutualgrid.online。代码并入主仓库 `web/` 后，把 Vercel 项目的 **Root Directory 设为 `web`** 并改连主仓库 `wanhenger/suanli-xiaxiang`（或继续由 `kindredzhang/suanli-gongshe` 镜像部署，两边代码保持同步）
+- **Vercel** 项目 `kindred-works/suanli-gongshe` 绑定 mutualgrid.online。按 [#19 的部署记录](https://github.com/wanhenger/suanli-xiaxiang/pull/19)，由 `kindredzhang/suanli-xiaxiang` 的 `main` 分支、`web/` 目录同步上线。网站始终读取 `wanhenger/suanli-xiaxiang` 的求助与认领记录。
 - **环境变量**：v1 只读求助墙**不依赖**环境变量即可上线（匿名 GitHub API 60 次/小时）。建议在 Vercel 配 `GITHUB_TOKEN`（无权限只读 PAT）把限额提到 5000 次/小时；`DATABASE_URL` 可保留（用于读取早期站内登记）也可以移除；其余旧变量（GitHub OAuth / Better Auth / Supabase key）已无用处，可以从 Vercel 删掉
 
 ### 踩过的坑（别再踩）

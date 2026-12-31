@@ -15,6 +15,7 @@ import { SOURCE_LABEL, STATUS_LABEL, type HelpRequest, type RequestStatus } from
 import { OFFICIAL_GROUPS } from "@/lib/groups";
 import { Avatar, Icon } from "./Icon";
 import { JoinGroups } from "./JoinGroups";
+import { ClaimSlots } from "./ClaimSlots";
 import { timeAgo } from "./time";
 
 const CommentMarkdown = dynamic(() => import("./CommentMarkdown"));
@@ -122,6 +123,9 @@ export function AppClient() {
 
   useEffect(() => {
     void refresh();
+    const onReturn = () => { if (!document.hidden) void refresh(); };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
   }, [refresh]);
 
   const visible = useMemo(() => {
@@ -225,7 +229,7 @@ export function AppClient() {
 
               <p className="wall-note" id="wall-note">
                 求助来自主仓库 <a className="text-link" {...ext(MAIN_REPO_URL)}>{MAIN_REPO}</a> 的 <code>[求助]</code> Issue
-                {meta.siteCount > 0 ? `，另有 ${meta.siteCount} 条站内早期登记` : ""}。认领、评论、更新进度请点进原帖。
+                {meta.siteCount > 0 ? `，另有 ${meta.siteCount} 条站内早期登记` : ""}。先看名额和分工，在原帖评论首行写 <code>/认领</code>，名单确认后再开工。
               </p>
 
               {meta.sourceError ? (
@@ -260,6 +264,7 @@ export function AppClient() {
                       </p>
                       {item.title ? <p className="card-title od-clamp-2">{item.title}</p> : null}
                       <p className="request od-clamp-2">{item.summary}</p>
+                      <ClaimSlots item={item} />
                       <div className="card-foot">
                         <span className="by">
                           <Avatar login={item.author} image={item.authorImage} />
@@ -385,6 +390,13 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
   const [loading, setLoading] = useState(!(listItem && listItem.source === "site"));
   const [error, setError] = useState<{ code: string; message: string } | null>(null);
   const [commentPage, setCommentPage] = useState(1);
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    if (!id.startsWith("gh-")) return;
+    const onReturn = () => { if (!document.hidden) setRevision(n => n + 1); };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [id]);
 
   // 直接打开 #a/site-<id> 时，若首页列表先返回，立即可用并解除加载态
   useEffect(() => {
@@ -420,6 +432,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
             );
             return;
           }
+          setItem(null);
           setError({
             code,
             message:
@@ -434,6 +447,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
         if (j.request) {
           setItem(j.request);
         } else {
+          setItem(null);
           setError({ code: "INVALID_RESPONSE", message: "加载失败，请稍后重试。" });
         }
       })
@@ -447,6 +461,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
           );
           return;
         }
+        setItem(null);
         setError({ code: "NETWORK", message: "网络错误，请稍后重试。" });
       })
       .finally(() => {
@@ -455,7 +470,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, revision]);
 
   if (loading && !item) {
     return (
@@ -549,13 +564,20 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
         </div>
 
         {isGithub && item.issueUrl ? (
-          <div className="detail-cta">
-            <a className="btn primary" {...ext(item.issueUrl)}>
-              <img src="/images/github.svg" alt="" width="18" height="18" />
-              去原帖认领 / 评论 / 更新进度
-            </a>
-            <p className="hint">认领、评论和进度更新都在主仓库的原帖里完成，记得先在那里说一声「我来看看」。</p>
-          </div>
+          <>
+            <ClaimSlots item={item} detail />
+            <div className="detail-cta claim-actions">
+              <a className="btn primary" {...ext(item.issueUrl)}>
+                <img src="/images/github.svg" alt="" width="18" height="18" />
+                去原帖评论 / 更新进度
+              </a>
+              {item.status !== "closed" && (
+                <button type="button" className="btn outline" disabled={loading} onClick={() => setRevision(n => n + 1)}>
+                  {loading ? "核对中…" : "刷新名额"}
+                </button>
+              )}
+            </div>
+          </>
         ) : (
           <div className="detail-cta">
             <p className="hint">
@@ -570,7 +592,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
           {isGithub ? "原帖评论" : "评论"} <span>{item.commentCount}</span>
         </h2>
         {isGithub ? (
-          <p className="conv-note">以下评论读取自主仓库原帖，只读展示。回复、认领请点上面的按钮去 GitHub 原帖。</p>
+          <p className="conv-note">以下评论读取自主仓库原帖，只读展示。请到 GitHub 原帖回复。</p>
         ) : (
           <p className="conv-note">这条记录是网站早期的站内登记，评论只读展示。</p>
         )}

@@ -5,6 +5,7 @@
 import { commentToRequestComment, fetchIssue, fetchIssueComments, issueToRequest, listGithubRequests } from "./github-issues";
 import { getSiteRequest, listSiteRequests } from "./requests";
 import type { HelpRequest } from "./types";
+import { attachClaims } from "./claims";
 
 export interface FeedResult {
   requests: HelpRequest[];
@@ -26,6 +27,7 @@ export async function listFeed(): Promise<FeedResult> {
     listSiteRequests().catch(() => [] as HelpRequest[]),
   ]);
   const requests = [...gh.requests, ...site].sort(byNewest);
+  if (gh.ok) await attachClaims(gh.requests);
   return {
     requests,
     sourceError: gh.ok ? null : (gh.error ?? "UNKNOWN"),
@@ -51,6 +53,8 @@ export async function getFeedItem(id: string): Promise<FeedItemResult> {
     if (!cs.ok) {
       item.commentsIncomplete = true;
       item.commentCount = Math.max(item.commentCount, res.issue.comments);
+    } else if (cs.comments.length === res.issue.comments) {
+      await attachClaims([item], true);
     }
     return { ok: true, request: item };
   }

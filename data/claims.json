@@ -1,0 +1,98 @@
+{
+  "1": {
+    "count": 10,
+    "holders": [],
+    "issueId": 7360926329,
+    "limit": 2,
+    "open": true,
+    "through": 8241664371
+  },
+  "12": {
+    "count": 4,
+    "holders": [],
+    "issueId": 7377077840,
+    "limit": 2,
+    "open": true,
+    "through": 8241817887
+  },
+  "14": {
+    "count": 1,
+    "holders": [],
+    "issueId": 7377434999,
+    "limit": 2,
+    "open": false,
+    "through": 8210905312
+  },
+  "15": {
+    "count": 1,
+    "holders": [],
+    "issueId": 7377495394,
+    "limit": 2,
+    "open": false,
+    "through": 8210870760
+  },
+  "16": {
+    "count": 1,
+    "holders": [],
+    "issueId": 7377597965,
+    "limit": 2,
+    "open": false,
+    "through": 8210927666
+  },
+  "17": {
+    "count": 2,
+    "holders": [],
+    "issueId": 7377648322,
+    "limit": 2,
+    "open": true,
+    "through": 8241850934
+  },
+  "24": {
+    "count": 2,
+    "holders": [],
+    "issueId": 7384996475,
+    "limit": 2,
+    "open": false,
+    "through": 8230607150
+  },
+  "25": {
+    "count": 4,
+    "holders": [],
+    "issueId": 7386957206,
+    "limit": 2,
+    "open": false,
+    "through": 8228633343
+  },
+  "26": {
+    "count": 11,
+    "holders": [],
+    "issueId": 7387494449,
+    "limit": 2,
+    "open": false,
+    "through": 8226631390
+  },
+  "31": {
+    "count": 0,
+    "holders": [],
+    "issueId": 7401294777,
+    "limit": 2,
+    "open": true,
+    "through": 0
+  },
+  "8": {
+    "count": 3,
+    "holders": [],
+    "issueId": 7375468706,
+    "limit": 2,
+    "open": true,
+    "through": 8241735700
+  },
+  "9": {
+    "count": 2,
+    "holders": [],
+    "issueId": 7376075858,
+    "limit": 2,
+    "open": true,
+    "through": 8241781895
+  }
+}

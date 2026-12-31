@@ -305,6 +305,25 @@ function cachedPages<T>(ttl: number) {
 const issuePages = cachedPages<GhIssueRaw>(LIST_TTL_MS);
 const commentPages = cachedPages<GhCommentRaw>(COMMENTS_TTL_MS);
 
+// A single snapshot covers all cards. Never reuse a stale roster on a failed read.
+const rosterPages = cachedPages<Record<string, unknown>>(LIST_TTL_MS);
+export async function fetchClaimRoster() {
+  const result = await rosterPages(0, async () => {
+    try {
+      const response = await fetch(`${API}/repos/${MAIN_REPO}/contents/data/claims.json?ref=main`, {
+        headers: { ...headers(), Accept: "application/vnd.github.raw+json" },
+        cache: "no-store", redirect: "error", signal: AbortSignal.timeout(5000),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data && typeof data === "object" && !Array.isArray(data)) return { ok: true, items: [data] };
+      }
+    } catch { /* Still show the request and its discussion. */ }
+    return { ok: false, error: "NO_ROSTER", items: [] };
+  });
+  return result.ok ? result.items[0] : undefined;
+}
+
 export async function fetchMainRepoIssues(force = false) {
   const result = await issuePages(0, () => fetchPages<GhIssueRaw>(
     `${API}/repos/${MAIN_REPO}/issues?state=all&per_page=100&sort=created&direction=desc`,
