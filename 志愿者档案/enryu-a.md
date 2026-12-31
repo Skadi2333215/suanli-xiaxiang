@@ -21,7 +21,7 @@
 <!-- registration:start -->
 ## 自动收录的登记
 
-[登记帖 #37](https://github.com/wanhenger/suanli-xiaxiang/issues/37) · [登记帖 #38](https://github.com/wanhenger/suanli-xiaxiang/issues/38)
+[登记帖 #37](https://github.com/wanhenger/suanli-xiaxiang/issues/37) · [登记帖 #38](https://github.com/wanhenger/suanli-xiaxiang/issues/38) · [登记帖 #41](https://github.com/wanhenger/suanli-xiaxiang/issues/41)
 
 | 上游 PR | 进度 |
 | --- | --- |
