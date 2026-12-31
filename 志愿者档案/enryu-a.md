@@ -13,3 +13,11 @@
 [求助 #12 中的复算代码和建议](https://github.com/wanhenger/suanli-xiaxiang/issues/12#issuecomment-8215958404)用两组模拟分数测试五个维度的权重。每次把 10 个百分点从一项挪给另一项，20 种调整中有 4 种会翻转排名。维护者可以优先复核最容易改变结果的评分依据。
 
 两项分别按测试和评审记录，均未计入上游 PR 或采纳数。
+
+<!-- registration:start -->
+## 自动收录的登记
+
+| 上游 PR | 进度 |
+| --- | --- |
+| [kkloas/astrbot_plugin_name_fight #6](https://github.com/kkloas/astrbot_plugin_name_fight/pull/6) | 开放 · [求助 #31](https://github.com/wanhenger/suanli-xiaxiang/issues/31#issuecomment-8247269513) |
+<!-- registration:end -->

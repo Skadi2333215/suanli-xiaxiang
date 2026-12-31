@@ -10,6 +10,6 @@
 | 上游 PR | 进度 |
 | --- | --- |
 | [chamilo/chamilo-munin #20](https://github.com/chamilo/chamilo-munin/pull/20) | 开放 |
-| [martinfrancois/android-chrome-tabs-exporter #306](https://github.com/martinfrancois/android-chrome-tabs-exporter/pull/306) | 开放 |
+| [martinfrancois/android-chrome-tabs-exporter #306](https://github.com/martinfrancois/android-chrome-tabs-exporter/pull/306) | 已合并 |
 | [martinfrancois/siusdata-to-postgres-adapter #396](https://github.com/martinfrancois/siusdata-to-postgres-adapter/pull/396) | 开放 |
 <!-- registration:end -->
