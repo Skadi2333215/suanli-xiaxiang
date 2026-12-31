@@ -23,6 +23,9 @@
 | [Yu-DaTouX/hakios-thor #1](https://github.com/Yu-DaTouX/hakios-thor/pull/1) | 小米 12S Ultra 的连续手势统计去除重叠窗口重复计入的慢帧。样例中超过 18 毫秒的比例由误算的 50% 修正为 33%。 |
 | [nokichh/hakios-shennong #1](https://github.com/nokichh/hakios-shennong/pull/1) | 修复小米 14 Pro 的 GPU 报表重复统计带宽和混入预热数据的问题。验证分组切换与低负载过滤。 |
 | [lizi600jin/hakios-xaga #3](https://github.com/lizi600jin/hakios-xaga/pull/3) | 按实际的 4096 字节头块读取天玑 8100 的触摸日志，恢复末尾报告。覆盖短记录、长记录与正文截断。 |
+| [zkken-y/mix2s-ios16.5 #1](https://github.com/zkken-y/mix2s-ios16.5/pull/1) | 修复小米 MIX 2S 在 Python 优化模式下构建时跳过闹钟和计时器校验的问题。用模拟配置验证校验失败时保留已有文件。 |
+| [DoomGuy41/HAKIOS-Pixel8 #2](https://github.com/DoomGuy41/HAKIOS-Pixel8/pull/2) | 修复 Pixel 8 的 USB 日志工具把本地写入失败误报为手机断连的问题。模拟断流、连接重置和写入失败，验证重连与报错行为。 |
+| [Yousef13710/IOS-for-Merlinx #5](https://github.com/Yousef13710/IOS-for-Merlinx/pull/5) | 修复 Redmi Note 9 录屏导出时同一毫秒内的多帧互相覆盖和时间戳偏差。用模拟编码器验证环形记录顺序、毫秒边界、旧格式和空记录。 |
 
 ---
 
