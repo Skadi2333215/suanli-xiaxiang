@@ -71,5 +71,5 @@
 | [ucphhpc/migrid-sync #800](https://github.com/ucphhpc/migrid-sync/pull/800) | 开放 |
 | [vil02/adv_2023 #631](https://github.com/vil02/adv_2023/pull/631) | 已合并 |
 | [vil02/string_to_code_proj #903](https://github.com/vil02/string_to_code_proj/pull/903) | 开放 |
-| [zmagyar/extjs-loader #21](https://github.com/zmagyar/extjs-loader/pull/21) | 开放 |
+| [zmagyar/extjs-loader #21](https://github.com/zmagyar/extjs-loader/pull/21) | 已合并 |
 <!-- registration:end -->
