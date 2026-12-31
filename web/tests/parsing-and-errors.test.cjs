@@ -241,6 +241,38 @@ test("getFeedItem uses exact 0 commentCount when comments fetch succeeds empty d
   assert.equal(res2.error, "RATE_LIMITED");
 });
 
+test("a deleted thread clears cached comments even if the next retry is rate limited", async (t) => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  for (const status of [404, 410]) {
+    const id = 1000 + status;
+    mockFetchQueue(t, [
+      Response.json([{ id: 1 }]),
+      new Response(null, { status }),
+      new Response(null, { status: 429 }),
+    ]);
+    assert.equal((await fetchIssueComments(id)).comments.length, 1);
+    now += 61_000;
+    const deleted = await fetchIssueComments(id);
+    assert.equal(deleted.error, "NOT_FOUND");
+    assert.deepEqual(deleted.comments, []);
+    assert.deepEqual((await fetchIssueComments(id)).comments, []);
+  }
+});
+
+test("temporary comment fallback expires five minutes after the last successful read", async (t) => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  mockFetchQueue(t, [Response.json([{ id: 7 }]), new Error("offline"), new Response(null, { status: 503 })]);
+  await fetchIssueComments(3010);
+  now += 299_999;
+  const cached = await fetchIssueComments(3010);
+  assert.equal(cached.ok, false);
+  assert.deepEqual(cached.comments, [{ id: 7 }]);
+  now += 1;
+  assert.deepEqual((await fetchIssueComments(3010)).comments, []);
+});
+
 test("group QR expiry follows Beijing end-of-day boundary", () => {
   const douyin = OFFICIAL_GROUPS.find((g) => g.platform === "抖音");
   const qq = OFFICIAL_GROUPS.find((g) => g.platform === "QQ");

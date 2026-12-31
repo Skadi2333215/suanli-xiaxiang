@@ -11,6 +11,8 @@ const API = "https://api.github.com";
 /** 列表缓存 60 秒，避免每次请求都打到 GitHub（也省匿名配额） */
 const LIST_TTL_MS = 60_000;
 const COMMENTS_TTL_MS = 60_000;
+// 从上次完整读取算起，仅在短暂故障时允许回退，避免长期展示已经删除的记录。
+const MAX_CACHE_AGE_MS = 5 * 60_000;
 const FETCH_TIMEOUT_MS = 10_000;
 
 const GITHUB_RESERVED_OWNERS = new Set([
@@ -279,12 +281,18 @@ function cachedPages<T>(ttl: number) {
     const task = load().then((value) => {
       if (value.ok) {
         const now = Date.now();
-        for (const [key, old] of cache) if (now - old.at >= ttl) cache.delete(key);
+        for (const [key, old] of cache) if (now - old.at >= MAX_CACHE_AGE_MS) cache.delete(key);
         cache.set(id, { at: now, value });
         return value;
       }
-      // 刷新首屏就失败时用旧缓存兜底，但保持 ok: false 且不刷新缓存时间，便于立刻重试。
-      if (!force && value.items.length === 0 && entry && entry.value.items.length > 0) {
+      const transient = value.error === "RATE_LIMITED" || value.error === "NETWORK"
+        || /^HTTP 5\d\d$/.test(value.error ?? "");
+      if (!transient || !entry || Date.now() - entry.at >= MAX_CACHE_AGE_MS) {
+        cache.delete(id);
+        return value;
+      }
+      // 不重置时间，下一次访问可立即重试。已有新一页数据时保留本次结果。
+      if (!force && value.items.length === 0 && entry.value.items.length > 0) {
         return { ok: false, error: value.error, items: entry.value.items };
       }
       return value;
