@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CONTRIBUTION_FORM_URL,
   CONTRIBUTIONS_URL,
@@ -23,7 +23,7 @@ type Route = { page: "home" } | { page: "detail"; id: string } | { page: "join" 
 
 function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, "");
-  const m = h.match(/^a\/(gh-\d+|site-\d+)$/);
+  const m = h.match(/^a\/((?:gh|site)-[1-9]\d*)$/);
   if (m) return { page: "detail", id: m[1] };
   if (h === "join") return { page: "join" };
   return { page: "home" };
@@ -230,7 +230,9 @@ export function AppClient() {
 
               {meta.sourceError ? (
                 <div className="panel wall-alert" role="status">
-                  求助列表未能完整加载。请稍后刷新，或
+                  {meta.sourceError === "RATE_LIMITED"
+                    ? "暂时触发了 GitHub 匿名访问频率限制，求助列表可能未能完整更新。请稍后刷新，或"
+                    : "求助列表未能完整加载。请稍后刷新，或"}
                   <a className="text-link" {...ext(`${MAIN_REPO_URL}/issues`)}>直接查看主仓库</a>。
                 </div>
               ) : null}
@@ -374,30 +376,78 @@ export function AppClient() {
 /* ────────────────────────────── 详情 + 原帖评论（只读） ────────────────────────────── */
 
 function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | null; onBack: () => void }) {
+  const listItemRef = useRef(listItem);
+  listItemRef.current = listItem;
+
   const [item, setItem] = useState<HelpRequest | null>(
-    listItem && (listItem.source === "site" || listItem.comments.length > 0) ? listItem : null,
+    listItem && listItem.source === "site" ? listItem : null,
   );
-  const [loading, setLoading] = useState(!listItem || listItem.source === "github");
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(!(listItem && listItem.source === "site"));
+  const [error, setError] = useState<{ code: string; message: string } | null>(null);
   const [commentPage, setCommentPage] = useState(1);
+
+  // 直接打开 #a/site-<id> 时，若首页列表先返回，立即可用并解除加载态
+  useEffect(() => {
+    if (listItem && listItem.source === "site" && !item) {
+      setItem(listItem);
+      setError(null);
+      setLoading(false);
+    }
+  }, [listItem, item]);
 
   useEffect(() => {
     let cancelled = false;
     // 主仓库 Issue 的评论只在详情页拉；站内登记列表里已带全量评论
-    if (listItem && listItem.source === "site") return;
+    if (listItemRef.current && listItemRef.current.source === "site") return;
     setLoading(true);
+    setError(null);
     fetch(`/api/requests/${id}`, { cache: "no-store" })
       .then(async (r) => {
-        const j = await r.json();
+        let j: { request?: HelpRequest; error?: string } = {};
+        try {
+          j = (await r.json()) as { request?: HelpRequest; error?: string };
+        } catch {
+          // 网关返回非 JSON 错误页时按状态码兜底
+        }
         if (cancelled) return;
         if (!r.ok) {
-          setError(j.error === "NOT_FOUND" ? "这条求助不存在，或者已经从主仓库删掉了。" : "加载失败，请稍后重试。");
+          const code = j.error ?? `HTTP_${r.status}`;
+          if (code !== "NOT_FOUND" && code !== "BAD_ID" && listItemRef.current) {
+            setItem(
+              listItemRef.current.source === "github"
+                ? { ...listItemRef.current, commentsIncomplete: true }
+                : listItemRef.current,
+            );
+            return;
+          }
+          setError({
+            code,
+            message:
+              code === "NOT_FOUND" || code === "BAD_ID"
+                ? "这条求助不存在，或者已经从主仓库删掉了。"
+                : code === "RATE_LIMITED"
+                  ? "暂时触发了 GitHub 匿名访问频率限制，请稍后重试。"
+                  : "加载失败，请稍后重试。",
+          });
           return;
         }
-        setItem(j.request as HelpRequest);
+        if (j.request) {
+          setItem(j.request);
+        } else {
+          setError({ code: "INVALID_RESPONSE", message: "加载失败，请稍后重试。" });
+        }
       })
       .catch(() => {
-        if (!cancelled) setError("网络错误，请稍后重试。");
+        if (cancelled) return;
+        if (listItemRef.current) {
+          setItem(
+            listItemRef.current.source === "github"
+              ? { ...listItemRef.current, commentsIncomplete: true }
+              : listItemRef.current,
+          );
+          return;
+        }
+        setError({ code: "NETWORK", message: "网络错误，请稍后重试。" });
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -405,7 +455,7 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
     return () => {
       cancelled = true;
     };
-  }, [id, listItem]);
+  }, [id]);
 
   if (loading && !item) {
     return (
@@ -417,10 +467,22 @@ function Detail({ id, listItem, onBack }: { id: string; listItem: HelpRequest | 
   }
 
   if (!item) {
+    const ghMatch = id.match(/^gh-([1-9]\d*)$/);
+    const directIssueUrl =
+      ghMatch && error?.code !== "NOT_FOUND" && error?.code !== "BAD_ID"
+        ? `${MAIN_REPO_URL}/issues/${ghMatch[1]}`
+        : null;
     return (
       <section className="wrap subpage" id="detail" aria-label="求助详情">
         <BackLink onBack={onBack} />
-        <div className="panel empty">{error ?? "找不到这条求助。"}</div>
+        <div className="panel empty">
+          <p>{error?.message ?? "找不到这条求助。"}</p>
+          {directIssueUrl ? (
+            <a className="text-link" {...ext(directIssueUrl)}>
+              直接去 GitHub 查看原帖 #{ghMatch?.[1]}
+            </a>
+          ) : null}
+        </div>
       </section>
     );
   }
